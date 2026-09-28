@@ -1,0 +1,7 @@
+{
+  "seed": 20260923,
+  "folds": 5,
+  "repeats": 2,
+  "trees": 500,
+  "rare_min_count": 30
+}

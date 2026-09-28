@@ -1,0 +1,247 @@
+idx,code,class,coverage,nunique,auc,question_text
+0,StartDate,META,1.0,24281,,Start Date
+1,EndDate,META,1.0,24411,,End Date
+2,Status,META,1.0,1,,Response Type
+3,IPAddress,META,1.0,22570,,IP Address
+4,Progress,META,1.0,2,0.5012,Progress
+5,Duration (in seconds),META,1.0,7005,,Duration (in seconds)
+6,Finished,META,1.0,2,0.5012,Finished
+7,RecordedDate,META,1.0,24367,,Recorded Date
+8,ResponseId,META,1.0,25358,,Response ID
+9,Acceso,META,1.0,2,0.5033,Acceso
+10,ExternalReference,META,1.0,25358,,External Data Reference
+11,Género,PRE,1.0,2,0.5683,Género
+12,Campus,REDUNDANT,1.0,38,0.538,Campus
+13,Campus,PRE,1.0,38,0.538,Campus
+14,Programa,REDUNDANT,1.0,246,0.6213,Programa
+15,programa nombre,PRE,1.0,243,0.6211,programa nombre
+16,Nivel,REDUNDANT,1.0,4,0.5168,Nivel
+17,nivel_descripción,PRE,1.0,4,0.5167,nivel_descripción
+18,escuela,PRE,1.0,7,0.5433,escuela
+19,años de graduación,PRE,1.0,68,0.6572,años de graduación
+20,Decada,REDUNDANT,1.0,9,0.645,Decada
+21,lustro,REDUNDANT,1.0,16,0.6531,lustro
+22,LocationLatitude,META,0.993,3509,,Location Latitude
+23,LocationLongitude,META,0.993,3517,,Location Longitude
+24,DistributionChannel,META,1.0,3,0.5034,Distribution Channel
+25,UserLanguage,META,1.0,2,0.5217,User Language
+26,Q1,EXCLUDED_AMBIGUOUS,1.0,4,0.568,You are: - Selected Choice
+27,Q1_4_TEXT,OPEN_TEXT,0.001,22,0.5004,You are: - I prefer describe myself like as: - Text
+28,Q1.1_1,PRE,1.0,71,0.6479,How old are you?
+29,Q2,PRE,1.0,43,0.5045,nationality
+30,Q3,POST_LEAKAGE,1.0,87,0.5479,living country
+31,Q3.1_1,POST_LEAKAGE,0.818,32,0.5807,In which state do you live?
+32,Q4,PRE,1.0,44,0.5061,living country - before studies
+33,Q4.1_1,PRE,0.958,32,0.5192,living state - before studies
+34,Q5_1,PRE,1.0,8,0.517,Which is the education level of your parents? - Father
+35,Q5_2,PRE,1.0,8,0.5341,Which is the education level of your parents? - Mother
+36,Q5.1_1,PRE,0.99,10,0.5846,Which of the following best describes the occupation of your father and mother when you began your studies at Tecnologico de Monterrey? - Father
+37,Q5.1_2,PRE,0.998,10,0.5502,Which of the following best describes the occupation of your father and mother when you began your studies at Tecnologico de Monterrey? - Mother
+38,Q6,PRE,1.0,2,0.5759,"During your studies at Tecnologico de Monterrey, did you receive the support of any scholarship (scholarship is understood as economic resources, which you did not have to reimburse at the end of your program)"
+39,Q6.1_1,PRE,0.583,97,0.5737,What percentage of support did you receive from the scholarship?
+40,Q7,POST_LEAKAGE,1.0,3,0.5279,Have you completed postgraduate studies?
+41,Q8#1_1,POST_LEAKAGE,0.563,4,0.5181,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Study level - Program 1"
+42,Q8#1_2,POST_LEAKAGE,0.172,4,0.5294,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Study level - Program 2"
+43,Q8#1_3,POST_LEAKAGE,0.043,4,0.5132,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Study level - Program 3"
+44,Q8#2_1,POST_LEAKAGE,0.529,110,0.5266,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - University - Program 1"
+45,Q8#2_2,POST_LEAKAGE,0.161,100,0.5263,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - University - Program 2"
+46,Q8#2_3,POST_LEAKAGE,0.04,79,0.5124,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - University - Program 3"
+47,Q8.1#1_1,POST_LEAKAGE,0.564,12,0.5049,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Years in the program - Program 1"
+48,Q8.1#1_2,POST_LEAKAGE,0.194,12,0.5329,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Years in the program - Program 2"
+49,Q8.1#1_3,POST_LEAKAGE,0.052,12,0.5138,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Years in the program - Program 3"
+50,Q8.1#2_1,POST_LEAKAGE,0.565,2,0.5132,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Earned the title - Program 1"
+51,Q8.1#2_2,POST_LEAKAGE,0.193,2,0.5314,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Earned the title - Program 2"
+52,Q8.1#2_3,POST_LEAKAGE,0.052,2,0.514,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Earned the title - Program 3"
+53,Q8.1#3_1,POST_LEAKAGE,0.491,63,0.5663,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - In which year did you earn your degree? - Program 1"
+54,Q8.1#3_2,POST_LEAKAGE,0.164,58,0.5301,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - In which year did you earn your degree? - Program 2"
+55,Q8.1#3_3,POST_LEAKAGE,0.044,50,0.5122,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - In which year did you earn your degree? - Program 3"
+56,Q9,POST_LEAKAGE,1.0,6,0.7321,Please select the option that best describes your current situation - Selected Choice
+57,Q9_6_TEXT,OPEN_TEXT,0.018,316,0.502,"Please select the option that best describes your current situation - Not employed and not looking for employment, why? - Text"
+58,Q10_1,POST_LEAKAGE,0.933,98,0.5312,How many hours do you usually work per week?
+59,Q11#1_1,POST_LEAKAGE,0.994,16,0.6396,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Position - 1. Your first formal job after graduating from professional level
+60,Q11#1_2,POST_LEAKAGE,0.974,16,0.748,"Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Position - 2. Current job position (If you are not currently working, describe the last job position)"
+61,Q11#2_1,POST_LEAKAGE,0.904,20,0.5564,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Sector - 1. Your first formal job after graduating from professional level
+62,Q11#2_2,POST_LEAKAGE,0.884,20,0.5808,"Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Sector - 2. Current job position (If you are not currently working, describe the last job position)"
+63,Q11.1#1_1,POST_LEAKAGE,0.968,8,0.5713,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Organization size - 1. Your first formal job after graduating from professional level
+64,Q11.1#1_2,POST_LEAKAGE,0.95,8,0.6793,"Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Organization size - 2. Current job position (If you are not currently working, describe the last job position)"
+65,Q11.1#2_1,POST_LEAKAGE,0.897,65,0.6399,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Initial year at the position - 1. Your first formal job after graduating from professional level
+66,Q11.1#2_2,POST_LEAKAGE,0.875,55,0.5919,"Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Initial year at the position - 2. Current job position (If you are not currently working, describe the last job position)"
+67,Q12#1_1_1,POST_LEAKAGE,0.962,1060,,"salary - Gross monthly income (before taxes, numbers only) - 1. Your first formal job after graduating from professional level - (pesos per month)"
+68,Q12#1_2_1,POST_LEAKAGE,0.951,1834,,"salary - Gross monthly income (before taxes, numbers only) - 2. Current job position (If you are not currently working, describe the las... - 2. Current job position (If you are not currently working, describe the last job position) - (pesos per month)"
+69,Q13#1_1,POST_LEAKAGE,0.994,55,0.5487,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - Country - 1. Your first formal job after graduating from professional level"
+70,Q13#1_2,POST_LEAKAGE,0.981,56,0.5969,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - Country - 2. Current job position (If you are not currently working, describe the last job position)"
+71,Q13.1#1_1,POST_LEAKAGE,0.763,32,0.5574,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - State - 1. Your first formal job after graduating from professional level"
+72,Q13.1#1_2,POST_LEAKAGE,0.631,32,0.6217,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - State - 2. Current job position (If you are not currently working, describe the last job position)"
+73,Q14,POST_LEAKAGE,1.0,10,0.575,"Taking into consideration all relevant aspects of your work experience provided by your current job, on a scale of 1 to 10, where 1 is Not satisfied and 10 is Very satisfied, how satisfied are you with your current job?"
+74,Q15,POST_LEAKAGE,1.0,11,0.5607,"Working brings different benefits in addition to a salary, such as personal development, learning, personal relationships, personal fulfillment, among others. Based on the monthly salary that you have reported in this survey, how much do you value these intangible benefits that you may or may not receive from your current job:"
+75,Q16,POST_LEAKAGE,1.0,2,0.5043,"After your graduation, have you worked abroad during your professional career?"
+76,Q17,POST_LEAKAGE,0.318,12,0.507,How many years have you worked abroad ?
+77,Q18_1_1,POST_LEAKAGE,0.921,2,0.611,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - VP/ Deputy Director"
+78,Q18_2_1,POST_LEAKAGE,0.931,2,0.6838,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Chief Executive Officer (CEO)"
+79,Q18_3_1,POST_LEAKAGE,0.968,2,0.6524,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Director in some area of a company (Finance, Operations, Sales, Human Resources, IT, Logistics and others)"
+80,Q18_4_1,POST_LEAKAGE,0.906,2,0.567,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Head of  a secretariat, institute, agency or social and/or public organization, NGO"
+81,Q18_5_1,POST_LEAKAGE,0.898,2,0.5495,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Elected office position (Congressman, Senator, Mayor, Governor, etc. )"
+82,Q18.1#1_1,POST_LEAKAGE,0.142,11,0.5755,¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - VP/ Deputy Director
+83,Q18.1#1_2,POST_LEAKAGE,0.153,11,0.6623,¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Chief Executive Officer (CEO)
+84,Q18.1#1_3,POST_LEAKAGE,0.334,11,0.6361,"¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Director in some area of a company (Finance, Operations, Sales, Human Resources, IT, Logistics and others)"
+85,Q18.1#1_4,POST_LEAKAGE,0.043,11,0.5242,"¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Head of  a secretariat, institute, agency or social and/or public organization, NGO"
+86,Q18.1#1_5,POST_LEAKAGE,0.005,11,0.5035,"¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Elected office position (Congressman, Senator, Mayor , Governor, etc. )"
+87,Q19,POST_LEAKAGE,1.0,6,0.6133,"In your current job position, how many people report to you?"
+88,Q20,POST_LEAKAGE,1.0,10,0.5398,"In your current job, how often do you apply the knowledge, skills and/or technology tools specific to your LAST academic program studied at Tecnológico de Monterrey? (On a scale from 1 to 10 where 1=Never and 10=Always) -"
+89,Q21_1,POST_LEAKAGE,1.0,10,0.5117,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 1. Self-knowledge and management: Know yourself and be a good planner and manager."
+90,Q21_2,POST_LEAKAGE,1.0,10,0.6234,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 2. Innovative entrepreneurship: Not only start companies but be an agent of change, innovative and with social impact."
+91,Q21_3,POST_LEAKAGE,1.0,10,0.5124,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 3. Social intelligence: Knowing how to relate and interact with other people and cultures, as well as knowing how to negotiate."
+92,Q21_4,POST_LEAKAGE,1.0,10,0.5123,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 4. Ethics and citizenship: Develop a sense of citizenship, honesty and act with integrity and ethics."
+93,Q21_5,POST_LEAKAGE,1.0,10,0.5041,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 5. Reasoning for complexity: Recognize that the world is complex and know how to use methodologies and strategies such as design thinking, critical thinking and learning to learn."
+94,Q21_6,POST_LEAKAGE,1.0,10,0.5052,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 6. Communication: Use the native language well orally and in writing. In addition to being efficient when presenting an idea and mastering other languages."
+95,Q21_7,POST_LEAKAGE,1.0,10,0.5166,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnológico de Monterrey). - 7. Digital transformation: Use technology to enhance and make processes more efficient."
+96,Q21.1_1,POST_LEAKAGE,0.997,10,0.5347,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 1. Self-knowledge and management: Know yourself and be a good planner and manager.
+97,Q21.1_2,POST_LEAKAGE,0.996,10,0.676,"UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 2. Innovative entrepreneurship: Not only start companies but be an agent of change, innovative and with social impact."
+98,Q21.1_3,POST_LEAKAGE,0.995,10,0.5207,"UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 3. Social intelligence: Knowing how to relate and interact with other people and cultures, as well as knowing how to negotiate."
+99,Q21.1_4,POST_LEAKAGE,0.994,10,0.5091,"UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 4. Ethics and citizenship: Develop a sense of citizenship, honesty and act with integrity and ethics."
+100,Q21.1_5,POST_LEAKAGE,0.995,10,0.4975,"UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 5. Reasoning for complexity: Recognize that the world is complex and know how to use methodologies and strategies such as design thinking, critical thinking and learning to learn."
+101,Q21.1_6,POST_LEAKAGE,0.996,10,0.5135,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 6. Communication: Use the native language well orally and in writing. In addition to being efficient when presenting an idea and mastering other languages.
+102,Q21.1_7,POST_LEAKAGE,0.995,10,0.4942,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement level. - 7. Digital transformation: Use technology to enhance and make processes more efficient.
+103,Q22_2,EXCLUDED_AMBIGUOUS,0.414,3,0.5144,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - My family has pushed me to achieve them"
+104,Q22_3,EXCLUDED_AMBIGUOUS,0.543,2,0.5314,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - I took courses or diplomas (in presence or online)"
+105,Q22_4,EXCLUDED_AMBIGUOUS,0.37,2,0.5092,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - I earned other academic degree  (eg Master's or Doctorate)"
+106,Q22_5,EXCLUDED_AMBIGUOUS,0.929,1,,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - Through work experience"
+107,Q23,TARGET_SOURCE,1.0,2,1.0,"Since graduating from Tecnológico de Monterrey, have you founded a company, either as part of the group of partners or as owner? By partner we mean those who contributed money and/or work to start the company"
+108,Q24,ENTREP_DETAIL,0.381,11,0.9971,How many companies have you founded?
+109,Q25,ENTREP_DETAIL,0.381,12,0.9983,How many are still in operation (actives)?
+110,Q26,ENTREP_DETAIL,0.381,2,1.0,Did any of the companies you founded receive support from the Entrepreneurship Ecosystem: Entrepreneurial Program or the incubator program at Tecnologico de Monterrey?
+111,Q27#1_1,ENTREP_DETAIL,0.376,19,0.9936,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 1"
+112,Q27#1_2,ENTREP_DETAIL,0.173,19,0.7275,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 2"
+113,Q27#1_3,ENTREP_DETAIL,0.072,19,0.5949,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 3"
+114,Q27#1_4,ENTREP_DETAIL,0.031,19,0.5401,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 4"
+115,Q27#1_5,ENTREP_DETAIL,0.016,19,0.5212,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 5"
+116,Q27#2_1,ENTREP_DETAIL,0.342,59,0.9495,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 1"
+117,Q27#2_2,ENTREP_DETAIL,0.156,58,0.7054,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 2"
+118,Q27#2_3,ENTREP_DETAIL,0.064,47,0.5844,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 3"
+119,Q27#2_4,ENTREP_DETAIL,0.027,41,0.5355,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 4"
+120,Q27#2_5,ENTREP_DETAIL,0.014,38,0.5189,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 5"
+121,Q27.1#1_1,ENTREP_DETAIL,0.371,9,0.9867,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 1"
+122,Q27.1#1_2,ENTREP_DETAIL,0.169,9,0.7218,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 2"
+123,Q27.1#1_3,ENTREP_DETAIL,0.07,9,0.5915,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 3"
+124,Q27.1#1_4,ENTREP_DETAIL,0.029,9,0.5385,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 4"
+125,Q27.1#1_5,ENTREP_DETAIL,0.015,9,0.52,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 5"
+126,Q27.1#2_1,ENTREP_DETAIL,0.366,8,0.9808,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 1"
+127,Q27.1#2_2,ENTREP_DETAIL,0.166,8,0.7175,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 2"
+128,Q27.1#2_3,ENTREP_DETAIL,0.067,8,0.5886,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 3"
+129,Q27.1#2_4,ENTREP_DETAIL,0.028,8,0.5369,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 4"
+130,Q27.1#2_5,ENTREP_DETAIL,0.015,7,0.5195,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 5"
+131,Q27.1#3_1,ENTREP_DETAIL,0.33,45,0.9338,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 1"
+132,Q27.1#3_2,ENTREP_DETAIL,0.148,41,0.695,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 2"
+133,Q27.1#3_3,ENTREP_DETAIL,0.06,29,0.5793,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 3"
+134,Q27.1#3_4,ENTREP_DETAIL,0.026,25,0.5336,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 4"
+135,Q27.1#3_5,ENTREP_DETAIL,0.013,20,0.5173,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 5"
+136,Q28#1_1_1,ENTREP_DETAIL,0.329,613,,"Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 1 - Less than 10,000"
+137,Q28#1_2_1,ENTREP_DETAIL,0.147,401,,"Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 2 - Less than 10,000"
+138,Q28#1_3_1,ENTREP_DETAIL,0.061,266,0.54,"Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 3 - Less than 10,000"
+139,Q28#1_4_1,ENTREP_DETAIL,0.025,158,0.5104,"Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 4 - Less than 10,000"
+140,Q28#1_5_1,ENTREP_DETAIL,0.013,112,0.5025,"Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 5 - Less than 10,000"
+141,Q29,POST_LEAKAGE,1.0,2,0.5672,Have you participated as an Advisor in any Advisory Boards of a company?
+142,Q30,POST_LEAKAGE,0.132,11,0.5666,In how many Advisory Boards?
+143,Q31,POST_LEAKAGE,1.0,2,0.5412,"Since graduating from Tecnológico de Monterrey, have you founded a non-profit organization, as part of the founding group or main founder?"
+144,Q32,POST_LEAKAGE,0.07,8,0.5414,How many organizations have you founded?
+145,Q33,POST_LEAKAGE,0.07,11,0.5413,How many are still in operation (actives)?
+146,Q34#1_1,POST_LEAKAGE,0.068,15,0.5408,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 1"
+147,Q34#1_2,POST_LEAKAGE,0.014,15,0.5106,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 2"
+148,Q34#1_3,POST_LEAKAGE,0.003,15,0.5029,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 3"
+149,Q34#1_4,POST_LEAKAGE,0.001,13,0.5007,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 4"
+150,Q34#1_5,POST_LEAKAGE,0.0,6,0.5002,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 5"
+151,Q34#2_1,POST_LEAKAGE,0.063,51,0.5366,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 1"
+152,Q34#2_2,POST_LEAKAGE,0.013,48,0.5093,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 2"
+153,Q34#2_3,POST_LEAKAGE,0.003,30,0.5024,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 3"
+154,Q34#2_4,POST_LEAKAGE,0.001,13,0.5005,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 4"
+155,Q34#2_5,POST_LEAKAGE,0.0,6,0.5002,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 5"
+156,Q35#1_1,POST_LEAKAGE,0.066,9,0.54,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 1"
+157,Q35#1_2,POST_LEAKAGE,0.013,9,0.5097,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 2"
+158,Q35#1_3,POST_LEAKAGE,0.003,9,0.5029,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 3"
+159,Q35#1_4,POST_LEAKAGE,0.001,7,0.5007,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 4"
+160,Q35#1_5,POST_LEAKAGE,0.0,4,0.5002,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 5"
+161,Q35#2_1,POST_LEAKAGE,0.064,8,0.5393,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 1"
+162,Q35#2_2,POST_LEAKAGE,0.013,8,0.5093,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 2"
+163,Q35#2_3,POST_LEAKAGE,0.003,6,0.5027,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 3"
+164,Q35#2_4,POST_LEAKAGE,0.001,5,0.5006,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 4"
+165,Q35#2_5,POST_LEAKAGE,0.0,3,0.5002,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 5"
+166,Q35#3_1,POST_LEAKAGE,0.059,35,0.5343,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 1"
+167,Q35#3_2,POST_LEAKAGE,0.011,20,0.5081,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 2"
+168,Q35#3_3,POST_LEAKAGE,0.003,8,0.5025,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 3"
+169,Q35#3_4,POST_LEAKAGE,0.001,5,0.5007,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 4"
+170,Q35#3_5,POST_LEAKAGE,0.0,1,,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 5"
+171,Q36,POST_LEAKAGE,1.0,2,0.5408,Do you regularly donate money to social organizations?
+172,Q37,POST_LEAKAGE,0.384,4,0.5721,"How much money per year do you donate to social organizations? If you donate in another currency, please select an approximate amount in Mexican pesos.."
+173,Q38,POST_LEAKAGE,1.0,2,0.5238,"During the last year, have you done any volunteer work (unpaid) for social organizations?"
+174,Q39_1,POST_LEAKAGE,0.339,85,0.5326,Would you please share an estimate amount of how many hours per MONTH you donate to social organizations? - hours per month
+175,Q40_1,POST_LEAKAGE,1.0,2,0.517,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Books"
+176,Q40_2,POST_LEAKAGE,1.0,2,0.5088,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Book Chapters"
+177,Q40_3,POST_LEAKAGE,1.0,2,0.5028,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Articles in scientific journals"
+178,Q40_4,POST_LEAKAGE,1.0,2,0.5398,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Opinion articles, essay or professional magazines articles"
+179,Q40_5,POST_LEAKAGE,1.0,2,0.5258,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Presentations in arbitrated research congresses"
+180,Q40_6,POST_LEAKAGE,1.0,2,0.5328,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Innovations with intellectual or industrial property (example: patents, copyrights, utility models)"
+181,Q40_7,POST_LEAKAGE,1.0,2,0.5367,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Innovations without intellectual or industrial property"
+182,Q40.1#1_1,POST_LEAKAGE,0.051,7,0.517,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Books"
+183,Q40.1#1_2,POST_LEAKAGE,0.072,7,0.5078,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Book Chapters"
+184,Q40.1#1_3,POST_LEAKAGE,0.106,7,0.504,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Articles in scientific journals"
+185,Q40.1#1_4,POST_LEAKAGE,0.176,7,0.5397,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Opinion articles, essay or professional magazines articles"
+186,Q40.1#1_5,POST_LEAKAGE,0.175,7,0.5252,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Presentations in arbitrated research congresses"
+187,Q40.1#1_6,POST_LEAKAGE,0.079,7,0.5318,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Innovations with intellectual or industrial property (example: patents, copyrights, utility models)"
+188,Q40.1#1_7,POST_LEAKAGE,0.178,7,0.5351,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Innovations without intellectual or industrial property"
+189,Q41,POST_LEAKAGE,0.033,3,0.5088,"Do you have a researcher profile in any research network or bibliographic database (e.g. Scopus, ResearchGate, Google Scholar or ORCID)?"
+190,Q42_1,POST_LEAKAGE,1.0,10,0.555,"Please rate each of the following statements using the appropiare scale: - In general, how happy or unhappy do you usually feel?
+ extremely unhappy:Where 1=Extremely unhappy, 10=Extremely happy"
+191,Q42_2,POST_LEAKAGE,1.0,10,0.5426,"Please rate each of the following statements using the appropiare scale: - Overall, how satisfied are you with life as a whole these days??
+ Where 1 = Not satisfied at all, 10 = Completely Satisfied"
+192,Q42_3,POST_LEAKAGE,1.0,10,0.5681,"Please rate each of the following statements using the appropiare scale: - IOverall, to what extent do you feel the things you do in your life are worthwhile? 
+ Where 1 is = Not at All Worthwhile, and 10 = Completely Worthwhile"
+193,Q42_4,POST_LEAKAGE,1.0,10,0.542,"Please rate each of the following statements using the appropiare scale: - In general, how would you rate your physical health?
+ Where 1 = Very poor physical health, 10 = excellent physical health"
+194,Q42_5,POST_LEAKAGE,1.0,10,0.5806,"Please rate each of the following statements using the appropiare scale: - How would you rate your overall mental health?
+ Where 1= very poor mental health, 10= excellent mental health"
+195,Q42_6,POST_LEAKAGE,1.0,10,0.5271,"Please rate each of the following statements using the appropiare scale: - I always act to promote good in all circumstances, even in difficult and challenging  situations 
+ Where 1= Not true about me, 10 = Completely true about me"
+196,Q42_7,POST_LEAKAGE,1.0,10,0.5418,"Please rate each of the following statements using the appropiare scale: - I am always able to give up some happiness now for greater happiness later.
+ Where 1= not true of me, 10 = totally true of me"
+197,Q42_8,POST_LEAKAGE,1.0,10,0.5252,"Please rate each of the following statements using the appropiare scale: - I am content with my friendships and relationships.
+ Where 1 = strongly disagree, 10= Totally agree"
+198,Q42_9,POST_LEAKAGE,1.0,10,0.5252,"Please rate each of the following statements using the appropiare scale: - My relationships are as satisfying as I would want them to be 
+ Where 1= strongly disagree, 10= Totally agree"
+199,Q42_10,POST_LEAKAGE,1.0,10,0.5127,"Please rate each of the following statements using the appropiare scale: - How often do you worry about being able to meet normal monthly living expenses?
+ Where 1= worry all of the time, 10= Do not ever worry"
+200,Q42_11,POST_LEAKAGE,1.0,10,0.5048,"Please rate each of the following statements using the appropiare scale: - How often do you worry about safety, food, or housing?
+ Where 1= worry all the time, 10= Do not ever worry"
+201,Q42_12,POST_LEAKAGE,1.0,10,0.5778,"Please rate each of the following statements using the appropiare scale: - I understand my purpose in life 
+ Where 1 = strongly disagree, 10 = Strongly agree"
+202,Q43,POST_LEAKAGE,1.0,3,0.5119,"According to your professional experience, how do you consider the preparedness received at Tecnologico de Monterrey compared to the preparedness of graduates from other universities?"
+203,Q44_1,POST_LEAKAGE,1.0,11,0.5087,"Please rate on a scale of 0 to 10 the education you received at the Tecnologico de Monterrey, where 0 is Bad and 10 is Excellent - The education I received at Tecnológico de Monterrey was:"
+204,Q45_1,POST_LEAKAGE,1.0,11,0.5265,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I trust Tec de Monterrey"
+205,Q45_2,POST_LEAKAGE,1.0,11,0.5104,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I feel committed to supporting Tec de Monterrey"
+206,Q45_3,POST_LEAKAGE,1.0,11,0.5096,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - If I were to study again in the future, Tecnológico de Monterrey would be my favorite"
+207,Q45_4,POST_LEAKAGE,1.0,11,0.5107,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I would recommend others to study at Tec de Monterrey"
+208,Q45_5,POST_LEAKAGE,1.0,11,0.5107,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - Tec de Monterrey is always in my heart"
+209,Q46#1_1,EXCLUDED_AMBIGUOUS,0.996,2,0.5149,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - a. Is or was your sentimental partner"
+210,Q46#1_2,EXCLUDED_AMBIGUOUS,0.991,2,0.6003,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - b. Is or was your partner in companies or organizations"
+211,Q46#1_3,EXCLUDED_AMBIGUOUS,0.998,2,0.4984,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - c. Is or was one of your main friends"
+212,Q46#1_4,EXCLUDED_AMBIGUOUS,0.995,2,0.5059,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - d. Made it easy for you to find good jobs"
+213,Q47_1,POST_LEAKAGE,1.0,10,0.5008,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - Climate change threatens my personal life and life in my town."
+214,Q47_2,POST_LEAKAGE,1.0,10,0.5367,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - Have a sustainable lifestyle and habits to contribute caring for the environment."
+215,Q47_3,POST_LEAKAGE,1.0,10,0.5148,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - My stay at the Tecnologico de Monterrey contributed to developing a greater sensitivity and awareness about the importance of caring for the environment, climate change and/or sustainability."
+216,Q48,POST_LEAKAGE,1.0,2,0.5373,Do you directly contribute to protecting the environment and/or combating climate change?
+217,Q49_1,POST_LEAKAGE,0.028,1,,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Public policy design
+218,Q49_6,POST_LEAKAGE,0.147,1,,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Through technological innovation/practical solutions/process improvement
+219,Q49_7,POST_LEAKAGE,0.056,1,,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Through research
+220,Q49_8,POST_LEAKAGE,0.109,1,,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Social work with communities
+221,Q49_9,POST_LEAKAGE,0.324,1,,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Awareness raising and dissemination of relevant information
+222,Q49_10,POST_LEAKAGE,0.121,1,,"Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Other, which one?"
+223,Q49_10_TEXT,OPEN_TEXT,0.116,2612,,"Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Other, which one? - Text"
+224,Q50,OPEN_TEXT,0.832,20382,,How has Tecnológico de Monterrey contributed to your life?
+225,Q51,OPEN_TEXT,0.827,18809,,"If you could indicate a single area of opportunity that the Tecnologico de Monterrey should focus on the next 5 years, which would you propose?"

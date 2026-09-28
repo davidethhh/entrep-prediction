@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Blocks any commit containing individual-level data files.
+blocked=$(git diff --cached --name-only | grep -Ei '\.(xlsx|xls|pkl|pickle|parquet|feather|sav|dta)$|^data/(raw|processed)/[^.]' )
+if [ -n "$blocked" ]; then
+  echo "BLOCKED: these files may contain survey data and must not be committed:"
+  echo "$blocked"
+  echo "Unstage them with: git restore --staged <file>"
+  exit 1
+fi

@@ -1,0 +1,40 @@
+# ===== DATA: NEVER COMMITTED (IRB + restricted-access data statement) =====
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.xlsx
+*.xls
+*.csv.gz
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.sav
+*.dta
+
+# Allow aggregate result tables (no individual-level data)
+!results/*.csv
+
+# ===== Python =====
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ===== LaTeX build artefacts =====
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.toc
+
+# ===== OS / editor =====
+.DS_Store
+.vscode/*.log

@@ -1,0 +1,15 @@
+tier,description,model,n_extra,roc_auc,roc_auc_sd,pr_auc,recall_pos
+T0_audited,16 strictly pre-graduation predictors,LR,0,0.7126,0.0061,0.6049,0.428
+T0_audited,16 strictly pre-graduation predictors,HGB,0,0.7115,0.0053,0.6043,0.412
+T1a_Q21_at_grad,+ competencies rated as of graduation (recalled),LR,7,0.7463,0.0071,0.6463,0.485
+T1a_Q21_at_grad,+ competencies rated as of graduation (recalled),HGB,7,0.745,0.005,0.643,0.467
+T1c_Q46_network,"+ Tec contacts, current status",LR,4,0.7425,0.0042,0.6404,0.473
+T1c_Q46_network,"+ Tec contacts, current status",HGB,4,0.7439,0.0043,0.641,0.467
+T1b_Q21_today,+ competencies rated today,LR,7,0.7672,0.0054,0.6702,0.531
+T1b_Q21_today,+ competencies rated today,HGB,7,0.7671,0.0049,0.6695,0.518
+T2_career,+ post-graduation career variables,LR,11,0.8304,0.0074,0.7987,0.577
+T2_career,+ post-graduation career variables,HGB,11,0.8325,0.0063,0.8044,0.575
+T2_T1b_combined,+ career and today's competencies,LR,18,0.8423,0.0062,0.8098,0.598
+T2_T1b_combined,+ career and today's competencies,HGB,18,0.8451,0.0053,0.8159,0.596
+T3_structural,+ one founders-only item (structural leak),LR,1,0.9994,0.0003,0.9994,0.994
+T3_structural,+ one founders-only item (structural leak),HGB,1,0.9992,0.0006,0.9992,0.994
