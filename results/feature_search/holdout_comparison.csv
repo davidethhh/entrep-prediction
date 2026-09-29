@@ -1,0 +1,6 @@
+model,holdout_auc,diff_vs_full,ci_low,ci_high
+"Full model, all 8 blocks (LR)",0.6596,0.0,0.0,0.0
+Search winner: COHORT+PROGRAM+GENDER+FAMILY_OCC+FAMILY_EDU+SCHOLARSHIP+ORIGIN (LR),0.6597,-0.0,-0.0034,0.0036
+Full + 5 ESA engineered features (LR),0.6605,0.0009,-0.0013,0.0031
+"Full, gradient boosting (interactions)",0.654,-0.0057,-0.0148,0.0035
+"Full + engineered, gradient boosting",0.6559,-0.0037,-0.0129,0.0064

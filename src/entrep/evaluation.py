@@ -1,4 +1,5 @@
 """Repeated stratified CV with fold-internal fitting."""
+import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import (average_precision_score, brier_score_loss, f1_score,
@@ -32,6 +33,16 @@ def evaluate(estimator, preprocessor, X, y, n_folds=N_FOLDS, n_repeats=N_REPEATS
                 "accuracy": (pred == yte).mean(),
             })
     return pd.DataFrame(rows)
+
+
+def oof_predictions(estimator, preprocessor, X, y, n_folds=N_FOLDS, seed=SEED):
+    """Out-of-fold predicted probabilities; each row scored once as test data."""
+    out = np.zeros(len(y))
+    for tr, te in StratifiedKFold(n_folds, shuffle=True, random_state=seed).split(X, y):
+        pipe = Pipeline([("prep", clone(preprocessor)), ("clf", clone(estimator))])
+        pipe.fit(X.iloc[tr], y.iloc[tr])
+        out[te] = pipe.predict_proba(X.iloc[te])[:, 1]
+    return out
 
 
 def summarise(folds: pd.DataFrame, name: str) -> dict:

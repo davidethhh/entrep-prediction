@@ -13,8 +13,11 @@ data/processed/*
 *.sav
 *.dta
 
-# Allow aggregate result tables (no individual-level data)
-!results/*.csv
+# Allow aggregate result tables and figures (no individual-level data)
+!results/**/*.csv
+!results/**/*.json
+!figures/*.png
+!figures/*.pdf
 
 # ===== Python =====
 .venv/

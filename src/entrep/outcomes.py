@@ -29,9 +29,17 @@ def first_founding_year(raw: pd.DataFrame) -> pd.Series:
     return years.min(axis=1)
 
 
-def build_outcome(audited, raw, population="undergrad", horizon=None):
+def build_outcome(audited, raw, population="undergrad", horizon=None,
+                  exclude_pregrad_founders=False, missing_year="exclude"):
     """Return (mask, y): boolean row mask over `audited` and the 0/1 target
-    for the selected rows. `horizon=None` gives the 'ever founded' outcome."""
+    for the selected rows.
+
+    horizon=None            -> 'ever founded'.
+    exclude_pregrad_founders-> drop founders whose first company predates graduation.
+    missing_year            -> for founders with no founding year:
+                               'exclude' (default), 'positive' or 'negative'
+                               (the last two give the bounds of the exclusion).
+    """
     raw = align_raw_to_audited(raw, audited)
     founder = audited["is_entrepreneur"].values == 1
     mask = np.ones(len(audited), dtype=bool)
@@ -46,7 +54,13 @@ def build_outcome(audited, raw, population="undergrad", horizon=None):
     sy = survey_year(raw)
     gy = audited["Graduation_Year"]
     first = first_founding_year(raw)
+    no_year = founder & first.isna().values
     mask &= gy.notna().values & (gy <= sy - horizon).values
-    mask &= ~(founder & first.isna().values)
+    if missing_year == "exclude":
+        mask &= ~no_year
+    if exclude_pregrad_founders:
+        mask &= ~(founder & (first < gy).values)
     y = (founder & (first <= gy + horizon).values).astype(int)
+    if missing_year == "positive":
+        y = np.where(no_year, 1, y)
     return mask, y[mask]

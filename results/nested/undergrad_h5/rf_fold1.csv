@@ -1,0 +1,2 @@
+model,fold,n_test,roc_auc,pr_auc,brier,brier_base,top10_precision,top10_lift,base_rate,best_params,inner_auc
+rf,1,3359,0.6633072729741789,0.31261825020988826,0.14733811275264203,0.15533249098260543,0.35714285714285715,1.8570322865988502,0.19231914260196487,"{""min_samples_leaf"": 10, ""max_features"": ""sqrt""}",0.6650682444240666

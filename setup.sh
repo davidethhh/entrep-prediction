@@ -11,7 +11,10 @@ pip install -r requirements.txt
 pip install -e .
 pip freeze > requirements-lock.txt
 
-git config core.hooksPath .githooks
+# Make the package importable even if editable-install registration is skipped (macOS quirk)
+echo 'export PYTHONPATH="$VIRTUAL_ENV/../src"' >> .venv/bin/activate
+
+git config core.hooksPath .githooks 2>/dev/null || true
 python -m ipykernel install --user --name entrep --display-name "Python (entrep)"
 
 echo

@@ -1,0 +1,2 @@
+model,fold,n_test,roc_auc,pr_auc,brier,brier_base,top10_precision,top10_lift,base_rate,best_params,inner_auc
+hgb,1,2437,0.6322607955958945,0.41916018555429635,0.2000425644672927,0.20981925692826484,0.5245901639344263,1.751268807545475,0.299548625359048,"{""min_samples_leaf"": 100, ""max_leaf_nodes"": 7, ""max_features"": 0.6, ""learning_rate"": 0.1, ""l2_regularization"": 1.0}",0.6437212514757754

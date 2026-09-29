@@ -4,10 +4,14 @@ Outer loop: stratified K folds; each person is scored exactly once as test data.
 Inner loop: hyperparameters chosen by CV on the outer TRAINING rows only.
 So the reported performance never benefits from tuning on the test data.
 
+Out-of-fold predictions are saved to results/nested/<tag>/<model>_oof.csv
+for the ROC figure (script 08).
+
 Run one model at a time (all folds), or one fold at a time for slow models:
     python scripts/04_nested_cv.py --model lr
     python scripts/04_nested_cv.py --model svm --fold 0
     python scripts/04_nested_cv.py --summarise
+Secondary outcomes: --horizon 0 (ever founded), --horizon 5, --population all
 """
 import argparse
 import itertools
@@ -17,7 +21,6 @@ import warnings
 
 import numpy as np
 import pandas as pd
-from sklearn.base import clone
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
@@ -32,7 +35,6 @@ from entrep.outcomes import build_outcome
 from entrep.preprocessing import build_preprocessor
 
 warnings.filterwarnings("ignore")
-OUT = C.RESULTS / "nested"
 
 # name -> (estimator factory, needs scaling, list of param dicts)
 MODELS = {
@@ -52,12 +54,19 @@ MODELS = {
                                    "min_samples_leaf": [20, 50, 100], "l2_regularization": [0.0, 1.0, 5.0],
                                    "max_features": [0.6, 1.0]}, n_iter=10, random_state=C.SEED))),
 }
+ORDER = ["exposure_only", "lr", "svm", "mlp", "rf", "hgb"]
+
+
+def tag_for(a):
+    return f"{a.population}_h{a.horizon or 'ever'}"
 
 
 def scores(pipe, X):
-    """Continuous score for ranking metrics (AUC) during tuning."""
-    return pipe.decision_function(X) if hasattr(pipe[-1], "decision_function") and not hasattr(pipe[-1], "predict_proba") \
-        else pipe.predict_proba(X)[:, 1]
+    """Continuous score for ranking metrics during tuning (SVC without probability)."""
+    est = pipe[-1]
+    if hasattr(est, "predict_proba"):
+        return pipe.predict_proba(X)[:, 1]
+    return pipe.decision_function(X)
 
 
 def make_pipe(model, params, numeric, categorical, probability=False):
@@ -86,28 +95,35 @@ def run_fold(model, k, X, y, numeric, categorical, outer_folds, inner_folds):
     p = pipe.predict_proba(X.iloc[te])[:, 1]
     yt = y.iloc[te].values
     top = p >= np.quantile(p, 0.9)
-    return {"model": model, "fold": k, "n_test": len(te),
-            "roc_auc": roc_auc_score(yt, p), "pr_auc": average_precision_score(yt, p),
-            "brier": brier_score_loss(yt, p), "brier_base": brier_score_loss(yt, np.full_like(p, ytr.mean())),
-            "top10_precision": yt[top].mean(), "top10_lift": yt[top].mean() / yt.mean(),
-            "base_rate": yt.mean(), "best_params": json.dumps(best), "inner_auc": best_auc}
+    metrics = {"model": model, "fold": k, "n_test": len(te),
+               "roc_auc": roc_auc_score(yt, p), "pr_auc": average_precision_score(yt, p),
+               "brier": brier_score_loss(yt, p), "brier_base": brier_score_loss(yt, np.full_like(p, ytr.mean())),
+               "top10_precision": yt[top].mean(), "top10_lift": yt[top].mean() / yt.mean(),
+               "base_rate": yt.mean(), "best_params": json.dumps(best), "inner_auc": best_auc}
+    oof = pd.DataFrame({"row": te, "fold": k, "y": yt, "p": p})
+    return metrics, oof
 
 
-def summarise():
-    files = sorted(OUT.glob("*_fold*.csv"))
+def summarise(outdir, tag):
+    files = sorted(f for f in outdir.glob("*_fold*.csv") if not f.name.endswith("_oof.csv"))
     df = pd.concat([pd.read_csv(f) for f in files])
-    order = ["exposure_only", "lr", "svm", "mlp", "rf", "hgb"]
     rows = []
-    for m in [o for o in order if o in df.model.unique()]:
+    for m in [o for o in ORDER if o in df.model.unique()]:
         d = df[df.model == m]
         r = {"model": m, "folds": len(d)}
         for c in ["roc_auc", "pr_auc", "brier", "top10_precision", "top10_lift"]:
             r[c] = f"{d[c].mean():.3f} ± {d[c].std(ddof=1):.3f}"
+            r[c + "_mean"] = round(d[c].mean(), 4)
         rows.append(r)
     t = pd.DataFrame(rows)
-    t.to_csv(C.RESULTS / "nested_cv_summary.csv", index=False)
-    print(t.to_string(index=False))
+    t.to_csv(C.RESULTS / f"nested_cv_summary_{tag}.csv", index=False)
+    print(t[["model", "folds", "roc_auc", "pr_auc", "brier", "top10_precision", "top10_lift"]].to_string(index=False))
     print(f"\nbase rate {df.base_rate.mean():.3f} | Brier of predicting base rate {df.brier_base.mean():.3f}")
+    # assemble OOF predictions per model
+    for m in df.model.unique():
+        parts = sorted(outdir.glob(f"{m}_fold*_oof.csv"))
+        if len(parts) == df[df.model == m].shape[0]:
+            pd.concat([pd.read_csv(p) for p in parts]).sort_values("row").to_csv(outdir / f"{m}_oof.csv", index=False)
 
 
 def main():
@@ -120,24 +136,27 @@ def main():
     ap.add_argument("--inner-folds", type=int, default=3)
     ap.add_argument("--summarise", action="store_true")
     a = ap.parse_args()
+    tag = tag_for(a)
+    outdir = C.RESULTS / "nested" / tag
+    outdir.mkdir(parents=True, exist_ok=True)
     if a.summarise:
-        return summarise()
+        return summarise(outdir, tag)
 
     aud = load_audited(C.DATA_AUDITED)
     raw, _ = load_raw(C.DATA_RAW)
     mask, y = build_outcome(aud, raw, a.population, a.horizon or None)
-    categorical = [c for c in C.CATEGORICAL if not (a.population == "undergrad" and c == "Degree_Level")]
+    categorical = C.categorical_for(a.population)
     numeric = ["Graduation_Year"] if a.model == "exposure_only" else C.NUMERIC
     categorical = [] if a.model == "exposure_only" else categorical
     X = aud.loc[mask, numeric + categorical].reset_index(drop=True)
     y = pd.Series(y)
-    OUT.mkdir(parents=True, exist_ok=True)
     folds = [a.fold] if a.fold is not None else range(a.outer_folds)
     for k in folds:
         t = time.time()
-        r = run_fold(a.model, k, X, y, numeric, categorical, a.outer_folds, a.inner_folds)
-        pd.DataFrame([r]).to_csv(OUT / f"{a.model}_fold{k}.csv", index=False)
-        print(f"{a.model} fold {k}: AUC {r['roc_auc']:.4f}  ({time.time()-t:.0f}s)  params {r['best_params']}")
+        r, oof = run_fold(a.model, k, X, y, numeric, categorical, a.outer_folds, a.inner_folds)
+        pd.DataFrame([r]).to_csv(outdir / f"{a.model}_fold{k}.csv", index=False)
+        oof.to_csv(outdir / f"{a.model}_fold{k}_oof.csv", index=False)
+        print(f"[{tag}] {a.model} fold {k}: AUC {r['roc_auc']:.4f}  ({time.time()-t:.0f}s)  params {r['best_params']}")
 
 
 if __name__ == "__main__":

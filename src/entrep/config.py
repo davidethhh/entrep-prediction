@@ -24,3 +24,16 @@ CATEGORICAL = [
     "Father_Occupation_At_Enrollment", "Mother_Occupation_At_Enrollment",
     "Scholarship",
 ]
+
+# Tuned settings selected by nested CV (script 04) for the primary outcome.
+# Reused wherever a FIXED model is needed (gradient, SHAP, robustness).
+TUNED_LR = {"C": 0.03, "max_iter": 5000}
+TUNED_HGB = {"learning_rate": 0.1, "max_leaf_nodes": 7, "min_samples_leaf": 100,
+             "max_features": 0.6, "l2_regularization": 1.0, "early_stopping": True,
+             "max_iter": 1000}
+TUNED_RF = {"n_estimators": 300, "min_samples_leaf": 10, "max_features": "sqrt", "n_jobs": -1}
+
+
+def categorical_for(population: str):
+    """Degree_Level is constant within undergraduates and is dropped there."""
+    return [c for c in CATEGORICAL if not (population == "undergrad" and c == "Degree_Level")]

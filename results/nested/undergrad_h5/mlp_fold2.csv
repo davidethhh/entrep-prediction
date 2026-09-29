@@ -1,0 +1,2 @@
+model,fold,n_test,roc_auc,pr_auc,brier,brier_base,top10_precision,top10_lift,base_rate,best_params,inner_auc
+mlp,2,3358,0.654818459498767,0.3258781713562107,0.146934151734106,0.155184495090852,0.38392857142857145,1.998809523809524,0.192078618225134,"{""hidden_layer_sizes"": [64, 32], ""alpha"": 0.01}",0.6648328984899098

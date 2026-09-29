@@ -1,0 +1,5 @@
+analysis,model,n,base_rate,roc_auc,roc_auc_sd,pr_auc,brier
+"10-yr outcome, all 15 predictors",LR,12185,0.2995,0.6537,0.0097,0.442,0.1967
+"10-yr outcome, all 15 predictors",HGB,12185,0.2995,0.6503,0.0127,0.4347,0.1976
+"10-yr outcome, without Graduation_Year and Age",LR,12185,0.2995,0.6509,0.0104,0.4383,0.1973
+"10-yr outcome, without Graduation_Year and Age",HGB,12185,0.2995,0.6466,0.012,0.4306,0.1982

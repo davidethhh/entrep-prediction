@@ -1,0 +1,2 @@
+model,fold,n_test,roc_auc,pr_auc,brier,brier_base,top10_precision,top10_lift,base_rate,best_params,inner_auc
+exposure_only,1,3359,0.530250519514458,0.21272250513393887,0.1552419578135375,0.15533249098260543,0.234375,1.2186774380804954,0.19231914260196487,{},-1

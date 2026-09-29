@@ -1,0 +1,5 @@
+analysis,model,n,base_rate,roc_auc,roc_auc_sd,pr_auc,brier
+"10-yr outcome, primary definition",LR,12185,0.2995,0.6537,0.0097,0.442,0.1967
+"10-yr outcome, primary definition",HGB,12185,0.2995,0.6503,0.0127,0.4347,0.1976
+"10-yr outcome, excl. founders who founded before graduating",LR,11936,0.2849,0.6475,0.0123,0.418,0.1923
+"10-yr outcome, excl. founders who founded before graduating",HGB,11936,0.2849,0.6458,0.0125,0.4137,0.1928

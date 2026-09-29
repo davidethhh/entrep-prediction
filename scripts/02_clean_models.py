@@ -1,4 +1,6 @@
-"""RQ1: baselines and models on the 16 audited predictors (tier T0)."""
+"""Baselines and default-setting models on the audited predictors, all
+respondents, 'ever founded' outcome. This is the original all-levels check;
+the paper's primary analysis is script 04 (undergraduates, 10-year outcome)."""
 import argparse
 import json
 import warnings

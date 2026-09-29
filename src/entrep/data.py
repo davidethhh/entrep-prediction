@@ -1,4 +1,6 @@
 """Loading the audited dataset and the raw Qualtrics export."""
+from pathlib import Path
+
 import pandas as pd
 
 from .config import DATA_AUDITED, DATA_RAW, ID_COL, TARGET
@@ -25,7 +27,16 @@ def load_audit_table(path=DATA_AUDITED) -> pd.DataFrame:
 
 def load_raw(path=DATA_RAW):
     """Raw Qualtrics export. Row 1 = codes, row 2 = question text,
-    row 3 = ImportId. Returns (data, codebook)."""
+    row 3 = ImportId. Returns (data, codebook).
+
+    Reading the 30 MB workbook takes ~1 minute, so a pickle cache is kept next
+    to it (data/raw/.raw_cache.pkl -- gitignored, never committed) and reused
+    while it is newer than the workbook."""
+    path = Path(path)
+    cache = path.with_name(".raw_cache.pkl")
+    if cache.exists() and cache.stat().st_mtime >= path.stat().st_mtime:
+        data, codebook = pd.read_pickle(cache)
+        return data, codebook
     raw = pd.read_excel(path, sheet_name=0, header=None)
     codes = raw.iloc[0].astype(str).tolist()
     codebook = pd.DataFrame({
@@ -35,7 +46,9 @@ def load_raw(path=DATA_RAW):
     })
     data = raw.iloc[3:].copy()
     data.columns = codes
-    return data.reset_index(drop=True), codebook
+    data = data.reset_index(drop=True)
+    pd.to_pickle((data, codebook), cache)
+    return data, codebook
 
 
 def align_raw_to_audited(raw: pd.DataFrame, audited: pd.DataFrame) -> pd.DataFrame:
