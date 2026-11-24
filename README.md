@@ -1,5 +1,8 @@
 # Predicting Realized Entrepreneurship from Pre-Graduation Academic Trajectories
 
+> **Requires Python 3.11 or newer** (tested with 3.12 and 3.13). The macOS system `python3` is 3.9 and will not work: create the environment with `python3.12 -m venv .venv`, then `python -m pip install --upgrade pip` before `pip install -e .`.
+
+
 PhD manuscript repository — Tecnológico de Monterrey.
 Target venue: *Cogent Education* (Taylor & Francis).
 
