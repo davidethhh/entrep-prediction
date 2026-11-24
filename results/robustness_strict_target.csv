@@ -1,0 +1,7 @@
+target,model,n,positives,base_rate,founders_before_graduation,founders_in_graduation_year,roc_auc,roc_auc_sd,roc_auc_pooled,ci_lo,ci_hi,pr_auc,brier
+founded within 5 yrs (primary),GY,16792,3229,0.1923,417,423,0.5414,0.0098,0.5409,0.53,0.5524,0.2166,0.155
+founded within 5 yrs (primary),LR,16792,3229,0.1923,417,423,0.671,0.0113,0.6713,0.6611,0.682,0.333,0.1458
+founded within 5 yrs (primary),HGB,16792,3229,0.1923,417,423,0.67,0.0107,0.6694,0.6591,0.68,0.3297,0.1461
+"strictly after graduation, within 5 yrs",GY,16792,2389,0.1423,417,423,0.5261,0.0173,0.5229,0.5099,0.5352,0.1558,0.122
+"strictly after graduation, within 5 yrs",LR,16792,2389,0.1423,417,423,0.636,0.0099,0.6349,0.6223,0.6469,0.2247,0.1184
+"strictly after graduation, within 5 yrs",HGB,16792,2389,0.1423,417,423,0.6403,0.0129,0.6379,0.6258,0.65,0.2226,0.1184

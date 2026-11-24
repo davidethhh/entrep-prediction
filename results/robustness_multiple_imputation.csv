@@ -1,0 +1,2 @@
+m,n,auc_pooled_mean,between_sd,within_var,between_var,total_var,ci_lo,ci_hi,fmi,base_rate_mean
+20,17545,0.6719,0.0016,2.7092469834248988e-05,2.638475614067627e-06,2.9862869229019996e-05,0.6611,0.6826,0.0928,0.2017

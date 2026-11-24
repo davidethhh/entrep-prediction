@@ -1,0 +1,50 @@
+variable,level,with_year,without_year,std_diff
+Graduation_Year,(mean),2002.321,2002.07,-0.022
+Age_At_Graduation,(mean),22.492,22.628,0.075
+Scholarship_Pct,(mean),22.558,21.926,-0.021
+Gender,M,0.679,0.631,-0.102
+Gender,F,0.321,0.369,0.102
+Campus,Monterrey,0.384,0.355,-0.061
+Campus,Estado de México,0.109,0.108,-0.004
+Campus,Ciudad de México,0.095,0.1,0.017
+Campus,Querétaro,0.075,0.074,-0.002
+Campus,Guadalajara,0.071,0.062,-0.035
+Program,Ingeniero Industrial y de Sistemas,0.125,0.102,-0.071
+Program,Licenciado en Administración y Estrategia de Negocios,0.094,0.12,0.083
+Program,Licenciado en Mercadotecnia,0.063,0.068,0.019
+Program,Licenciado en Comercio Internacional,0.058,0.08,0.086
+School,Ingeniería y Ciencias,0.46,0.372,-0.179
+School,Negocios,0.34,0.424,0.173
+School,"Arquitectura, Arte y Diseño",0.08,0.074,-0.023
+School,Ciencias Sociales y Gobierno,0.057,0.056,-0.004
+School,Humanidades y Educación,0.053,0.054,0.007
+Nationality,Mexican,0.983,0.971,-0.081
+Country_Before_Studies,México,0.976,0.964,-0.073
+State_Before_Studies,Nuevo León,0.152,0.118,-0.1
+State_Before_Studies,Ciudad de México,0.143,0.137,-0.017
+State_Before_Studies,Estado de México,0.136,0.126,-0.028
+State_Before_Studies,Coahuila,0.056,0.052,-0.02
+State_Before_Studies,Jalisco,0.055,0.06,0.019
+Father_Education,University,0.52,0.502,-0.036
+Father_Education,Postgraduate,0.223,0.194,-0.071
+Father_Education,High School,0.082,0.081,-0.002
+Father_Education,Technical Career,0.069,0.088,0.07
+Mother_Education,University,0.355,0.356,0.002
+Mother_Education,Technical Career,0.236,0.214,-0.053
+Mother_Education,High School,0.172,0.181,0.022
+Mother_Education,Postgraduate,0.111,0.097,-0.048
+Mother_Education,Secondary level,0.073,0.089,0.06
+Father_Occupation_At_Enrollment,Partner or owner of a company,0.33,0.4,0.145
+Father_Occupation_At_Enrollment,Employee of a company,0.173,0.146,-0.075
+Father_Occupation_At_Enrollment,Manager of a company,0.139,0.104,-0.109
+Father_Occupation_At_Enrollment,"Public Servant (federal, state or municipal)",0.114,0.101,-0.044
+Father_Occupation_At_Enrollment,Freelancer,0.113,0.113,-0.001
+Father_Occupation_At_Enrollment,Trader,0.08,0.078,-0.007
+Mother_Occupation_At_Enrollment,Housework,0.487,0.481,-0.013
+Mother_Occupation_At_Enrollment,Employee of a company,0.121,0.102,-0.059
+Mother_Occupation_At_Enrollment,Partner or owner of a company,0.108,0.127,0.059
+Mother_Occupation_At_Enrollment,"Public Servant (federal, state or municipal)",0.095,0.093,-0.006
+Mother_Occupation_At_Enrollment,Freelancer,0.071,0.065,-0.022
+Mother_Occupation_At_Enrollment,Trader,0.063,0.062,-0.003
+Scholarship,No,0.544,0.572,0.056
+Scholarship,Yes,0.456,0.428,-0.056

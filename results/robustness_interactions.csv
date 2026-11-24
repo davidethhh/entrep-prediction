@@ -1,0 +1,3 @@
+model,roc_auc_pooled,delta,ci_lo,ci_hi
+"LR, 15 predictors",0.6713,,,
+LR + gender x mother owner + parental owner x school,0.6714,0.0001,-0.0007,0.0009

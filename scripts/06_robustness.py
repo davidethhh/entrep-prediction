@@ -1,14 +1,11 @@
-"""Robustness checks for the primary result (undergraduates, 10-year outcome).
+"""Robustness checks for the primary result (undergraduates, 5-year outcome (manuscript v2)).
 
 Parts (run one or all):
   decade      AUC of the tuned LR/HGB within each graduation decade, on the
               primary outcome and on 'ever founded' -- exposure held roughly
               constant within a decade.
-  pregrad     Primary outcome excluding founders whose first company predates
-              graduation.
-  bounds      Founders with no reported founding year (excluded from the
-              primary outcome) counted as all-positive and all-negative:
-              the two bounds of the exclusion.
+  (pre-graduation founders, missing-year bounds and the other outcome
+   definitions moved to scripts/14_outcome_variants.py)
   noexposure  Primary outcome with Graduation_Year and Age removed.
 
 Secondary outcomes per model are produced by script 04 with
@@ -54,7 +51,7 @@ def cv_table(aud, mask, y, label, numeric, cat, repeats):
 
 def part_decade(aud, raw, cat, out):
     rows = []
-    for horizon, lab in ((10, "founded within 10 yrs"), (None, "ever founded")):
+    for horizon, lab in ((C.PRIMARY_HORIZON, "founded within 5 yrs"), (None, "ever founded")):
         mask, y = build_outcome(aud, raw, "undergrad", horizon)
         X = aud.loc[mask, C.NUMERIC + cat].reset_index(drop=True); y = pd.Series(y)
         dec = (aud.loc[mask, "Graduation_Year"].reset_index(drop=True) // 10 * 10)
@@ -74,10 +71,10 @@ def part_decade(aud, raw, cat, out):
 
 def part_pregrad(aud, raw, cat, out, repeats):
     rows = []
-    m, y = build_outcome(aud, raw, "undergrad", 10)
-    rows += cv_table(aud, m, y, "10-yr outcome, primary definition", C.NUMERIC, cat, repeats)
-    m, y = build_outcome(aud, raw, "undergrad", 10, exclude_pregrad_founders=True)
-    rows += cv_table(aud, m, y, "10-yr outcome, excl. founders who founded before graduating", C.NUMERIC, cat, repeats)
+    m, y = build_outcome(aud, raw, "undergrad", C.PRIMARY_HORIZON)
+    rows += cv_table(aud, m, y, "5-yr outcome, primary definition", C.NUMERIC, cat, repeats)
+    m, y = build_outcome(aud, raw, "undergrad", C.PRIMARY_HORIZON, exclude_pregrad_founders=True)
+    rows += cv_table(aud, m, y, "5-yr outcome, excl. founders who founded before graduating", C.NUMERIC, cat, repeats)
     pd.DataFrame(rows).to_csv(out / "robustness_pregrad_founders.csv", index=False)
 
 
@@ -86,22 +83,22 @@ def part_bounds(aud, raw, cat, out, repeats):
     for mode, lab in (("exclude", "no-year founders excluded (primary)"),
                       ("positive", "no-year founders counted as positive (upper bound)"),
                       ("negative", "no-year founders counted as negative (lower bound)")):
-        m, y = build_outcome(aud, raw, "undergrad", 10, missing_year=mode)
+        m, y = build_outcome(aud, raw, "undergrad", C.PRIMARY_HORIZON, missing_year=mode)
         rows += cv_table(aud, m, y, lab, C.NUMERIC, cat, repeats)
     pd.DataFrame(rows).to_csv(out / "robustness_missing_year_bounds.csv", index=False)
 
 
 def part_noexposure(aud, raw, cat, out, repeats):
     rows = []
-    m, y = build_outcome(aud, raw, "undergrad", 10)
-    rows += cv_table(aud, m, y, "10-yr outcome, all 15 predictors", C.NUMERIC, cat, repeats)
-    rows += cv_table(aud, m, y, "10-yr outcome, without Graduation_Year and Age", ["Scholarship_Pct"], cat, repeats)
+    m, y = build_outcome(aud, raw, "undergrad", C.PRIMARY_HORIZON)
+    rows += cv_table(aud, m, y, "5-yr outcome, all 15 predictors", C.NUMERIC, cat, repeats)
+    rows += cv_table(aud, m, y, "5-yr outcome, without Graduation_Year and Age_At_Graduation", ["Scholarship_Pct"], cat, repeats)
     pd.DataFrame(rows).to_csv(out / "robustness_no_exposure.csv", index=False)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=["decade", "pregrad", "bounds", "noexposure", "all"], default="all")
+    ap.add_argument("--part", choices=["decade", "noexposure", "all"], default="all")
     ap.add_argument("--repeats", type=int, default=C.N_REPEATS)
     a = ap.parse_args()
     aud = load_audited(C.DATA_AUDITED); raw, _ = load_raw(C.DATA_RAW)
@@ -109,10 +106,6 @@ def main():
     out = C.RESULTS; out.mkdir(exist_ok=True)
     if a.part in ("decade", "all"):
         part_decade(aud, raw, cat, out)
-    if a.part in ("pregrad", "all"):
-        part_pregrad(aud, raw, cat, out, a.repeats)
-    if a.part in ("bounds", "all"):
-        part_bounds(aud, raw, cat, out, a.repeats)
     if a.part in ("noexposure", "all"):
         part_noexposure(aud, raw, cat, out, a.repeats)
 

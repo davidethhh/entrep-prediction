@@ -4,7 +4,10 @@
   fig2_contamination      AUC by contamination tier (LR and HGB), from script 03
   fig3_shap_importance    Mean |SHAP| per variable, LR and HGB side by side
   fig4_shap_direction     Direction: category effects for the top variables (HGB)
-  fig5_within_decade      AUC within graduation decade, both outcomes
+  fig5_subgroup_auc       LR out-of-fold AUC within subgroups with bootstrap CIs (script 15)
+  fig6_within_decade      AUC within graduation decade, primary and strict targets (script 11)
+  fig7_hazard             empirical hazard of first founding by year since graduation (script 16)
+  figS3_calibration       reliability diagram, LR and HGB (script 04 OOF)
 
 Colour: a colour-blind-safe palette (blue, orange, aqua, yellow, magenta, green)
 in fixed order; identity is never colour-alone (every series is labelled).
@@ -62,23 +65,29 @@ def fig_roc(tag):
 
 def fig_gradient(tag):
     g = pd.read_csv(C.RESULTS / f"contamination_gradient_{tag}.csv")
-    order = ["T0_audited", "T1d_Q50_narrative", "T1a_Q21_at_grad", "T1c_Q46_network", "T1b_Q21_today",
-             "T2_career", "T2_T1b_combined", "T3_structural"]
-    labels = ["Audited predictors only", "+ free-text narrative (Q50)", "+ competencies recalled\nas of graduation",
-              "+ contacts made at Tec,\nstatus judged today", "+ competencies rated today",
-              "+ career variables", "+ career and competencies\nrated today", "+ one item asked only\nof founders"]
+    order = ["T0_audited", "T1d_Q50_narrative_stripped", "T1d_Q50_narrative", "T1a_Q21_at_grad", "T1b_Q21_today", "T1c_Q46_network",
+             "T2b_current_status", "T2a_career_trajectory", "T2_career", "T2_T1b_combined"]
+    labels = ["T0: audited predictors only", "T1d': + free-text score,\noutcome words removed", "T1d: + free-text score (Q50)",
+              "T1a: + competencies recalled\nas of graduation", "T1b: + competencies rated today",
+              "T1c: + contacts made at Tec,\nstatus judged today", "T2b: + current employment status",
+              "T2a: + career trajectory\n(without current status)", "T2: + career trajectory\nand current status",
+              "T2+T1b: + career and\ntoday's competencies"]
     g = g[g.tier.isin(order)]
     fig, ax = plt.subplots(figsize=(W * 1.5, W * 1.1))
     y = np.arange(len(order))[::-1]
     for m, col, off in [("LR", PAL["blue"], 0.16), ("HGB", PAL["orange"], -0.16)]:
         d = g[g.model == m].set_index("tier").reindex(order)
-        ax.errorbar(d.roc_auc, y + off, xerr=d.roc_auc_sd, fmt="o", color=col, ms=4.5, lw=0.8, capsize=1.5,
+        val = d.roc_auc_pooled.fillna(d.roc_auc) if "roc_auc_pooled" in d else d.roc_auc
+        lo = (val - d.ci_lo).fillna(d.roc_auc_sd) if "ci_lo" in d else d.roc_auc_sd
+        hi = (d.ci_hi - val).fillna(d.roc_auc_sd) if "ci_hi" in d else d.roc_auc_sd
+        ax.errorbar(val, y + off, xerr=np.vstack([lo, hi]), fmt="o", color=col, ms=4.5, lw=0.8, capsize=1.5,
                     label=MODEL_STYLE["lr" if m == "LR" else "hgb"][0])
-        for yy, v in zip(y + off, d.roc_auc):
+        for yy, v in zip(y + off, val):
             ax.text(v + 0.012, yy, f"{v:.3f}", va="center", fontsize=5.8, color=PAL["ink2"])
     ax.axvline(0.5, color="#c8c8c4", lw=0.6, ls=":")
     ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=6.5)
-    ax.set_xlim(0.45, 1.02); ax.set_xlabel("ROC AUC (5-fold CV, mean ± SD)")
+    ax.axvline(float(g[(g.tier == "T0_audited") & (g.model == "LR")].roc_auc_pooled.iloc[0]), color=PAL["ink2"], lw=0.6, ls="--")
+    ax.set_xlim(0.6, 0.86); ax.set_xlabel("Pooled out-of-fold ROC AUC (95% bootstrap CI; fold SD for text tiers)")
     ax.grid(axis="y", visible=False); ax.legend(loc="upper right", fontsize=6.5)
     save(fig, "fig2_contamination_gradient")
 
@@ -88,7 +97,7 @@ def fig_importance():
     hg = pd.read_csv(C.RESULTS / "shap" / "variable_importance_hgb.csv")
     pretty = {"Father_Occupation_At_Enrollment": "Father's occupation at enrolment",
               "Mother_Occupation_At_Enrollment": "Mother's occupation at enrolment",
-              "Cohort block (Graduation_Year + Age)": "Cohort (graduation year, age)",
+              "Age_At_Graduation": "Age at graduation", "Graduation_Year": "Graduation year",
               "Scholarship_Pct": "Scholarship %", "State_Before_Studies": "State before studies",
               "Country_Before_Studies": "Country before studies", "Father_Education": "Father's education",
               "Mother_Education": "Mother's education"}
@@ -125,33 +134,85 @@ def fig_direction():
         ax.set_xlim(-xmax * 1.15, xmax * 1.7)
         for i, r in enumerate(d.outcome_rate):
             ax.text(xmax * 1.2, i, f"{r:.0%}", va="center", ha="left", fontsize=5.8, color=PAL["ink2"])
-    axes[1].set_xlabel("Mean SHAP value when the level is present (log-odds). Right-hand labels: 10-year founding rate")
+    axes[1].set_xlabel("Mean SHAP value when the level is present (log-odds). Right-hand labels: five-year founding rate")
     fig.tight_layout()
     save(fig, "fig4_shap_direction")
 
 
+def fig_subgroups(tag):
+    d = pd.read_csv(C.RESULTS / f"subgroup_auc_{tag}.csv")
+    allr = d[d.group == "All"].iloc[0]; d = d[d.group != "All"].copy()
+    d = d[d.group != "Campus"]
+    school = {"Arquitectura, Arte y Diseño": "Architecture, Art & Design", "Negocios": "Business",
+              "Humanidades y Educación": "Humanities & Education", "Ciencias Sociales y Gobierno": "Social Sciences & Gov.",
+              "Ingeniería y Ciencias": "Engineering & Sciences", "Medicina y Ciencias de la Salud": "Medicine & Health"}
+    d["label"] = [f"{ {'Gender': 'Gender', 'School': 'School', 'decade': 'Decade'}[g]}: {school.get(l, {'F': 'Women', 'M': 'Men'}.get(l, l))}  (n={n:,}, rate {r:.0%})"
+                  for g, l, n, r in zip(d.group, d.level, d.n, d.base_rate)]
+    fig, ax = plt.subplots(figsize=(W * 1.6, W * 0.9))
+    y = np.arange(len(d))[::-1]
+    ax.axvspan(allr.ci_lo, allr.ci_hi, color="#e6e6e3", lw=0); ax.axvline(allr.roc_auc, color=PAL["ink2"], lw=0.8, ls="--")
+    ax.errorbar(d.roc_auc, y, xerr=np.vstack([d.roc_auc - d.ci_lo, d.ci_hi - d.roc_auc]), fmt="o", color=PAL["blue"], ms=4, lw=0.8, capsize=1.5)
+    ax.set_yticks(y); ax.set_yticklabels(d.label, fontsize=6.3); ax.set_xlabel("Out-of-fold ROC AUC, logistic regression (95% bootstrap CI)")
+    ax.grid(axis="y", visible=False)
+    save(fig, "fig5_subgroup_auc")
+
+
 def fig_decade():
-    d = pd.read_csv(C.RESULTS / "robustness_within_decade.csv")
-    d = d[(d.decade != "all")]
-    d["decade"] = d.decade.astype(int)
+    d = pd.read_csv(C.RESULTS / "robustness_strict_within_decade.csv")
+    d = d[(d.decade != "all")].copy(); d["decade"] = d.decade.astype(int)
     fig, ax = plt.subplots(figsize=(W * 1.2, W * 0.8))
-    for (o, m), col, ls in [(("ever founded", "LR"), PAL["blue"], "--"), (("founded within 10 yrs", "LR"), PAL["blue"], "-"),
-                            (("ever founded", "HGB"), PAL["orange"], "--"), (("founded within 10 yrs", "HGB"), PAL["orange"], "-")]:
-        s = d[(d.outcome == o) & (d.model == m)].sort_values("decade")
-        if s.empty:
-            continue
+    for (o, m), col, ls in [(("founded within 5 yrs (primary)", "LR"), PAL["blue"], "-"), (("strictly after graduation, within 5 yrs", "LR"), PAL["blue"], "--"),
+                            (("founded within 5 yrs (primary)", "HGB"), PAL["orange"], "-"), (("strictly after graduation, within 5 yrs", "HGB"), PAL["orange"], "--")]:
+        s_ = d[(d.target == o) & (d.model == m)].sort_values("decade")
+        if s_.empty: continue
         name = MODEL_STYLE["lr" if m == "LR" else "hgb"][0]
-        ax.plot(s.decade, s.roc_auc, color=col, ls=ls, lw=1.4, marker="o", ms=3.5, label=f"{name}, {o}")
-    ax.set_xlabel("Graduation decade"); ax.set_ylabel("ROC AUC within decade")
-    ax.set_ylim(0.55, 0.75); ax.legend(fontsize=6, loc="upper left")
-    save(fig, "fig5_within_decade")
+        ax.plot(s_.decade, s_.roc_auc, color=col, ls=ls, lw=1.4, marker="o", ms=3.5, label=f"{name}, {'primary' if 'primary' in o else 'strict'}")
+    ax.set_xlabel("Graduation decade"); ax.set_ylabel("ROC AUC within decade"); ax.set_ylim(0.55, 0.72); ax.legend(fontsize=6, loc="upper left")
+    save(fig, "fig6_within_decade")
+
+
+def fig_hazard():
+    h = pd.read_csv(C.RESULTS / "hazard_by_year.csv"); hg = pd.read_csv(C.RESULTS / "hazard_by_year_gender.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(W * 2.1, W * 0.85))
+    ax = axes[0]
+    for lab, col, off in (("excluded", PAL["blue"], -0.2), ("event at t = 0", PAL["gray"], 0.2)):
+        s_ = h[(h.pregrad_founders == lab) & (h.period_int <= 20)]
+        ax.bar(s_.period_int + off, s_.hazard, width=0.4, color=col, label=f"pre-graduation founders {lab}")
+    ax.set_xlabel("Years since graduation"); ax.set_ylabel("Hazard of first founding"); ax.legend(fontsize=6); ax.set_title("(a) All undergraduate cohorts", fontsize=7.5, loc="left")
+    ax = axes[1]
+    for g, col in (("M", PAL["orange"]), ("F", PAL["aqua"])):
+        s_ = hg[(hg.Gender == g) & (hg.period_int <= 20)]
+        ax.plot(s_.period_int, s_.hazard, color=col, marker="o", ms=2.5, lw=1.2, label={"M": "Men", "F": "Women"}[g])
+    ax.set_xlabel("Years since graduation"); ax.set_ylabel("Hazard of first founding"); ax.legend(fontsize=6); ax.set_title("(b) By gender, pre-graduation founders excluded", fontsize=7.5, loc="left")
+    fig.tight_layout(); save(fig, "fig7_hazard")
+
+
+def fig_calibration(tag):
+    d = C.RESULTS / "nested" / tag
+    fig, ax = plt.subplots(figsize=(W, W))
+    for m in ("lr", "hgb"):
+        f = d / f"{m}_oof.csv"
+        if not f.exists(): continue
+        o = pd.read_csv(f); b = pd.qcut(o.p, 10, labels=False, duplicates="drop")
+        g = o.groupby(b).agg(p=("p", "mean"), y=("y", "mean"))
+        lab, col = MODEL_STYLE[m]; ax.plot(g.p, g.y, marker="o", ms=3.5, lw=1.2, color=col, label=lab)
+    ax.plot([0, 0.6], [0, 0.6], color="#c8c8c4", lw=0.6, ls=":"); ax.set_xlabel("Mean predicted probability (decile)"); ax.set_ylabel("Observed founding rate")
+    ax.set_xlim(0, 0.6); ax.set_ylim(0, 0.6); ax.legend(fontsize=6.5, loc="upper left"); save(fig, "figS3_calibration")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="undergrad_h10")
+    ap.add_argument("--tag", default=f"undergrad_h{C.PRIMARY_HORIZON}")
+    ap.add_argument("--only", nargs="*", default=None)
     a = ap.parse_args()
-    fig_roc(a.tag); fig_gradient(a.tag); fig_importance(); fig_direction(); fig_decade()
+    todo = {"roc": lambda: fig_roc(a.tag), "gradient": lambda: fig_gradient(a.tag), "importance": fig_importance, "direction": fig_direction,
+            "subgroups": lambda: fig_subgroups(a.tag), "decade": fig_decade, "hazard": fig_hazard, "calibration": lambda: fig_calibration(a.tag)}
+    for k, fn in todo.items():
+        if a.only and k not in a.only: continue
+        try:
+            fn()
+        except FileNotFoundError as e:
+            print(f"skip {k}: {e}")
 
 
 if __name__ == "__main__":

@@ -38,7 +38,7 @@ def source_variable(name: str, numeric, categorical) -> tuple[str, str | None]:
     if name.startswith("num__"):
         n = name[5:]
         if n.startswith("missingindicator_"):
-            return n.replace("missingindicator_", "") + " (missing)", None
+            return n.replace("missingindicator_", ""), None   # indicator folded into its source variable
         return n, None
     n = name[5:]  # 'cat__'
     for v in sorted(categorical, key=len, reverse=True):
@@ -51,7 +51,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["lr", "hgb"], default="lr")
     ap.add_argument("--population", default="undergrad", choices=["undergrad", "all"])
-    ap.add_argument("--horizon", type=int, default=10)
+    ap.add_argument("--horizon", type=int, default=C.PRIMARY_HORIZON)
     a = ap.parse_args()
 
     aud = load_audited(C.DATA_AUDITED)
@@ -113,19 +113,23 @@ def main():
     imp["share"] = imp["mean_abs_shap"] / imp["mean_abs_shap"].sum()
     imp.to_csv(outdir / f"variable_importance_{a.model}_raw.csv", index=False)
 
-    # Age and Graduation_Year are collinear exposure controls: their SHAP values
-    # are near-opposite (the model uses both to reconstruct age at graduation),
-    # so their separate |SHAP| overstates them. Report them as one block.
-    block = ["Graduation_Year", "Age"]
-    cols = [c for v in block for c in per_var.get(v, [])]
-    grouped = imp[~imp.variable.isin(block)].copy()
-    grouped.loc[len(grouped)] = {"variable": "Cohort block (Graduation_Year + Age)",
-                                 "mean_abs_shap": S[cols].sum(axis=1).abs().mean(),
-                                 "n_columns": len(cols), "share": np.nan}
-    grouped = grouped.sort_values("mean_abs_shap", ascending=False)
-    grouped["share"] = grouped["mean_abs_shap"] / grouped["mean_abs_shap"].sum()
-    grouped.to_csv(outdir / f"variable_importance_{a.model}.csv", index=False)
-    imp = grouped
+    # Manuscript v2 uses age at graduation, which is not a near-duplicate of Graduation_Year,
+    # so the two cohort variables are reported separately (no cohort block).
+    imp.to_csv(outdir / f"variable_importance_{a.model}.csv", index=False)
+
+    # --- grouped permutation importance (LR only): drop in out-of-fold AUC when all columns of a predictor are permuted ---
+    if a.model == "lr":
+        from sklearn.metrics import roc_auc_score
+        rng = np.random.default_rng(C.SEED); perm = []
+        for tr, te in StratifiedKFold(5, shuffle=True, random_state=C.SEED).split(X, y):
+            pipe = make().fit(X.iloc[tr], y.iloc[tr]); Xte = X.iloc[te].reset_index(drop=True)
+            base = roc_auc_score(y.iloc[te], pipe.predict_proba(Xte)[:, 1]); d_ = {}
+            for v in C.NUMERIC + cat:
+                Xp = Xte.copy(); Xp[v] = rng.permutation(Xp[v].values)
+                d_[v] = base - roc_auc_score(y.iloc[te], pipe.predict_proba(Xp)[:, 1])
+            perm.append(d_)
+        perm = pd.DataFrame(perm)
+        pd.DataFrame({"variable": perm.columns, "perm_mean": perm.mean().values, "perm_sd": perm.std(ddof=1).values}).sort_values("perm_mean", ascending=False).to_csv(outdir / "permutation_importance_lr.csv", index=False)
 
     # --- direction for categorical levels: mean SHAP when the level is present ---
     rows = []

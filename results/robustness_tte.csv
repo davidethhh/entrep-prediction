@@ -1,0 +1,5 @@
+pregrad_founders,model,n,events,n_at_risk_5y,auc_5y_oof,ci_lo,ci_hi,harrell_c_oof
+excluded,discrete-time hazard (cohort strata),19898,6773,16375,0.6619,0.6507,0.673,0.6362
+excluded,Cox PH (cohort strata),19898,6773,16375,0.4981,0.4862,0.5099,0.6316
+event at t = 0,discrete-time hazard (cohort strata),20563,7438,16792,0.674,0.6641,0.6848,0.6504
+event at t = 0,Cox PH (cohort strata),20563,7438,16792,0.4976,0.4865,0.5087,0.6431

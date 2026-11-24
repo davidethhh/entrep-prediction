@@ -1,0 +1,23 @@
+tier,description,model,n_extra,roc_auc,roc_auc_sd,pr_auc,brier,roc_auc_pooled,ci_lo,ci_hi,delta_vs_T0,delta_lo,delta_hi
+T0_audited,15 pre-graduation predictors,HGB,0,0.67,0.0107,0.3297,0.1461,0.6694,0.6591,0.68,,,
+T0_audited,15 pre-graduation predictors,LR,0,0.671,0.0113,0.333,0.1458,0.6713,0.6611,0.682,,,
+T1a_Q21_at_grad,+ competencies rated as of graduation (recalled),HGB,7,0.7129,0.0087,0.3914,0.1399,0.7127,0.7035,0.722,0.0433,0.0364,0.0506
+T1a_Q21_at_grad,+ competencies rated as of graduation (recalled),LR,7,0.7151,0.011,0.3918,0.1395,0.7148,0.705,0.7244,0.0436,0.0368,0.0503
+T1b_Q21_today,+ competencies rated today,HGB,7,0.7164,0.0129,0.396,0.1393,0.7159,0.7063,0.7263,0.0465,0.0388,0.0541
+T1b_Q21_today,+ competencies rated today,LR,7,0.7146,0.0136,0.3932,0.1394,0.7139,0.7039,0.7244,0.0426,0.0356,0.0496
+T1c_Q46_network,+ Tec contacts (status judged today),HGB,4,0.7228,0.0103,0.3891,0.1391,0.7221,0.7123,0.7316,0.0527,0.0448,0.0607
+T1c_Q46_network,+ Tec contacts (status judged today),LR,4,0.7206,0.0099,0.3875,0.1393,0.7205,0.7107,0.7299,0.0492,0.0418,0.0567
+T1d_Q50_narrative,+ free-text score (life contribution),HGB,1,0.6799,0.0115,0.3379,0.145,,,,,,
+T1d_Q50_narrative,+ free-text score (life contribution),LR,1,0.6818,0.0125,0.3427,0.1446,,,,,,
+T2a_career_trajectory,+ career trajectory (without current status),HGB,10,0.7827,0.0075,0.5557,0.1198,0.7825,0.773,0.7915,0.1131,0.1033,0.1225
+T2a_career_trajectory,+ career trajectory (without current status),LR,10,0.7826,0.0086,0.5337,0.1225,0.7831,0.7737,0.7917,0.1118,0.1022,0.1212
+T2b_current_status,+ current employment status (Q9),HGB,1,0.7549,0.0104,0.5015,0.1275,0.7546,0.7449,0.7645,0.0852,0.0759,0.0943
+T2b_current_status,+ current employment status (Q9),LR,1,0.7516,0.0099,0.4783,0.1296,0.7518,0.7418,0.7617,0.0805,0.0714,0.0895
+T2_career,+ career trajectory and current status,HGB,11,0.7912,0.0081,0.5691,0.1178,0.7914,0.7822,0.8003,0.122,0.1118,0.1321
+T2_career,+ career trajectory and current status,LR,11,0.7893,0.0092,0.5464,0.1207,0.7899,0.7807,0.7987,0.1187,0.1087,0.1284
+T2_T1b_combined,+ career and today's competencies,HGB,18,0.7993,0.0089,0.575,0.1171,0.7991,0.7904,0.8079,0.1297,0.1195,0.1396
+T2_T1b_combined,+ career and today's competencies,LR,18,0.795,0.0103,0.5517,0.1198,0.7953,0.7863,0.8041,0.1241,0.1139,0.134
+T3_structural,+ one founders-only item (tautological),HGB,1,0.9423,0.0031,0.7995,0.0752,0.9423,0.9387,0.9458,0.2729,0.2629,0.2826
+T3_structural,+ one founders-only item (tautological),LR,1,0.9318,0.0039,0.7419,0.0814,0.9317,0.9272,0.9359,0.2604,0.2502,0.2705
+T1d_Q50_narrative_stripped,+ free-text score (life contribution) (outcome words removed),HGB,1,0.6759,0.0117,0.3329,0.1456,,,,,,
+T1d_Q50_narrative_stripped,+ free-text score (life contribution) (outcome words removed),LR,1,0.6773,0.0119,0.3375,0.1451,,,,,,

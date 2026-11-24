@@ -1,0 +1,4 @@
+,OR,ci_lo,ci_hi,p,note
+GPA_z,0.8528,0.8084,0.8997,0.0,"per 1 SD of GPA = 4.73 points; adjusted for graduation year, gender, scholarship, father business owner, school; n = 13,491"
+AnyFail,1.0422,0.9313,1.1664,0.4711,"per 1 SD of GPA = 4.73 points; adjusted for graduation year, gender, scholarship, father business owner, school; n = 13,491"
+GPA_z (unadjusted),0.8359,0.8013,0.8719,0.0,"per 1 SD of GPA = 4.73 points; adjusted for graduation year, gender, scholarship, father business owner, school; n = 13,491"

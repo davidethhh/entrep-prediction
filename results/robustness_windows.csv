@@ -1,0 +1,51 @@
+window,sample,n,base_rate,model,roc_auc,roc_auc_sd,roc_auc_pooled
+3 yrs,own sample,19157,0.1508,grad_year_linear,0.5644,0.013,0.5638
+3 yrs,own sample,19157,0.1508,cohort_5yr_dummies,0.5669,0.0128,0.5637
+3 yrs,own sample,19157,0.1508,decade_dummies,0.5568,0.0138,0.5534
+3 yrs,own sample,19157,0.1508,grad_year_spline,0.5716,0.0146,0.5706
+3 yrs,own sample,19157,0.1508,full_LR,0.6798,0.0121,0.6794
+3 yrs,common cohorts (<= 2013),12185,0.1287,grad_year_linear,0.5055,0.018,0.4976
+3 yrs,common cohorts (<= 2013),12185,0.1287,cohort_5yr_dummies,0.5303,0.0111,0.5277
+3 yrs,common cohorts (<= 2013),12185,0.1287,decade_dummies,0.5259,0.0179,0.5231
+3 yrs,common cohorts (<= 2013),12185,0.1287,grad_year_spline,0.5359,0.0131,0.5358
+3 yrs,common cohorts (<= 2013),12185,0.1287,full_LR,0.6718,0.0208,0.6695
+5 yrs,own sample,16792,0.1923,grad_year_linear,0.5414,0.0098,0.5409
+5 yrs,own sample,16792,0.1923,cohort_5yr_dummies,0.5546,0.01,0.5506
+5 yrs,own sample,16792,0.1923,decade_dummies,0.5425,0.0098,0.5398
+5 yrs,own sample,16792,0.1923,grad_year_spline,0.5542,0.0077,0.5539
+5 yrs,own sample,16792,0.1923,full_LR,0.671,0.0113,0.6713
+5 yrs,common cohorts (<= 2013),12185,0.1771,grad_year_linear,0.4865,0.0177,0.4793
+5 yrs,common cohorts (<= 2013),12185,0.1771,cohort_5yr_dummies,0.5313,0.0102,0.5274
+5 yrs,common cohorts (<= 2013),12185,0.1771,decade_dummies,0.5235,0.0102,0.5206
+5 yrs,common cohorts (<= 2013),12185,0.1771,grad_year_spline,0.5361,0.0155,0.5338
+5 yrs,common cohorts (<= 2013),12185,0.1771,full_LR,0.663,0.0098,0.663
+7 yrs,own sample,14648,0.2383,grad_year_linear,0.5238,0.0168,0.5199
+7 yrs,own sample,14648,0.2383,cohort_5yr_dummies,0.5402,0.0161,0.5338
+7 yrs,own sample,14648,0.2383,decade_dummies,0.5335,0.0156,0.5288
+7 yrs,own sample,14648,0.2383,grad_year_spline,0.5417,0.0163,0.5394
+7 yrs,own sample,14648,0.2383,full_LR,0.6603,0.0055,0.6603
+7 yrs,common cohorts (<= 2013),12185,0.2312,grad_year_linear,0.5029,0.0139,0.4973
+7 yrs,common cohorts (<= 2013),12185,0.2312,cohort_5yr_dummies,0.5342,0.013,0.5312
+7 yrs,common cohorts (<= 2013),12185,0.2312,decade_dummies,0.5287,0.0133,0.5244
+7 yrs,common cohorts (<= 2013),12185,0.2312,grad_year_spline,0.5394,0.0142,0.5382
+7 yrs,common cohorts (<= 2013),12185,0.2312,full_LR,0.6602,0.017,0.6603
+10 yrs,own sample,12185,0.2995,grad_year_linear,0.4927,0.0137,0.4944
+10 yrs,own sample,12185,0.2995,cohort_5yr_dummies,0.5319,0.0117,0.5268
+10 yrs,own sample,12185,0.2995,decade_dummies,0.5224,0.0136,0.5179
+10 yrs,own sample,12185,0.2995,grad_year_spline,0.535,0.0132,0.5341
+10 yrs,own sample,12185,0.2995,full_LR,0.6541,0.0091,0.6529
+10 yrs,common cohorts (<= 2013),12185,0.2995,grad_year_linear,0.4927,0.0137,0.4944
+10 yrs,common cohorts (<= 2013),12185,0.2995,cohort_5yr_dummies,0.5319,0.0117,0.5268
+10 yrs,common cohorts (<= 2013),12185,0.2995,decade_dummies,0.5224,0.0136,0.5179
+10 yrs,common cohorts (<= 2013),12185,0.2995,grad_year_spline,0.535,0.0132,0.5341
+10 yrs,common cohorts (<= 2013),12185,0.2995,full_LR,0.6541,0.0091,0.6529
+ever,own sample,21432,0.3876,grad_year_linear,0.6623,0.0054,0.6622
+ever,own sample,21432,0.3876,cohort_5yr_dummies,0.6577,0.0051,0.6558
+ever,own sample,21432,0.3876,decade_dummies,0.6495,0.0059,0.6471
+ever,own sample,21432,0.3876,grad_year_spline,0.6623,0.0054,0.662
+ever,own sample,21432,0.3876,full_LR,0.7221,0.0063,0.7216
+ever,common cohorts (<= 2013),12798,0.4783,grad_year_linear,0.6074,0.0069,0.6072
+ever,common cohorts (<= 2013),12798,0.4783,cohort_5yr_dummies,0.6029,0.0075,0.5995
+ever,common cohorts (<= 2013),12798,0.4783,decade_dummies,0.5985,0.0076,0.5943
+ever,common cohorts (<= 2013),12798,0.4783,grad_year_spline,0.6074,0.0069,0.6066
+ever,common cohorts (<= 2013),12798,0.4783,full_LR,0.6854,0.0123,0.6846

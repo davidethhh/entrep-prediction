@@ -1,9 +1,10 @@
 """Loading the audited dataset and the raw Qualtrics export."""
+import os
 from pathlib import Path
 
 import pandas as pd
 
-from .config import DATA_AUDITED, DATA_RAW, ID_COL, TARGET
+from .config import AGE_AT_GRADUATION_BOUNDS, DATA_AUDITED, DATA_RAW, ID_COL, SURVEY_YEAR, TARGET
 
 
 def clean_series(s: pd.Series) -> pd.Series:
@@ -12,12 +13,23 @@ def clean_series(s: pd.Series) -> pd.Series:
     return s.map(lambda v: None if v is None or str(v).strip() in ("-", "") else str(v).strip())
 
 
+def add_age_at_graduation(df: pd.DataFrame, survey_year: int = SURVEY_YEAR) -> pd.DataFrame:
+    """Manuscript v2: age at graduation = age at the survey - (survey year - graduation
+    year); values outside AGE_AT_GRADUATION_BOUNDS -> missing (the imputer adds an
+    indicator). Age and Graduation_Year are kept untouched."""
+    out = df.copy()
+    age = pd.to_numeric(out["Age"], errors="coerce") - (survey_year - pd.to_numeric(out["Graduation_Year"], errors="coerce"))
+    lo, hi = AGE_AT_GRADUATION_BOUNDS
+    out["Age_At_Graduation"] = age.where((age >= lo) & (age <= hi))
+    return out
+
+
 def load_audited(path=DATA_AUDITED) -> pd.DataFrame:
     df = pd.read_excel(path, sheet_name="Clean_PreGrad")
     assert df[ID_COL].is_unique, "ResponseId not unique - CV independence violated"
     assert df[TARGET].notna().all(), "missing target values"
     assert set(df[TARGET].unique()) <= {0, 1}, "target not binary"
-    return df
+    return add_age_at_graduation(df)
 
 
 def load_audit_table(path=DATA_AUDITED) -> pd.DataFrame:
@@ -35,8 +47,11 @@ def load_raw(path=DATA_RAW):
     path = Path(path)
     cache = path.with_name(".raw_cache.pkl")
     if cache.exists() and cache.stat().st_mtime >= path.stat().st_mtime:
-        data, codebook = pd.read_pickle(cache)
-        return data, codebook
+        try:
+            data, codebook = pd.read_pickle(cache)
+            return data, codebook
+        except Exception:  # partial/corrupt cache (e.g. two scripts wrote it at once): rebuild
+            pass
     raw = pd.read_excel(path, sheet_name=0, header=None)
     codes = raw.iloc[0].astype(str).tolist()
     codebook = pd.DataFrame({
@@ -47,7 +62,9 @@ def load_raw(path=DATA_RAW):
     data = raw.iloc[3:].copy()
     data.columns = codes
     data = data.reset_index(drop=True)
-    pd.to_pickle((data, codebook), cache)
+    tmp = cache.with_name(f".raw_cache.{os.getpid()}.tmp")
+    pd.to_pickle((data, codebook), tmp)
+    os.replace(tmp, cache)  # atomic: concurrent readers never see a partial file
     return data, codebook
 
 

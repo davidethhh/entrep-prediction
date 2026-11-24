@@ -1,0 +1,14 @@
+item,value
+undergraduate respondents matched to an academic record,21711
+GPA numeric (OK),17939
+GPA 'SD' -> missing,2514
+GPA 0 -> missing,1258
+GPA 0 rows with Failed_Units_raw = 0,1254
+GPA 0 rows in cohorts < 2000 (share),0.93
+"GPA observed share, undergraduates",0.8263
+"GPA observed share, cohorts >= 2000",0.995
+"GPA observed share, cohorts < 1990",0.0322
+GPA min / mean / sd / max (observed),70.27 / 87.99 / 4.68 / 99.70
+share with >= 1 failed unit (observed),0.2553
+"corr(GPA, Graduation_Year)",0.288
+Age_At_Graduation out of bounds -> missing (undergraduates),52

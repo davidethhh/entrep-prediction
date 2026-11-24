@@ -1,5 +1,5 @@
 """Negative result: can any grouping, engineered feature, or interaction model
-raise the clean AUC? (Undergraduates, 10-year outcome.)
+raise the clean AUC? (Undergraduates, 5-year outcome, manuscript v2.)
 
 Design
   1. Split off a 20% stratified HOLDOUT that the search never touches.
@@ -34,7 +34,7 @@ from entrep.preprocessing import build_preprocessor
 warnings.filterwarnings("ignore")
 
 BLOCKS = {
-    "COHORT": ["Graduation_Year", "Age"],
+    "COHORT": ["Graduation_Year", "Age_At_Graduation"],
     "PROGRAM": ["Program", "School"],
     "CAMPUS": ["Campus"],
     "GENDER": ["Gender"],
@@ -43,7 +43,7 @@ BLOCKS = {
     "SCHOLARSHIP": ["Scholarship", "Scholarship_Pct"],
     "ORIGIN": ["Nationality", "Country_Before_Studies", "State_Before_Studies"],
 }
-NUMS = {"Graduation_Year", "Age", "Scholarship_Pct"}
+NUMS = {"Graduation_Year", "Age_At_Graduation", "Scholarship_Pct"}
 ENGINEERED = ["Parental_Entrepreneur", "First_Generation", "International_Origin", "STEM_School", "Business_School"]
 
 
@@ -93,7 +93,7 @@ def main():
     out = C.RESULTS / "feature_search"; out.mkdir(parents=True, exist_ok=True)
 
     aud = load_audited(C.DATA_AUDITED); raw, _ = load_raw(C.DATA_RAW)
-    mask, y = build_outcome(aud, raw, "undergrad", 10)
+    mask, y = build_outcome(aud, raw, "undergrad", C.PRIMARY_HORIZON)
     X = add_engineered(aud.loc[mask].reset_index(drop=True)); y = pd.Series(y)
     Xd, Xh, yd, yh = train_test_split(X, y, test_size=0.2, stratify=y, random_state=C.SEED)
     print(f"n={len(y):,} dev={len(yd):,} holdout={len(yh):,} rate={y.mean():.3f}")

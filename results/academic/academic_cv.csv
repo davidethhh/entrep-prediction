@@ -1,0 +1,33 @@
+sample,n,base_rate,gpa_observed_share,features,model,roc_auc,roc_auc_sd,roc_auc_pooled,pr_auc,brier,top10_lift
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,T0: 15 pre-graduation predictors,LR,0.671,0.0113,0.6713,0.3291,0.1458,2.096
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,T0: 15 pre-graduation predictors,HGB,0.67,0.0107,0.6694,0.3234,0.1462,2.012
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,T0 + GPA,LR,0.6727,0.0111,0.6728,0.3317,0.1455,2.099
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,T0 + GPA,HGB,0.6704,0.0101,0.6717,0.3242,0.1461,2.034
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,T0 + GPA + failed units,LR,0.6728,0.0112,0.6729,0.3315,0.1456,2.102
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,T0 + GPA + failed units,HGB,0.6713,0.0084,0.6713,0.3237,0.1461,2.031
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,GPA only,LR,0.5468,0.0105,0.5454,0.2194,0.1547,1.243
+"within 5 yrs, undergraduates (primary)",16792,0.1923,0.8034,GPA + failed units only,LR,0.5527,0.0117,0.5525,0.227,0.1544,1.381
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,T0: 15 pre-graduation predictors,LR,0.6773,0.0098,0.6777,0.3403,0.1466,2.121
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,T0: 15 pre-graduation predictors,HGB,0.6714,0.0136,0.671,0.3379,0.1472,2.09
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,T0 + GPA,LR,0.6792,0.0112,0.6797,0.3437,0.1463,2.159
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,T0 + GPA,HGB,0.6721,0.0133,0.6725,0.3387,0.147,2.083
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,T0 + GPA + failed units,LR,0.6791,0.0113,0.6796,0.3436,0.1463,2.159
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,T0 + GPA + failed units,HGB,0.6718,0.014,0.6716,0.3378,0.1472,2.022
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,GPA only,LR,0.5524,0.0184,0.5515,0.223,0.1564,1.244
+"within 5 yrs, GPA observed only",13491,0.1952,1.0,GPA + failed units only,LR,0.5621,0.0168,0.5606,0.2339,0.156,1.385
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,T0: 15 pre-graduation predictors,LR,0.6541,0.0091,0.6529,0.4405,0.1967,1.767
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,T0: 15 pre-graduation predictors,HGB,0.6502,0.0122,0.6501,0.4356,0.1973,1.718
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,T0 + GPA,LR,0.6556,0.0094,0.6543,0.4418,0.1965,1.781
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,T0 + GPA,HGB,0.6505,0.0113,0.6511,0.4344,0.1974,1.676
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,T0 + GPA + failed units,LR,0.6554,0.0098,0.654,0.4415,0.1966,1.77
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,T0 + GPA + failed units,HGB,0.6504,0.0113,0.6506,0.4345,0.1974,1.712
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,GPA only,LR,0.5491,0.0126,0.5482,0.3344,0.2084,1.229
+"within 10 yrs, undergraduates",12185,0.2995,0.7303,GPA + failed units only,LR,0.5508,0.0121,0.55,0.3356,0.2084,1.222
+"ever founded, undergraduates",21711,0.3901,0.8263,T0: 15 pre-graduation predictors,LR,0.7215,0.0096,0.7213,0.62,0.2037,1.878
+"ever founded, undergraduates",21711,0.3901,0.8263,T0: 15 pre-graduation predictors,HGB,0.7214,0.0098,0.7212,0.6205,0.2037,1.914
+"ever founded, undergraduates",21711,0.3901,0.8263,T0 + GPA,LR,0.7253,0.0099,0.7251,0.6233,0.2026,1.886
+"ever founded, undergraduates",21711,0.3901,0.8263,T0 + GPA,HGB,0.7237,0.0106,0.7236,0.6232,0.203,1.922
+"ever founded, undergraduates",21711,0.3901,0.8263,T0 + GPA + failed units,LR,0.7252,0.01,0.7251,0.6232,0.2026,1.887
+"ever founded, undergraduates",21711,0.3901,0.8263,T0 + GPA + failed units,HGB,0.7241,0.0108,0.7237,0.623,0.203,1.913
+"ever founded, undergraduates",21711,0.3901,0.8263,GPA only,LR,0.6475,0.0132,0.6468,0.523,0.2221,1.519
+"ever founded, undergraduates",21711,0.3901,0.8263,GPA + failed units only,LR,0.6491,0.0129,0.6485,0.5244,0.2216,1.515

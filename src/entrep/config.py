@@ -4,10 +4,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA_RAW = ROOT / "data" / "raw" / "Base_de_respuestas_80_aniversario_QS.xlsx"
 DATA_AUDITED = ROOT / "data" / "processed" / "Base80_Clean_PreGrad_Audited.xlsx"
+# Alumni-office reply to the formal data request (Nov 2026): administrative GPA and
+# failed credit units per respondent (sheet "Respuestas Profesional") and the registry
+# distribution tables (sheet "Distrubución"). Never committed (see .gitignore).
+DATA_ACADEMIC = ROOT / "data" / "raw" / "Peticion_Base80_academico.xlsx"
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 
 SEED = 20260923
+SURVEY_YEAR = 2023          # fielding year of the survey; asserted against the export in outcomes.survey_year
+PRIMARY_HORIZON = 5         # manuscript v2: founded within 5 years of graduation; cohorts <= SURVEY_YEAR - 5
 N_FOLDS = 5
 N_REPEATS = 2
 N_TREES = 500
@@ -16,7 +22,15 @@ RARE_MIN_COUNT = 30  # "programs with n < 30 -> OTHER"
 TARGET = "is_entrepreneur"
 ID_COL = "ResponseId"
 
-NUMERIC = ["Graduation_Year", "Age", "Scholarship_Pct"]
+# Manuscript v2: age at graduation (= age at survey - years since graduation, bounded; see data.add_age_at_graduation)
+# replaces survey-time Age. NUMERIC_V1 keeps the first-review definition for reference.
+NUMERIC = ["Graduation_Year", "Age_At_Graduation", "Scholarship_Pct"]
+NUMERIC_V1 = ["Graduation_Year", "Age", "Scholarship_Pct"]
+NUMERIC_V2 = NUMERIC
+AGE_AT_GRADUATION_BOUNDS = (17, 60)
+# Administrative academic records (extension, scripts 10-11).
+ACADEMIC_NUMERIC = ["GPA", "Failed_Units"]
+N_BOOT = 2000
 CATEGORICAL = [
     "Gender", "Campus", "Program", "Degree_Level", "School",
     "Nationality", "Country_Before_Studies", "State_Before_Studies",

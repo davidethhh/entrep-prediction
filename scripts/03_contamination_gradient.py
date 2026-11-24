@@ -2,7 +2,11 @@
 audited predictors and measure the AUC inflation.
 
 Uses the same outcome and population as RQ1 (script 04) by default:
-undergraduates, founded within 10 years of graduating.
+undergraduates, founded within 5 years of graduating (manuscript v2).
+
+Besides the repeated-CV fold mean +- SD, every structured tier reports the pooled
+out-of-fold AUC (5-fold, SEED) with a percentile bootstrap CI and the paired
+difference against T0 on the same resamples (text tiers: fold statistics only).
 
 Model settings are held FIXED across tiers (the configurations nested CV
 selected for the clean model in script 04), so differences between tiers
@@ -26,7 +30,7 @@ from sklearn.pipeline import Pipeline
 
 from entrep import config as C
 from entrep.data import align_raw_to_audited, clean_series, load_audited, load_raw
-from entrep.evaluation import evaluate, summarise
+from entrep.evaluation import evaluate, oof_predictions, summarise
 from entrep.outcomes import build_outcome
 from entrep.preprocessing import build_preprocessor
 from entrep.text import normalise, strip_outcome_words, text_scores
@@ -64,7 +68,8 @@ def run_text_tier(X, y, text, est, scale, num, cat, n_repeats):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--population", default="undergrad", choices=["undergrad", "all"])
-    ap.add_argument("--horizon", type=int, default=10, help="0 = ever founded")
+    ap.add_argument("--horizon", type=int, default=C.PRIMARY_HORIZON, help="0 = ever founded")
+    ap.add_argument("--boot", type=int, default=C.N_BOOT)
     ap.add_argument("--repeats", type=int, default=C.N_REPEATS)
     ap.add_argument("--skip-text", action="store_true", help="structured tiers only")
     ap.add_argument("--only-text", action="store_true", help="text tier only; rows are merged into the existing CSV")
@@ -82,6 +87,8 @@ def main():
     print(f"population={a.population} horizon={a.horizon or 'ever'} n={len(y):,} base rate {y.mean():.3f}")
 
     out = []
+    rng = np.random.default_rng(C.SEED); idx = [rng.integers(0, len(y), len(y)) for _ in range(a.boot)]; yv = y.values
+    base_oof = {}
     for tier, (extra, desc) in define_tiers(raw.columns).items():
         X = aud[C.NUMERIC + base_cat].copy()
         if tier in TEXT_TIERS:
@@ -116,10 +123,20 @@ def main():
             X[c] = pd.to_numeric(X[c], errors="coerce")
         for m, (est, sc) in models().items():
             r = summarise(evaluate(est, build_preprocessor(num, cat, sc), X, y, n_repeats=a.repeats), f"{tier}|{m}")
-            out.append({"tier": tier, "description": desc, "model": m, "n_extra": len(extra),
-                        "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4),
-                        "pr_auc": round(r["pr_auc_mean"], 4), "brier": round(r["brier_mean"], 4)})
-            print(f"{tier:26s} {m:4s} AUC {out[-1]['roc_auc']:.4f} ± {out[-1]['roc_auc_sd']:.4f}")
+            p = oof_predictions(est, build_preprocessor(num, cat, sc), X, y)
+            bs = np.array([roc_auc_score(yv[i], p[i]) for i in idx])
+            row = {"tier": tier, "description": desc, "model": m, "n_extra": len(extra),
+                   "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4),
+                   "pr_auc": round(r["pr_auc_mean"], 4), "brier": round(r["brier_mean"], 4),
+                   "roc_auc_pooled": round(roc_auc_score(y, p), 4), "ci_lo": round(np.percentile(bs, 2.5), 4), "ci_hi": round(np.percentile(bs, 97.5), 4)}
+            if tier == "T0_audited":
+                base_oof[m] = (p, bs)
+            elif m in base_oof:
+                d = bs - base_oof[m][1]
+                row.update({"delta_vs_T0": round(roc_auc_score(y, p) - roc_auc_score(y, base_oof[m][0]), 4),
+                            "delta_lo": round(np.percentile(d, 2.5), 4), "delta_hi": round(np.percentile(d, 97.5), 4)})
+            out.append(row)
+            print(f"{tier:26s} {m:4s} AUC {row['roc_auc']:.4f} ± {row['roc_auc_sd']:.4f} pooled {row['roc_auc_pooled']:.4f} [{row['ci_lo']:.4f}, {row['ci_hi']:.4f}]" + (f" Δ {row['delta_vs_T0']:+.4f} [{row['delta_lo']:+.4f}, {row['delta_hi']:+.4f}]" if 'delta_vs_T0' in row else ''))
 
     C.RESULTS.mkdir(exist_ok=True)
     tag = f"{a.population}_h{a.horizon or 'ever'}"

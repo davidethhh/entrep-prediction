@@ -10,19 +10,23 @@ TEXT_TIERS = {"T1d_Q50_narrative": "Q50"}
 
 
 def define_tiers(raw_columns):
+    """Manuscript v2 tiers. Each adds raw-export columns to the 15 audited predictors."""
     cols = list(raw_columns)
-    q21_grad = [c for c in cols if c.startswith("Q21_")]     # "upon graduation" (recalled)
-    q21_today = [c for c in cols if c.startswith("Q21.1_")]  # "up today"
+    q21_grad = [c for c in cols if c.startswith("Q21_")]     # competencies "upon graduation" (recalled in 2023)
+    q21_today = [c for c in cols if c.startswith("Q21.1_")]  # competencies today
     q46 = [c for c in cols if c.startswith("Q46#1_")]        # met at Tec, status judged today
-    career = (["Q9", "Q11#1_1", "Q11#1_2", "Q11.1#1_1", "Q11.1#1_2", "Q19"]
-              + [c for c in cols if c.startswith("Q18_")])
+    career_no_status = (["Q11#1_1", "Q11#1_2", "Q11.1#1_1", "Q11.1#1_2", "Q19"]
+                        + [c for c in cols if c.startswith("Q18_")])   # T2a: trajectory without current status
+    status = ["Q9"]                                                   # T2b: current employment status
     return {
-        "T0_audited": ([], "15/16 strictly pre-graduation predictors"),
-        "T1a_Q21_at_grad": (q21_grad, "+ competencies rated as of graduation (recalled in 2023)"),
-        "T1c_Q46_network": (q46, "+ Tec contacts, status judged today"),
+        "T0_audited": ([], "15 pre-graduation predictors"),
+        "T1a_Q21_at_grad": (q21_grad, "+ competencies rated as of graduation (recalled)"),
         "T1b_Q21_today": (q21_today, "+ competencies rated today"),
-        "T1d_Q50_narrative": ([], "+ free-text score from 'how has Tec contributed to your life'"),
-        "T2_career": (career, "+ post-graduation career variables"),
-        "T2_T1b_combined": (career + q21_today, "+ career and today's competencies"),
-        "T3_structural": (["Q24"], "+ one founders-only item (structural leak)"),
+        "T1c_Q46_network": (q46, "+ Tec contacts (status judged today)"),
+        "T1d_Q50_narrative": ([], "+ free-text score (life contribution)"),
+        "T2a_career_trajectory": (career_no_status, "+ career trajectory (without current status)"),
+        "T2b_current_status": (status, "+ current employment status (Q9)"),
+        "T2_career": (career_no_status + status, "+ career trajectory and current status"),
+        "T2_T1b_combined": (career_no_status + status + q21_today, "+ career and today's competencies"),
+        "T3_structural": (["Q24"], "+ one founders-only item (tautological)"),
     }

@@ -1,1 +1,755 @@
-% Paste the final main.tex from Overleaf here.
+%=====================================================================
+%  Predicting Realized Entrepreneurship from Pre-Graduation
+%  Academic Trajectories
+%  v2 (after the second internal review). For submission: anonymized file + separate title page.
+%
+%  Target journal: Cogent Education (Taylor & Francis).
+%  Overleaf: Menu > Compiler > pdfLaTeX. Upload interact.cls and
+%  references.bib to the project folder (apacite is in TeX Live).
+%  Bibliography: Taylor & Francis Reference Style A = APA, via apacite.
+%=====================================================================
+\documentclass[]{interact}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{epstopdf}
+\usepackage[caption=false]{subfig}
+\usepackage[natbibapa]{apacite}   % DOIs shown (T&F Reference Style A)   % APA citations: \citep{}, \citet{}
+\setlength\bibhang{12pt}
+\renewcommand\bibliographytypesize{\fontsize{10}{12}\selectfont}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\articletype{RESEARCH ARTICLE}
+
+%% REWRITE (title): drop 'Realized' (self-reported founding) and 'Academic Trajectories' (the
+%% predictors are background, program and cohort records, not GPA/courses). Editor's suggestion:
+%% 'What universities know in time to act: a predictive ceiling for graduate founding from
+%% pre-graduation records'.
+%% NEW 2026-11-20: the predictor set now includes administrative GPA and failed credits (extension), so
+%% 'Academic Trajectories' is defensible again; keep whichever title the editor prefers.
+\title{Predicting Self-Reported Founding from Pre-Graduation Records: A Predictive Ceiling for a University Alumni Cohort}
+
+\author{
+\name{David Noel Ramos Torres\textsuperscript{a}$^{\ast}$\thanks{$^\ast$Corresponding author. Email: david.ramos@tec.mx} and Neil Hern\'andez Gress\textsuperscript{a}}
+\affil{\textsuperscript{a}Tecnol\'ogico de Monterrey, Monterrey, Mexico}
+}
+
+\maketitle
+
+\begin{abstract}
+% TODO (your own text, max 200 words, unstructured). Content, with the v2 numbers (do NOT quote 0.94):
+%  1. Problem/readership: universities evaluated on venture creation; how much do pre-graduation
+%     records predict founding, and how much published accuracy comes from information nobody has
+%     until afterwards.
+%  2. Data: Tec de Monterrey 80th-anniversary alumni survey (2023), 25,358 respondents, 226 items;
+%     timing audit keeps 15 predictors; 16,792 undergraduates from cohorts <= 2018; outcome =
+%     self-reported founding within five years of graduation, 19.2%.
+%  3. Ceiling: logistic regression AUC 0.672 (95% CI 0.662-0.682); RF/HGB/MLP within
+%     0.01; top-decile precision 40.2% vs 19.2% (lift 2.09);
+%     calibration slope 1.00; 0.64-0.70 across strict timing, stricter
+%     seriousness definitions, multiple imputation and a hazard model.
+%  4. Sources: gender, father's occupation at enrollment and school = 48% of SHAP attribution;
+%     AUC the same for women (0.656) and men (0.658) but predicted
+%     levels reproduce the gap; parental education and financial aid add nothing.
+%  5. Contamination: recalled competencies +0.044; career trajectory +0.112;
+%     career plus current status 0.790.
+%  6. Implication: pre-graduation records identify a group twice as likely to found, but the
+%     signal is social origin, not program: diagnostic of unequal founding, not a screening tool.
+%  NEW 2026-11-20 (one clause, optional): administrative graduation GPA and failed credits, linked for 80%
+%     of the sample, leave the ceiling unchanged (+0.001 AUC, CI includes zero); response rate 8.7%.
+\end{abstract}
+
+\begin{keywords}
+graduate entrepreneurship; higher education; institutional research; educational data mining; explainable machine learning; alumni survey
+\end{keywords}
+
+%=====================================================================
+\section{Introduction}\label{sec:introduction}
+%=====================================================================
+
+Universities have now become more than institutions for research and teaching. The expectation is that they contribute to the economy through their graduates' ventures. This idea is called the ``entrepreneurial university'' \citep{guerrero2016, guerrero2024}.
+The challenge for these institutions is to identify future founders while they are still students, as once they graduate there is an important loss of contact and influence. It becomes central to answer the question of how much of graduates' later founding can be predicted from the information that the university holds before graduation.
+
+A recent line of studies uses machine learning to predict entrepreneurship from Global Entrepreneurship Monitor (GEM) survey data \citep{gem2025, schade2023, manogna2025, duplock2026}. \citet{schade2023} report accuracies of 91--96\%. However, because entrepreneurs are a minority of respondents, their models do not identify many of the people who are actual entrepreneurs. Another important gap we see is that in \citet{manogna2025} the target variable is entrepreneurial intention, not actual founding. \citet{duplock2026} is the largest of the three papers, spanning 8 GEM waves and 43 countries. All of these studies measure predictors and outcomes at the same time (skills, current perceptions, current activity). So they answer ``what goes with being an entrepreneur now?'', an important question, but not ``who will become one?''. Having information collected at the same time as the outcome does not show what could have been known beforehand.
+
+When a model uses information that would not have been available at the moment of prediction, its accuracy may be overstated. This is called ``leakage'' in data science \citep{kaufman2012, kapoor2023}. Alumni surveys are retrospective: they ask about skills, careers and networks after the founding happened. Many of those answers therefore partly reflect the outcome. Studies that predict intention instead of founding face a different gap: intention turns into actual founding only weakly \citep{kautonen2015}. In a study of 20,754 Italian graduates, the correlation between intending to start a business and actually doing so within a year was only 0.08 \citep{meoli2020}. To know what universities can anticipate, predictors must be limited to pre-graduation information, and the outcome must be actual founding.
+
+Two earlier studies at Tec de Monterrey looked at alumni founding. \citet{guerrero2018} studied what determines graduates' start-ups, using a Tec graduate survey from 2011--2013 (8,948 responses). \citet{ayalagaytan2024} used the 75th-anniversary alumni survey (2018, 17,896 responses). They found that 19.3\% of graduates founded a company before or within five years of graduating, rising to 24.0\% for 2010s graduates. Both studies use actual founding as the target variable, with regression as their main model. Neither study asks how well founding can be predicted from information the university had before graduation. In this paper we use the next survey in the series, the 80th-anniversary survey (2023), with 25,358 respondents, and we use the same five-year window as \citet{ayalagaytan2024}, so results are comparable.
+
+We went through all 226 survey items and classified each by when its value was fixed: before graduation, after it, or only asked of founders. We kept the 15 items that were fixed before graduation (gender, nationality, place of origin, school, program, campus, parents' education and occupation, scholarship, graduation year and age at graduation). %% NEW 2026-11-20
+After the audit, the alumni office linked two administrative records to every undergraduate respondent, graduation grade-point average (GPA) and the number of failed credit units; we add them as an extension of the pre-graduation set. %% END NEW The sample includes 16,792 undergraduates who graduated in 2018 or earlier, so all respondents had at least five years of follow-up. The outcome is self-reported founding within five years of graduation. We compare five machine-learning model types with nested cross-validation, in which each model is tested on data it was not tuned on. We then add the excluded post-graduation information back in, block by block, to measure how much it inflates apparent accuracy. Finally, we use SHAP values to identify which predictors carry the signal.
+
+The paper makes three main contributions. First, using only pre-graduation information, prediction reaches a moderate ceiling (AUC about 0.67), and it stays there under every way we defined the outcome %% NEW 2026-11-20
+and when administrative academic performance (GPA, failed credits) is added %% END NEW
+. The signal comes mainly from gender, father's occupation (family business), school and age at graduation, while parents' education and scholarships add almost nothing. Accuracy is the same for women and men, but the predicted probabilities reproduce the gap between them. Second, adding post-graduation career information raises accuracy by 0.11 AUC, which puts a number on how much retrospective surveys can overstate predictability. Finally, classifying every survey item by when its value was fixed is a procedure that can be applied to any retrospective alumni survey. The information a university holds before graduation can identify a group twice as likely to found, but that signal reflects social origin, so it describes who founds rather than telling the university whom to support.
+
+%=====================================================================
+\section{Related Work}\label{sec:related_work}
+%=====================================================================
+
+\subsection{Graduate entrepreneurship at Tecnol\'ogico de Monterrey and comparable institutions}\label{sec:rw_tec}
+
+\citet{guerrero2018} estimated a multilevel model of graduates' start-ups and report that the campus explains 11\% of the variation. By field, compared with business graduates, engineering, social-science and health graduates found less. There are two features we would like to highlight from this paper: their predictors include current income and work experience, which are measured after graduation, and they have no family-background variables. \citet{guerrero2020} show that graduates who received incubator support were more likely to become entrepreneurs than employees; however, incubator use is self-chosen and reported at the time of the survey, so it is an association, not an effect, as the authors note. \citet{ayalagaytan2024} report that having an entrepreneur parent raises founding and being a woman lowers it. Their models explain little variation (pseudo-$R^2$ 0.04--0.06), which is consistent with a moderate ceiling.
+
+\citet{hsu2007} report an alumni survey of MIT graduates with a 41\% response rate. Men founded at roughly 1.65 times the rate of women, architecture graduates at about 2.4 times the rate of natural-science graduates, and founders have become younger over time. \citet{colombo2020} studied 13,547 STEM master's graduates of Politecnico di Milano and found that what students studied (specialization, economics and management training) and the research quality of their field are associated with founding, while graduation grade is not. In a study of 824 alumni of a private university in Chile, \citet{lira2026} found that gender, family entrepreneurial role models, the business field and a private high school are associated with founding. They also use academic records (failed credits, entrepreneurship courses) %% NEW 2026-11-20
+; the present study adds GPA and failed credits from administrative records, but has no course-level information %% END NEW
+. These studies focus on explaining founding; none of them reports how well it can be predicted, on new data, from information available before graduation. Table~\ref{tab:tec-precedents} compares the Tec studies with the present one.
+
+\begin{table}[htbp]
+\tbl{Published studies of graduate entrepreneurship at Tecnol\'ogico de Monterrey compared with the present study.}
+{\begin{tabular}{p{2.4cm}p{2.9cm}p{2.7cm}p{2.9cm}p{2.9cm}}
+\toprule
+ & Guerrero, Urbano, Cunningham \& Gaj\'on (2018) & Guerrero, Urbano \& Gaj\'on (2020) & Ayala-Gayt\'an, Villasana \& Naranjo-Priego (2024) & This study \\
+\midrule
+Data & Tec graduate survey (multi-campus) & Tec Professional Trajectory Survey 2011--2013; 8,948 usable responses & Tec alumni survey, $>$17,000 graduates, cohorts 1943--2017 & Tec 80th Anniversary Alumni Survey 2023; 25,358 respondents; 16,792 in primary analysis; linked to administrative GPA and failed-credit records \\
+\addlinespace
+Outcome & Graduates' start-up creation & Career pattern: academic entrepreneur / self-employed / employee & Founded before graduation or within 5 years after & Founded within 5 years of graduation (10 years and ever-founded as secondary) \\
+\addlinespace
+Method & Regression on determinants & Multinomial logit & Logit with decade fixed effects & Five classifiers, nested CV; SHAP; contamination gradient \\
+\addlinespace
+Predictors & Education programs, ecosystem, controls & Entrepreneurship education, incubator support, prior experience, controls & Decade, ecosystem stage, controls & 15 predictors fixed at graduation, selected by a 226-column leakage audit; GPA and failed credits (administrative) as an extension \\
+\addlinespace
+Main finding & University ecosystem raises start-up creation & Incubator support associated with academic entrepreneurship & Founding probability rose with each ecosystem stage & AUC 0.67 ceiling, unchanged by administrative GPA and failed credits; gender, parental occupation and school dominate; post-graduation items inflate AUC to 0.79 with career variables (0.93--0.94 only for a founder-only item) \\
+\addlinespace
+Feature timing audited & No & No & No & Yes \\
+\bottomrule
+\end{tabular}}
+\label{tab:tec-precedents}
+\end{table}
+
+\subsection{From intention to actual founding}\label{sec:rw_intention}
+
+Most research on who becomes an entrepreneur builds on the theory of planned behavior \citep{ajzen1991}: a person's intention is taken as the best available predictor of their later behavior. As intention is simpler to measure in students, there is more focus on intention than on founding. \citet{kautonen2015}, in a two-wave study in Austria and Finland, find that intention does predict later start-up activity, but 63\% of those who intended to start a business had not acted a year later. \citet{meoli2020}, in a study of 20,754 Italian graduates, report that roughly 2\% founded within a year of graduating; the correlation between intention at graduation and actual founding was 0.08, and having entrepreneurial parents and university support strengthened the link. In a meta-analysis of 75 studies and 150,703 individuals, \citet{tsou2023} find that intention explains 17\% of the variance in entrepreneurial behavior, against the 37\% usually cited, and that the link weakens as the time between measuring intention and measuring behavior grows. If intention is a weak signal for founding, a model that predicts intention well tells us little about who will actually found. That is why the outcome in this paper is actual (self-reported) founding, measured years after graduation.
+
+\subsection{Family background, gender and field of study}\label{sec:rw_determinants}
+
+\citet{lindquist2015}, using Swedish registry data, report that having an entrepreneurial parent raises the probability of becoming one by about 60\%: both biological and adoptive parents matter, and the post-birth (adoptive) influence is about twice as large as the pre-birth one. \citet{hoffmann2015} find, with Danish data, that this parental effect remains after accounting for the parents' wealth and work experience, which points to a role-model mechanism, and that it is stronger for the parent of the same sex as the child. \citet{vladasel2021}, in a study done with Swedish siblings, find that family and community account for 20 to 50\% of the variation in entrepreneurship, more for persistent and incorporated entrepreneurship. According to \citet{shinnar2018}, women are less likely than men to turn intention into a start-up. \citet{piva2022}, in a study of 13,480 graduates of Politecnico di Milano from registry data, report that women found at about half the rate of men (0.51\% vs 0.97\%), while \citet{greene2013} report that a mother's self-employment matters for daughters. Field of study also matters: at Tec, engineering, social science and health graduates founded less than business graduates \citep{guerrero2018}, and among STEM graduates what was studied predicts founding while grades do not \citep{colombo2020}. These are the constructs behind the predictors we keep, as shown in Table~\ref{tab:predictors-theory}, and our results can be read as a test of whether they replicate in a Latin American private university.
+
+\subsection{Leakage and the predictability of long-horizon outcomes}\label{sec:rw_leakage}
+
+\citet{kaufman2012} define leakage in data mining as information about the target that gets into the predictors although it would not be available at prediction time. This causes results that look good but do not hold up in use. \citet{kapoor2023} reviewed 294 papers in 17 scientific fields and found leakage behind many reproducibility failures. They classify its types; our audit targets the type they call proxies for the outcome.
+
+\citet{salganik2020}, in a challenge with 160 teams, tried to predict six life outcomes of children using thousands of variables from a longitudinal study that followed about 4,000 families for 15 years (the Fragile Families Challenge). Even the best models were not very accurate, which suggests that long-term individual outcomes have a low ceiling even with rich data. Education benchmarks that predict student dropout or retention from characteristics known at entry reach AUCs in the 0.6 to 0.75 range: \citet{matz2023} obtain 0.61 to 0.77 from institutional data alone, improved by behavioral app data, with similar values in \citet{cannistra2022} and, at Tec itself, in \citet{gonzaleznucamendi2023}. An AUC near 0.67 for founding five years after graduation, from background records alone, is the size of result these benchmarks lead one to expect, and the question becomes how much of the higher figures in the literature comes from information collected afterwards.
+
+%=====================================================================
+\section{Methods}\label{sec:methods}
+%=====================================================================
+
+\subsection{Data source}\label{sec:data}
+
+%% NEW 2026-11-20 (facts supplied by the alumni office on 20 Nov 2026 in answer to the formal data request; rewrite freely)
+The study uses the 80th Anniversary Alumni Survey of Tecnol\'ogico de Monterrey, an online questionnaire (Qualtrics) fielded in February and March 2023 to alumni of all campuses and degree levels.
+The alumni office invited all alumni by e-mail and through the institution's social-media channels; participation was voluntary. Age was captured with a numeric selection item, and the dash exported in the founding-year fields means that the item was not answered or the respondent did not recall the year. The raw export contains 25,358 respondents and 226 columns covering socio-demographic background at enrollment, academic program, recalled competencies, post-graduation career and entrepreneurial activity. Among undergraduate alumni, 21,711 of the 250,347 graduates in the institutional registry responded, a response rate of 8.7\% (8.3\% over all degree levels, 24,115 of 292,134). Table~\ref{tab:representativeness} compares respondents with the registry on the dimensions the office released. Respondents match the registry on gender (42.0\% women versus 42.1\%; Cram\'er's $V = 0.001$). Engineering graduates are over-represented by 5.2 percentage points and business graduates under-represented by 4.4 ($V = 0.055$); graduates of the 2010s and 2020s are over-represented (+4.8 and +5.0 points) and those of the 2000s under-represented ($-6.9$; $V = 0.110$), the largest deviation; across the 29 campuses $V = 0.030$, with Monterrey 3.8 points below its registry share. The primary analysis uses the undergraduate respondents; the sample flow is given in Section~\ref{sec:outcome}.
+
+\begin{table}[htbp]
+\tbl{Undergraduate alumni registry and survey respondents by gender, school and graduation decade. Response rate = respondents / registry within category; $\chi^2$ goodness-of-fit of respondents against the registry distribution, with Cram\'er's $V$ as effect size. Registry records with an unknown category are excluded from the percentages (7,074 for gender, 48 for school, 3,494 for graduation year).}
+{\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Dimension / category & Registry \% & Respondents \% & Diff.\ (pp) & Response rate \%\\
+\midrule
+\multicolumn{5}{l}{\textit{Gender} ($\chi^2(1) = 0.0$, $p = 0.87$, $V = 0.001$)}\\
+\quad Women & 42.1 & 42.0 & $-0.1$ & 8.9\\
+\quad Men & 57.9 & 58.0 & $+0.1$ & 8.9\\
+\addlinespace
+\multicolumn{5}{l}{\textit{School} ($\chi^2(5) = 325.7$, $p < 0.001$, $V = 0.055$)}\\
+\quad Arquitectura, Arte y Dise\~no & 7.3 & 7.2 & $-0.1$ & 8.6\\
+\quad Ciencias Sociales y Gobierno & 7.4 & 6.6 & $-0.8$ & 7.8\\
+\quad Humanidades y Educaci\'on & 4.4 & 5.0 & $+0.6$ & 9.9\\
+\quad Ingenier\'ia y Ciencias & 43.4 & 48.7 & $+5.2$ & 9.7\\
+\quad Medicina y Ciencias de la Salud & 2.2 & 1.6 & $-0.6$ & 6.4\\
+\quad Negocios & 35.4 & 30.9 & $-4.4$ & 7.6\\
+\addlinespace
+\multicolumn{5}{l}{\textit{Graduation decade} ($\chi^2(5) = 1296.0$, $p < 0.001$, $V = 0.110$)}\\
+\quad 1950s--1970s & 2.6 & 1.7 & $-0.9$ & 5.7\\
+\quad 1980s & 5.8 & 5.6 & $-0.2$ & 8.4\\
+\quad 1990s & 17.0 & 15.1 & $-1.9$ & 7.7\\
+\quad 2000s & 31.9 & 25.0 & $-6.9$ & 6.8\\
+\quad 2010s & 35.3 & 40.2 & $+4.8$ & 9.9\\
+\quad 2020--2022 & 7.5 & 12.5 & $+5.0$ & 14.5\\
+\addlinespace
+\multicolumn{5}{l}{\textit{Campus} (29 campuses; $\chi^2(28) = 553.6$, $p < 0.001$, $V = 0.030$; largest deviation Monterrey, $-3.8$ pp)}\\
+\midrule
+\multicolumn{5}{l}{Overall: 21,711 respondents / 250,347 undergraduate alumni = 8.7\%}\\
+\bottomrule
+\end{tabular}}
+\label{tab:representativeness}
+\end{table}
+
+\subsection{Administrative academic records (extension)}\label{sec:academic}
+
+After the leakage audit, the alumni office released, for every undergraduate respondent, two records from the student information system: the graduation grade-point average (\emph{promedio}, on the institution's 70--100 scale) and the total number of failed credit units. Both values are fixed at graduation and therefore meet the PRE criterion; they are the two academic-performance variables used by \citet{lira2026} and the ``graduation grade'' that \citet{colombo2020} found unrelated to founding. The records were delivered keyed to the Qualtrics response identifier and matched one-to-one to all 21,711 undergraduate respondents; as a check, campus, program, gender, graduation year, age and the founding item agreed on every matched row. The GPA field carries two missing codes: an explicit ``no data'' marker (2,514 rows) and the value 0 (1,258 rows), which we also treat as missing because the institution's passing grade is 70, 1,254 of these rows have zero failed units, and 93\% belong to cohorts that graduated before 2000, when the office stated that records are incomplete. Failed units are set to missing on the same rows. A GPA is available for 82.6\% of undergraduate respondents (95\% of the 2000 and later cohorts, 23\% of pre-1990 cohorts) and for 80.3\% of the primary sample (13,491 of 16,792); the missing-value indicator therefore partly indexes cohort, and the extension is also evaluated on the respondents with an observed GPA. Among respondents with a record, GPA ranges from 70.3 to 99.7 (mean 88.0, SD 4.7) and 26\% have at least one failed unit. The two variables are added to the 15 audited predictors with the model settings, cross-validation protocol and paired bootstrap of Section~\ref{sec:metrics}, and enter the cross-fitted SHAP analysis of Section~\ref{sec:shap}.
+%% END NEW
+
+\subsection{Temporal leakage audit}\label{sec:audit}
+
+Because the survey was answered in 2023, many columns describe conditions that were decided after graduation, or that only exist for founders. Using them as predictors would leak the outcome into the feature set \citep{kaufman2012, kapoor2023}. We therefore classified each of the 226 columns by whether its value was fixed at or before graduation (Table~\ref{tab:audit}).
+
+\begin{table}[htbp]
+\tbl{Classification of the 226 survey columns in the temporal leakage audit.}
+{\begin{tabular}{llr}
+\toprule
+Class & Definition & Columns \\
+\midrule
+PRE & Fixed at or before graduation; eligible predictors & 16 \\
+POST\_LEAKAGE & Determined after graduation (career, competencies today, network) & 142 \\
+ENTREP\_DETAIL & Asked only of founders; structurally leaks the outcome & 33 \\
+META & Survey administration fields & 15 \\
+REDUNDANT & Duplicates or recodings of PRE columns & 5 \\
+EXCLUDED\_AMBIGUOUS & Timing could not be established & 9 \\
+OPEN\_TEXT & Free-text responses & 5 \\
+TARGET\_SOURCE & Q23, source of the outcome & 1 \\
+\bottomrule
+\end{tabular}}
+\label{tab:audit}
+\end{table}
+
+The classification was done by the two authors, item by item, from the wording of each question. The rule was strict: a column was kept as a pre-graduation predictor (PRE) only when its value could not have changed after graduation. ``Father's occupation at enrollment'' qualifies; ``competencies you have today'' does not, and neither does a competency rated ``as of graduation'', because it was recalled in 2023. Columns that describe the career, current skills or networks were classed as post-graduation; the 33 columns that are only asked of founders were classed separately, because they define the outcome rather than predict it. When the wording did not establish the timing (nine columns: the first question, which does not say when the respondent's status applies; the sources of skill development, which mix study-time and later experiences; and the four items on people met at Tec, whose status is judged today), the column was excluded rather than guessed; the Tec-contacts items enter only the contamination analysis, as tier T1c. The 16 PRE columns are: graduation year, age at graduation and scholarship percentage (numeric), and gender, campus, program, school, degree level, nationality, country and state of residence before enrollment, father's and mother's education, father's and mother's occupation at enrollment, and scholarship status (categorical). Age at graduation is age at the 2023 survey minus years since graduation, set to missing (with an indicator) outside 17 to 60 years (52 rows). As a check, each column was used alone as a predictor in 5-fold cross-validation; founder-only columns reach AUC $= 1.0$ by construction, and no PRE column showed implausibly high discrimination. The per-item classification and wording are in Supplement S1. Table~\ref{tab:predictors-theory} maps each predictor to the construct it operationalizes.
+
+\begin{table}[htbp]
+\tbl{Pre-graduation predictors retained by the leakage audit, grouped by the construct they operationalize and the literature that motivates each.}
+{\begin{tabular}{p{3.4cm}p{3.2cm}p{6.6cm}}
+\toprule
+Construct & Predictors & Mechanism and supporting evidence \\
+\midrule
+Intergenerational transmission of entrepreneurship (family role models, entrepreneurial capital)
+ & Father's occupation at enrollment; mother's occupation at enrollment
+ & Children of entrepreneurial parents are about 60\% more likely to become entrepreneurs, and most of the transmission occurs after birth (role models, networks, the family firm) \citep{lindquist2015, hoffmann2015}; family and community background account for 20--50\% of the variation in entrepreneurship \citep{vladasel2021}. Maternal self-employment has a distinct effect on daughters \citep{greene2013}. Family role models are a significant control in comparable graduate studies \citep{lira2026}. \\
+\addlinespace
+Gender gap in entrepreneurial entry
+ & Gender
+ & Women are less likely to enact entrepreneurial intentions \citep{shinnar2018} and to enter entrepreneurship after university, especially in STEM \citep{piva2022, kuschel2020}; financial and institutional barriers persist \citep{roper2009, valenciaarias2026}. \\
+\addlinespace
+Field of study and human capital
+ & School; program
+ & Field of study is associated with later self-employment \citep{leoni2010}; within STEM, curriculum content predicts entry while graduation grade does not \citep{colombo2020}; at Tec, engineering, social-science and health graduates found less than business graduates \citep{guerrero2018}. \\
+\addlinespace
+Socio-economic origin and family human capital
+ & Father's education; mother's education; scholarship (yes/no); scholarship percentage
+ & Parental education and household resources condition access to start-up capital and risk tolerance \citep{jayawarna2014a, jayawarna2014b}; financial aid is used here as a proxy for lower family wealth. Hypothesis not supported once parental occupation is in the model (Section~\ref{sec:res-rq2}); Tec scholarships include merit awards. \\
+\addlinespace
+Place and regional context
+ & Campus; state of residence before studies; country before studies; nationality
+ & Regional entrepreneurial culture and local ecosystems persist and shape entry \citep{bergmann2016, ortegaargiles2022}; campus-level ecosystem differences within a multi-campus university \citep{guerrero2018}. \\
+\addlinespace
+Cohort and university entrepreneurial ecosystem era
+ & Graduation year; age at graduation
+ & Founding rates rise with each stage of the institution's ecosystem development \citep{ayalagaytan2024}; cohort also indexes macro conditions at labour-market entry \citep{merida2021}. Age at graduation indexes delayed or late entry into the program. Tested with non-linear cohort baselines, common-cohort window comparisons and within-decade checks. \\
+\addlinespace
+Academic performance (administrative extension) %% NEW 2026-11-20
+ & Graduation GPA; failed credit units
+ & Grades do not predict founding among STEM graduates \citep{colombo2020}; failed credits enter as a control in \citet{lira2026}. Lower achievers may select into self-employment, and founding during studies may itself lower grades; tested as an addition to the audited set (Section~\ref{sec:res-academic}). \\ %% END NEW
+\addlinespace
+Degree level (robustness population only)
+ & Degree level
+ & Postgraduate and PhD entrepreneurship follow different mechanisms \citep{muscio2024}; constant within the primary undergraduate population. \\
+\bottomrule
+\end{tabular}}
+\label{tab:predictors-theory}
+\end{table}
+
+\subsection{Study population and outcome definition}\label{sec:outcome}
+
+The primary population is undergraduate (\emph{Profesional}) alumni. The outcome comes from Q23 (``Since graduating from Tecnol\'ogico de Monterrey, have you founded a company, either as part of the group of partners or as owner?'') and from the founding years reported for up to five companies (Q27\#2). A respondent is a positive case if they answered yes to Q23 and the earliest reported founding year is at most $H$ years after the graduation year, with $H = 5$ in the primary analysis. The models are estimated on cohorts that graduated in 2018 or earlier, so that every respondent has at least five years of follow-up by the 2023 survey. The yearly rate of first founding is roughly constant after graduation (Section~\ref{sec:res-robustness}), so the five-year window is a convention rather than a natural break; discrimination is also reported for 3-, 7- and 10-year windows on a common set of cohorts. Five years is the horizon used by \citet{ayalagaytan2024} and in recent graduate-entrepreneurship research \citep{roszkowska2025}; 10 years and ``ever founded'' are secondary outcomes. The ever-founded outcome mixes propensity with exposure time, since older cohorts have had longer to found: graduation year alone reaches AUC $= 0.663$ on that outcome (0.607 on cohorts graduating in 2013 or earlier).
+
+Table~\ref{tab:flow} gives the sample flow. Of the 25,358 respondents, 21,711 are undergraduates, 17,545 of them graduated in 2018 or earlier, and 753 of those report having founded a company but give no founding year (10.1\% of the 7,463 founders in these cohorts; 887 of 8,470 among all undergraduate founders). They cannot be placed inside or outside the window and are excluded from the primary analysis, which leaves 16,792 respondents. Their exclusion is examined three ways: bounds (counting them as positives and as negatives), a comparison with year-reporting founders on every predictor, and multiple imputation of the founding year (Section~\ref{sec:robustness}).
+
+The analytical sample has a base rate of 19.2\% (3,229 positives). Of these, 417 (12.9\%) report a first company founded before the graduation year and 423 in the graduation year, cases the item wording (``since graduating'') does not anticipate. The primary definition keeps them: these respondents did found a company within the window, they answered the question affirmatively, and the earlier institutional study counts them in the same way, which keeps the base rates comparable. An alternative target counts as positive only respondents with a company founded strictly after the graduation year and within the window (same $n$, 2,389 positives, base rate 14.2\%); it is reported alongside the primary results.
+
+\begin{table}[htbp]
+\tbl{Sample flow from the raw survey export to the analytical sample.}
+{\footnotesize
+\begin{tabular}{lr}
+\toprule
+Step & $n$\\
+\midrule
+Survey respondents (raw export) & 25,358\\
+Undergraduate (Profesional) alumni & 21,711\\
+Graduated 2018 or earlier ($\ge$ 5 years of follow-up) & 17,545\\
+  of which founders (Q23 = yes) & 7,463\\
+  founders without any founding year (excluded) & 753\\
+Analytical sample & 16,792\\
+  founded within 5 years (positive class) & 3,229\\
+  base rate & 0.192\\
+  positives who founded before graduating & 417\\
+\bottomrule
+\end{tabular}}
+\label{tab:flow}
+\end{table}
+
+\subsection{Preprocessing}\label{sec:preprocessing}
+
+All preprocessing is fitted on each training fold and then applied, unchanged, to the corresponding test fold. Missing values in numeric variables are filled with the median of the training fold, and a separate indicator marks which values were missing; for logistic regression, the SVM and the neural network, numeric variables are also standardized. Categorical variables receive an explicit ``missing'' level, categories with fewer than 30 cases in the training fold are grouped into ``other'', and the result is one-hot encoded. Preprocessing and model are chained in a scikit-learn \texttt{Pipeline} \citep{pedregosa2011} so that every step is learned from the training fold only.
+
+\subsection{Models and hyperparameter tuning}\label{sec:models}
+
+We compared five classifiers from different families: logistic regression with an $\ell_2$ penalty (LR), a support vector machine with an RBF kernel (SVM), a multilayer perceptron (MLP), a random forest (RF) and histogram-based gradient boosting (HGB). A sixth model, with graduation year as its only predictor, serves as the baseline. Hyperparameters were chosen by nested cross-validation \citep{varma2006}. A stratified 5-fold outer loop measures performance on data the model has not seen; inside each outer training set, a 3-fold inner loop tries every configuration in Table~\ref{tab:grids} and keeps the one with the highest ROC AUC. Each model is reported on its own; we do not combine models into an ensemble.
+
+\begin{table}[htbp]
+\tbl{Hyperparameter grids searched in the inner cross-validation loop.}
+{\begin{tabular}{ll}
+\toprule
+Model & Grid \\
+\midrule
+LR & $C \in \{0.003, 0.01, 0.03, 0.1, 0.3, 1\}$ \\
+SVM (RBF) & $C \in \{0.3, 1, 3\}$, $\gamma = $ \texttt{scale}; Platt-scaled probabilities for the outer fit, decision values for inner tuning \\
+MLP & hidden layers $\in \{(32), (64,32)\}$, $\alpha \in \{10^{-4}, 10^{-3}, 10^{-2}\}$; early stopping (15\% validation split, patience 25) \\
+RF & min.\ samples per leaf $\in \{10, 30, 80\}$, max.\ features $\in \{\sqrt{p}, 0.2p\}$, 300 trees \\
+HGB & 10 sampled configurations from learning rate $\in \{0.02, 0.05, 0.1\}$, max.\ leaves $\in \{7, 15, 31\}$, \\
+    & min.\ samples per leaf $\in \{20, 50, 100\}$, $\ell_2 \in \{0, 1, 5\}$, max.\ features $\in \{0.6, 1.0\}$, early stopping \\
+\bottomrule
+\end{tabular}}
+\label{tab:grids}
+\end{table}
+
+Some analyses hold the model fixed while the feature set or the population changes (Sections~\ref{sec:gradient} and~\ref{sec:robustness}). For those, we froze the configurations selected most often in the main run (LR: $C = 0.03$; HGB: learning rate 0.1, 7 leaves, 100 samples per leaf, 60\% of features per split, $\ell_2 = 1$) and evaluated them with repeated stratified 5-fold cross-validation (2 repeats).
+
+\subsection{Evaluation metrics}\label{sec:metrics}
+
+Discrimination is summarized by the ROC AUC and the precision--recall AUC. The quality of the probabilities is measured by the Brier score, compared with the Brier score of predicting the base rate for everyone, and by the calibration slope and intercept. Practical value is summarized by the precision and the lift among the 10\% of respondents with the highest predicted probability. All metrics are computed on out-of-fold predictions and reported as mean $\pm$ standard deviation over the five outer folds (nested runs) or the ten fold estimates of two repeats (fixed-setting runs). For the pooled out-of-fold AUC we report a 95\% percentile bootstrap interval over respondents ($B = 2{,}000$). Differences between models (against logistic regression) and between tiers (against the audited set) are computed on the same resamples, so their intervals are paired. The two cross-validation protocols agree within 0.002 for the same specification. One random seed fixes the fold assignment and the model initialization. For the primary models we also report overall calibration, the Brier skill score against the base rate, and discrimination within subgroups (gender, school, campus, graduation decade).
+
+\subsection{Contamination gradient}\label{sec:gradient}
+
+To measure how much post-graduation information inflates apparent performance, we built a sequence of tiers. Each tier adds one block of excluded columns to the 15 pre-graduation predictors while population, outcome, model and hyperparameters stay fixed: competencies rated as of graduation but recalled in 2023 (T1a); competencies rated today (T1b); contacts made at Tec whose status is judged today (T1c); a score from the open-text answer (T1d); the post-graduation career trajectory without current status (T2a: Q11\#1\_1, Q11\#1\_2, Q11.1\#1\_1, Q11.1\#1\_2, Q18\_*, Q19); current employment status (T2b: Q9, whose options include ``partner or owner of a company''); both together (T2); career and today's competencies combined (T2+T1b); and, as an upper bound that holds by construction, a single item asked only of founders (T3: Q24, number of companies). Hyperparameters stay at the values tuned for the audited set and are not re-tuned per tier, so the measured gains are conservative. For T1d, the open response to ``How has Tec contributed to your life?'' is converted into word frequencies weighted by TF-IDF (term frequency inverse document frequency) and scored by a logistic regression fitted on those weights inside each training fold, with an inner cross-fit so that training rows are scored out of sample; the score enters the tier as one numeric feature. A variant removes outcome vocabulary (for example \emph{empresa}, \emph{emprender}) before scoring. We also report how closely the competencies rated for the time of graduation and those rated today agree within the same person ($r = 0.50$ to $0.67$). Supplement S1 lists the columns of each tier.
+
+\subsection{Interpretability}\label{sec:shap}
+
+We estimate the contribution of each predictor with SHAP values \citep{lundberg2017}, using the linear explainer for LR and the tree explainer for HGB. SHAP values are cross-fitted: each outer fold's model explains only the rows it did not train on. The linear explainer reports contributions in log-odds and the tree explainer in the raw margin, so shares are compared within a model, not across models. Contributions of one-hot columns are added back to their source variable; variables with many levels, such as program and state, can therefore accumulate attribution from many small columns. As a model-free check, we report grouped permutation importance for LR: the drop in out-of-fold AUC when all columns of one predictor are shuffled together. The direction of each effect is summarized per category (levels with $n \ge 300$) and per quintile for numeric predictors, next to the observed founding rate. These contributions describe associations, not causal effects.
+
+\subsection{Robustness checks and specification search}\label{sec:robustness}
+
+The following checks were added after the first internal review, before their results were computed, and are reported as robustness checks rather than confirmatory tests (the analysis plan with dates is in the repository): (i) discrimination of the pooled out-of-fold predictions within each graduation decade (pre-1980 cohorts, $n < 300$, omitted), for the primary and the strict target; (ii) the strict post-graduation target and the exclusion of founders whose first company predates graduation; (iii) three treatments of founders with no reported founding year: bounds, a covariate comparison with year-reporting founders, and multiple imputation ($m = 20$) of the founding year from a gradient-boosting model of years-from-graduation-to-founding fitted on founders with a year (bootstrap-refitted per imputation, out-of-bag residual draws, truncated at the survey year, fixed cross-validation split, Rubin's rules); (iv) removal of graduation year and age at graduation; (v) graduation-year baselines that are linear, decade dummies, five-year dummies and a spline, and the comparison of 3-, 5-, 7- and 10-year windows on each window's own sample and on the common set of cohorts graduating in 2013 or earlier, so that composition and window length are separated; (vi) stricter positive classes (at least one company still operating; positive sales in the first company; two or more companies); (vii) founding-year heaping (years ending in 0 or 5) by decade and recency; (viii) time-to-event models on all cohorts with a known graduation year, censored at the survey: a discrete-time hazard model (person-period logistic regression with year-since-graduation dummies and five-year cohort strata; $C = 0.1$, not tuned) and a Cox model with cohort strata (lifelines, $\ell_2 = 0.05$), both evaluated out of fold by the AUC of the predicted five-year cumulative probability on cohorts with at least five years of follow-up and by Harrell's $C$; founders with no reported year are dropped, and founders who founded before graduating are excluded (main) or treated as events at $t = 0$ (sensitivity); and (ix) two pre-specified interaction contrasts, gender $\times$ mother's business ownership and parental business ownership $\times$ school, added to the logistic model.
+
+To test whether alternative variable groupings could raise performance, the 15 predictors were organized into eight theory-based blocks (cohort, program, campus, gender, family occupation, family education, scholarship, geographic origin), and all $2^8 - 1 = 255$ non-empty block combinations, plus five derived indicator features (parental entrepreneur, first generation, international origin, STEM school, business school), were scored by 5-fold cross-validation of the frozen LR on a stratified 80\% development split. The winning combination and the indicator-feature variants were then evaluated once on the untouched 20\% hold-out ($n = 3{,}359$), with 95\% confidence intervals for the difference against the full model from 1,000 paired bootstrap resamples. All analyses were run in Python 3.12 with scikit-learn, SHAP and lifelines; package versions are pinned in the repository, and a single command regenerates every table and figure from the raw survey export.
+
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+
+\subsection{Predictive performance from pre-graduation data (RQ1)}\label{sec:res-rq1}
+
+Table~\ref{tab:rq1} reports out-of-fold performance for the primary outcome among undergraduate alumni ($n = 16{,}792$; base rate 19.2\%).
+The graduation-year baseline reaches AUC $= 0.541$ on the primary sample (0.555 with five-year cohort dummies, 0.554 with a spline) but is at chance on cohorts graduating in 2013 or earlier (Section~\ref{sec:res-robustness}). The five classifiers improve on it within a narrow band: logistic regression (0.672, 95\% CI 0.662--0.682), random forest and gradient boosting are statistically indistinguishable (paired differences against logistic regression -0.002 [-0.006, 0.003] and -0.003 [-0.008, 0.002]); the MLP is 0.009 lower (interval excluding zero) and the SVM 0.073 lower, most likely a tuning artifact of the narrow $C$ grid. More flexible models do not extract additional signal from the 15 pre-graduation predictors. Figure~\ref{fig:roc} shows the ROC curves.
+
+\begin{table}[htbp]
+\tbl{Nested cross-validation performance, undergraduates, outcome: founded within 5 years of graduation (primary).}
+{\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Model & AUC (mean $\pm$ SD) & Pooled AUC [95\% CI] & $\Delta$ vs LR [95\% CI] & PR-AUC & Brier & Top-10\% lift\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from rq1_table_undergrad_h5.csv
+Graduation year only (baseline) & 0.541 ± 0.010 & 0.541 [0.530, 0.552] & -0.131 [-0.145, -0.117] & 0.217 & 0.155 & 1.25\\
+Logistic regression & 0.672 ± 0.009 & 0.672 [0.662, 0.682] & --- & 0.332 & 0.146 & 2.09\\
+Random forest & 0.671 ± 0.006 & 0.670 [0.660, 0.681] & -0.002 [-0.006, +0.003] & 0.330 & 0.147 & 2.08\\
+Gradient boosting & 0.669 ± 0.007 & 0.669 [0.659, 0.679] & -0.003 [-0.008, +0.002] & 0.327 & 0.146 & 2.04\\
+MLP & 0.664 ± 0.009 & 0.663 [0.653, 0.674] & -0.009 [-0.012, -0.005] & 0.326 & 0.147 & 2.03\\
+SVM (RBF) & 0.599 ± 0.016 & 0.599 [0.588, 0.609] & -0.073 [-0.084, -0.063] & 0.284 & 0.151 & 1.79\\
+\bottomrule\\[2pt]\multicolumn{7}{p{0.97\linewidth}}{\footnotesize Mean $\pm$ SD over five outer folds (3-fold inner tuning). Pooled AUC and paired percentile-bootstrap 95\% CIs (B = 2000) computed on the concatenated out-of-fold predictions; $\Delta$ is the paired difference against logistic regression. PR-AUC, Brier and lift are means over folds (SDs in the repository fact sheet). Brier score of predicting the base rate shown in the text.}
+\end{tabular}}
+\label{tab:rq1}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{fig1_roc_curves.pdf}
+\caption{Out-of-fold ROC curves for the primary outcome (undergraduates, founded within five years of graduation; $n = 16{,}792$). Each curve pools the held-out predictions of the five outer folds of nested cross-validation (pooled AUCs in the legend differ from fold means by at most 0.001). The dotted diagonal is chance; the dashed curve is the graduation-year-only baseline, which crosses the diagonal because the cohort pattern is not monotone.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig5_subgroup_auc.pdf}
+\caption{Out-of-fold AUC of logistic regression within subgroups (levels with $n \ge 300$), with 95\% percentile-bootstrap intervals; the dashed line and band give the overall AUC and its interval. Labels report the subgroup size and its observed five-year founding rate.}
+\label{fig:subgroups}
+\end{figure}
+\begin{table}[htbp]
+\tbl{Calibration of out-of-fold predictions (primary outcome).}
+{\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Model & Mean predicted & Observed & Slope & Intercept & Brier\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from calibration_undergrad_h5.csv
+Logistic regression & 0.192 & 0.192 & 1.003 & +0.004 & 0.146\\
+Gradient boosting & 0.192 & 0.192 & 1.009 & +0.013 & 0.146\\
+\bottomrule
+\end{tabular}}
+\label{tab:calibration}
+\end{table}
+\begin{table}[htbp]
+\tbl{Out-of-fold discrimination within subgroups (logistic regression, primary outcome). Campus-level values in the supplementary tables.}
+{\footnotesize
+\begin{tabular}{lrcc}
+\toprule
+Subgroup & $n$ & Base rate & LR AUC [95\% CI]\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from subgroup_auc_undergrad_h5.csv
+Gender: F & 6,889 & 0.145 & 0.656 [0.638, 0.674]\\
+Gender: M & 9,903 & 0.225 & 0.658 [0.645, 0.671]\\
+School: Arquitectura, Arte y Diseño & 1,155 & 0.316 & 0.641 [0.608, 0.674]\\
+School: Ciencias Sociales y Gobierno & 1,044 & 0.173 & 0.677 [0.631, 0.721]\\
+School: Humanidades y Educación & 868 & 0.199 & 0.666 [0.618, 0.708]\\
+School: Ingeniería y Ciencias & 8,257 & 0.167 & 0.648 [0.632, 0.663]\\
+School: Negocios & 5,237 & 0.209 & 0.680 [0.663, 0.698]\\
+Decade: 1980s & 1,122 & 0.217 & 0.651 [0.614, 0.687]\\
+Decade: 1990s & 3,049 & 0.166 & 0.648 [0.622, 0.673]\\
+Decade: 2000s & 5,127 & 0.164 & 0.674 [0.654, 0.694]\\
+Decade: 2010s & 7,168 & 0.221 & 0.679 [0.664, 0.694]\\
+\bottomrule
+\end{tabular}}
+\label{tab:subgroups}
+\end{table}
+
+In practical terms, among the 10\% of alumni with the highest predicted probability under logistic regression, 40.2% founded a company within five years, compared with 19.2\% in the population (lift $= 2.09$). Probability estimates improve only modestly on the base rate (Brier $0.146$ versus $0.155$; Brier skill score 6.2%), but they are well calibrated (slope 1.00, intercept +0.004; Table~\ref{tab:calibration}, Figure~S3): the limitation is discrimination, not calibration. Discrimination is the same within subgroups (Figure~\ref{fig:subgroups}, Table~\ref{tab:subgroups}): AUC 0.656 [0.638, 0.674] for women and 0.658 [0.645, 0.671] for men, 0.64--0.68 across schools and 0.62--0.69 across campuses; within-group AUCs are slightly below the overall value because part of the overall discrimination is the gender gap itself. Mean predicted probabilities reproduce the observed gaps (women 0.146 vs men 0.224), and the model under-predicts for the 1980s cohort (0.160 vs 0.217 observed), the most survivor-selected group.
+
+Table~\ref{tab:secondary} summarizes the secondary outcomes. The ten-year window yields a slightly lower AUC ($0.653$). The ever-founded outcome reaches $0.721$, but most of this apparent gain reflects exposure time: graduation year alone already attains $0.663$ on that outcome. Extending the population to all degree levels leaves performance essentially unchanged ($0.661$). Under the strict target (a company founded strictly after the graduation year and within five years), logistic regression reaches 0.634 [0.622, 0.647] and gradient boosting 0.637 [0.626, 0.650].
+
+\begin{table}[htbp]
+\tbl{ROC AUC for secondary outcomes and populations (mean $\pm$ SD, nested cross-validation).}
+{\begin{tabular}{lrcccc}
+\toprule
+Outcome / population & $n$ & Base rate & Grad.\ year only & LR & Gradient boosting \\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from rq1_table_<tag>.csv
+Within 5 years, undergraduates (primary) & 16,792 & 0.192 & $0.541$ & $0.672 \pm 0.009$ & $0.669 \pm 0.007$ \\
+Strictly after graduation, within 5 years & 16,792 & 0.142 & $0.526$ & $0.634 \pm 0.011$ & $0.637 \pm 0.013$ \\
+Within 10 years, undergraduates & 12,185 & 0.299 & $0.497$ & $0.653 \pm 0.009$ & $0.651 \pm 0.013$ \\
+Ever founded, undergraduates & 21,711 & 0.390 & $0.663$ & $0.721 \pm 0.008$ & $0.721 \pm 0.009$ \\
+Within 5 years, all degree levels & 19,775 & 0.195 & $0.543$ & $0.661 \pm 0.008$ & $0.663 \pm 0.009$ \\
+\bottomrule
+\end{tabular}}
+\label{tab:secondary}
+\end{table}
+
+\subsection{Predictor contributions (RQ2)}\label{sec:res-rq2}
+
+Cross-fitted SHAP values identify the same three dominant predictors under both logistic regression and gradient boosting (Table~\ref{tab:shap}, Figure~\ref{fig:shap-importance}): gender (22.3% / 21.8%), father's occupation at enrollment (14.1% / 14.7%) and school (11.6% / 11.8%), which together account for about half of total mean absolute SHAP in each model; grouped permutation importance gives the same order (AUC drops 0.047, 0.030 and 0.015). Age at graduation (6.3% / 9.7%) and graduation year (3.8% / 10.7%) follow under gradient boosting; program, campus, mother's occupation and state of origin follow under logistic regression. Parental education, scholarship percentage, nationality and country contribute little or nothing once parental occupation is in the model.
+
+\begin{table}[htbp]
+\tbl{Variable importance for the primary outcome: share of total mean $|$SHAP$|$ by predictor (one-hot columns grouped), cross-fitted, and grouped permutation importance (drop in out-of-fold AUC when the predictor's columns are permuted jointly).}
+{\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Predictor & SHAP share, LR & SHAP share, HGB & Permutation $\Delta$AUC, LR (mean $\pm$ SD)\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from shap/variable_importance_*.csv
+Gender & 0.223 & 0.218 & 0.047 $\pm$ 0.007\\
+Father Occupation (at enrollment) & 0.141 & 0.147 & 0.030 $\pm$ 0.009\\
+School & 0.116 & 0.118 & 0.015 $\pm$ 0.004\\
+Program & 0.081 & 0.055 & 0.013 $\pm$ 0.003\\
+Campus & 0.073 & 0.060 & 0.006 $\pm$ 0.002\\
+Scholarship & 0.065 & 0.020 & 0.005 $\pm$ 0.004\\
+Age At Graduation & 0.063 & 0.097 & 0.006 $\pm$ 0.005\\
+Mother Occupation (at enrollment) & 0.062 & 0.054 & 0.007 $\pm$ 0.006\\
+State Before Studies & 0.055 & 0.042 & 0.003 $\pm$ 0.003\\
+Mother Education & 0.045 & 0.022 & 0.003 $\pm$ 0.003\\
+Graduation Year & 0.038 & 0.107 & 0.001 $\pm$ 0.002\\
+Father Education & 0.024 & 0.011 & 0.001 $\pm$ 0.002\\
+Scholarship Pct & 0.010 & 0.048 & 0.000 $\pm$ 0.000\\
+Country Before Studies & 0.002 & 0.000 & 0.000 $\pm$ 0.000\\
+Nationality & 0.001 & 0.000 & -0.000 $\pm$ 0.000\\
+\bottomrule
+\end{tabular}}
+\label{tab:shap}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig3_shap_importance.pdf}
+\caption{(a) Share of total mean absolute SHAP value by source variable for logistic regression and gradient boosting, primary outcome, sorted by the mean of the two shares. SHAP values are cross-fitted (each fold's model explains only its held-out rows) and one-hot columns are summed to their source variable. (b) Grouped permutation importance for logistic regression: drop in out-of-fold AUC when all columns of a predictor are permuted jointly (mean $\pm$ SD over five folds).}
+\label{fig:shap-importance}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_shap_direction.pdf}
+\caption{Direction of effect for the leading categorical predictors (gradient boosting, levels with $n \ge 300$, shared horizontal axis). Bars show the mean SHAP contribution (raw margin) of each level when present; $n$ per level is in the label and the level's observed five-year founding rate is printed on the right. Positive values raise the predicted probability of founding.}
+\label{fig:shap-direction}
+\end{figure}
+
+The direction of effects is consistent with family entrepreneurial capital rather than academic profile. Men founded within five years at a higher rate than women (22.5\% versus 14.5\%). Alumni whose father owned or co-owned a company at enrollment founded at 27.2\%, compared with 13.3\% when the father was a company employee; the same pattern holds for mothers who owned a company (29.7\% versus 15.6\%). By school, alumni of Architecture, Art and Design had the highest rate (31.6\%), followed by Business (20.9\%), with Engineering and Sciences lower (16.7\%). Founding rates decrease with scholarship percentage, from 22.2\% among alumni with no scholarship to 16.5\% among those with 50\% or more, but the variable adds under 0.005 AUC. Founding within the window rises monotonically with age at graduation, from 14.3\% in the youngest quintile (17--21) to 25.9\% in the oldest (23 and above); the pattern is unchanged when age at graduation is capped at 30 or at 26, so it is not driven by mature students. The 2015--2018 cohorts founded within the window at 24.1\%, against 15.5--17.2\% for the 1995--2009 cohorts, and the rise coincides with a rise in founding at or before graduation (Section~\ref{sec:res-robustness}). The two interaction contrasts added after the first review (gender $\times$ mother's business ownership; parental business ownership $\times$ school) do not improve discrimination ($+0.0001$ AUC [$-0.0007$, $0.0009$]; Table~S13). Figure~\ref{fig:shap-direction} displays the direction of the leading effects.
+
+\subsection{Administrative academic performance}\label{sec:res-academic}
+
+%% NEW 2026-11-20, numbers updated 2026-11-24 from the repository (scripts/10_academic_records.py -> results/academic/*.csv; seed 20260923; T0 reproduces Table~\ref{tab:rq1} within 0.001)
+Adding the administrative GPA and the number of failed credit units to the 15 audited predictors leaves discrimination unchanged on the primary outcome (Table~\ref{tab:academic}): logistic regression moves from 0.671 [0.661, 0.682] to 0.673 [0.663, 0.684] ($+0.002$ [$-0.000$, $0.004$]) and gradient boosting from 0.669 to 0.671 ($+0.002$ [$-0.001$, $0.005$]). The result is the same on the 10-year window ($+0.001$) and when the evaluation is restricted to the 13,491 respondents with an observed GPA ($+0.002$ [$-0.000$, $0.004$]). Only the ever-founded outcome shows gains that exclude zero ($+0.004$ [$0.003$, $0.005$] for logistic regression, $+0.003$ [$0.001$, $0.004$] for gradient boosting), and GPA on its own reaches 0.647 there against 0.545 on the primary outcome, because recorded GPA rises across cohorts ($r = 0.29$ with graduation year) while ever-founding falls with them: most of what GPA appears to add on the ever-founded outcome is exposure time, as with graduation year. Failed units add nothing beyond GPA in any specification. In the 17-predictor models GPA receives 5.7\% (logistic regression) and 5.6\% (gradient boosting) of total mean absolute SHAP and failed units 3.0\% and 1.4\%; permuting GPA lowers out-of-fold AUC by $0.004 \pm 0.002$ and permuting failed units by $0.001 \pm 0.002$, both below campus and mother's occupation.
+
+The association itself is monotone and in the direction of the earlier literature: among respondents with a record, the five-year founding rate falls from 23.7\% in the lowest GPA quintile (mean 80.7) to 15.0\% in the highest (mean 93.9), and the odds ratio per standard deviation of GPA (4.7 points) is 0.84 [0.80, 0.87] unadjusted and 0.85 [0.81, 0.90] after adjusting for graduation year, gender, scholarship, father's business ownership and school. Respondents with at least one failed unit founded at 23.9\% against 18.0\%, but the adjusted odds ratio is 1.04 [0.93, 1.17]: the raw difference is carried by GPA and cohort. Academic performance is thus a weak, reliable negative correlate of founding that the audited predictors already capture almost entirely, in line with \citet{colombo2020}.
+
+\begin{table}[htbp]
+\tbl{Administrative academic performance added to the audited predictor set: pooled out-of-fold AUC [95\% CI] and paired difference against the 15-predictor model (T0), frozen logistic regression and gradient boosting, repeated stratified 5-fold cross-validation (2 repeats), percentile bootstrap ($B = 2{,}000$) on pooled predictions.}
+{\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Outcome / population & Predictor set & LR AUC [95\% CI] & $\Delta$ vs T0, LR & HGB AUC [95\% CI] & $\Delta$ vs T0, HGB\\
+\midrule
+\multicolumn{6}{l}{\textit{Within 5 years, undergraduates (primary)}, $n = 16{,}792$, base rate 0.192}\\
+ & T0: 15 pre-graduation predictors & 0.671 [0.661, 0.682] & --- & 0.669 [0.659, 0.680] & ---\\
+ & \quad + GPA & 0.673 [0.663, 0.684] & $+0.002$ [$-0.000$, $0.003$] & 0.672 [0.661, 0.682] & $+0.002$ [$-0.001$, $0.005$]\\
+ & \quad + GPA + failed units & 0.673 [0.663, 0.684] & $+0.002$ [$-0.000$, $0.004$] & 0.671 [0.661, 0.682] & $+0.002$ [$-0.001$, $0.005$]\\
+ & GPA only & 0.545 & & & \\
+ & GPA + failed units only & 0.553 & & & \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Within 5 years, respondents with an observed GPA}, $n = 13{,}491$, base rate 0.195}\\
+ & T0 & 0.678 [0.666, 0.689] & --- & 0.671 [0.659, 0.682] & ---\\
+ & \quad + GPA + failed units & 0.680 [0.668, 0.690] & $+0.002$ [$-0.000$, $0.004$] & 0.672 [0.660, 0.683] & $+0.001$ [$-0.003$, $0.004$]\\
+\addlinespace
+\multicolumn{6}{l}{\textit{Within 10 years, undergraduates}, $n = 12{,}185$, base rate 0.299}\\
+ & T0 & 0.653 [0.642, 0.664] & --- & 0.650 [0.639, 0.661] & ---\\
+ & \quad + GPA + failed units & 0.654 [0.643, 0.665] & $+0.001$ [$-0.001$, $0.003$] & 0.651 [0.640, 0.661] & $+0.000$ [$-0.002$, $0.003$]\\
+\addlinespace
+\multicolumn{6}{l}{\textit{Ever founded, undergraduates}, $n = 21{,}711$, base rate 0.390}\\
+ & T0 & 0.721 [0.715, 0.728] & --- & 0.721 [0.714, 0.728] & ---\\
+ & \quad + GPA + failed units & 0.725 [0.719, 0.732] & $+0.004$ [$0.003$, $0.005$] & 0.724 [0.717, 0.730] & $+0.003$ [$0.001$, $0.004$]\\
+ & GPA only & 0.647 & & & \\
+\bottomrule\\[2pt]\multicolumn{6}{p{0.97\linewidth}}{\footnotesize Missing GPA and failed units are median-imputed with a missing indicator inside each training fold (Section~\ref{sec:preprocessing}). GPA-only rows are logistic regression on the variable(s) plus missing indicators (pooled AUC).}
+\end{tabular}}
+\label{tab:academic}
+\end{table}
+%% END NEW
+
+\subsection{Contamination gradient (RQ3)}\label{sec:res-rq3}
+
+Adding information from after graduation to the 15 predictors fixed before graduation raises apparent performance step by step (Table~\ref{tab:gradient}, Figure~\ref{fig:gradient}). The score from the open answer adds about 0.01 AUC ($+0.011$, fold mean), and roughly half of that disappears once outcome vocabulary is removed ($+0.006$). Competencies recalled as of graduation add $+0.044$ [0.037, 0.050]; competencies rated today and contacts judged today add a similar amount (AUC 0.71 to 0.72). The recalled ratings correlate only $r = 0.50$ to $0.67$ with today's ratings and are systematically lower. The largest gain comes from the career trajectory after graduation without current employment status (T2a: 0.783, $+0.112$ [0.102, 0.121]); the question on current employment status alone, whose options include ``partner or owner of a company'', reaches 0.752, and the two together reach 0.790. A single item asked only of founders produces AUC 0.93 to 0.94 by construction and is reported only as the upper limit.
+
+\begin{table}[htbp]
+\tbl{Contamination gradient: out-of-fold AUC as post-graduation information is added to the audited predictor set (undergraduates, founded within 5 years, $n$ = 16,792).}
+{\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Tier & $k$ & LR AUC [95\% CI] & HGB AUC [95\% CI] & $\Delta$ vs T0, LR [95\% CI]\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from contamination_gradient_undergrad_h5.csv
+T0: 15 pre-graduation predictors & 0 & 0.671 [0.661, 0.682] & 0.669 [0.659, 0.680] & ---\\
+T1a: + competencies rated as of graduation (recalled) & 7 & 0.715 [0.705, 0.724] & 0.713 [0.704, 0.722] & +0.044 [+0.037, +0.050]\\
+T1b: + competencies rated today & 7 & 0.714 [0.704, 0.724] & 0.716 [0.706, 0.726] & +0.043 [+0.036, +0.050]\\
+T1c: + Tec contacts (status judged today) & 4 & 0.721 [0.711, 0.730] & 0.722 [0.712, 0.732] & +0.049 [+0.042, +0.057]\\
+T1d: + free-text score (life contribution) & 1 & 0.682 (SD 0.013) & 0.680 (SD 0.011) & +0.011 (fold mean)\\
+T1d$'$: + free-text score, outcome words removed & 1 & 0.677 (SD 0.012) & 0.676 (SD 0.012) & +0.006 (fold mean)\\
+T2a: + career trajectory (without current status) & 10 & 0.783 [0.774, 0.792] & 0.782 [0.773, 0.791] & +0.112 [+0.102, +0.121]\\
+T2b: + current employment status (Q9) & 1 & 0.752 [0.742, 0.762] & 0.755 [0.745, 0.764] & +0.081 [+0.071, +0.089]\\
+T2: + career trajectory and current status & 11 & 0.790 [0.781, 0.799] & 0.791 [0.782, 0.800] & +0.119 [+0.109, +0.128]\\
+T2+T1b: + career and today's competencies & 18 & 0.795 [0.786, 0.804] & 0.799 [0.790, 0.808] & +0.124 [+0.114, +0.134]\\
+T3: + one founders-only item (tautological) & 1 & 0.932 [0.927, 0.936] & 0.942 [0.939, 0.946] & +0.260 [+0.250, +0.271]\\
+\bottomrule\\[2pt]\multicolumn{5}{p{0.97\linewidth}}{\footnotesize $k$ = number of added survey items. Repeated stratified 5-fold CV with tuned settings held fixed; CIs are percentile bootstrap on pooled out-of-fold predictions. Text-score tiers (T1d) are scored out-of-fold with a separate text model and reported without CIs. T3 adds an item asked only of founders and is a tautological upper bound.}
+\end{tabular}}
+\label{tab:gradient}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig2_contamination_gradient.pdf}
+\caption{Contamination gradient: pooled out-of-fold AUC with 95\% percentile-bootstrap intervals as blocks of post-graduation information are added to the 15 audited pre-graduation predictors (fold SD for the text tier). Population, outcome, model and hyperparameters are held fixed across tiers; the dashed vertical line marks the audited set (T0). The founder-only tier T3 (AUC 0.93--0.94) is omitted from the figure and reported in Table~\ref{tab:gradient}.}
+\label{fig:gradient}
+\end{figure}
+
+\subsection{Robustness and specification search}\label{sec:res-robustness}
+
+The performance ceiling is stable across the checks described in Section~\ref{sec:robustness} (Tables~\ref{tab:windows} to~\ref{tab:tte}). Evaluated within each graduation decade, AUC ranges from 0.649 to 0.679 for the primary target, and 0.61 to 0.66 for the strict target (Table~\ref{tab:decade}). Excluding respondents who founded before graduating gives 0.659 [0.646, 0.668]; the strict target gives 0.635 to 0.638. Counting founders without a reported founding year as positives or as negatives gives 0.662 in both cases, and multiple imputation of their founding year gives 0.672 (95\% interval by Rubin's rules 0.661 to 0.683; fraction of missing information 9.3\%). Removing graduation year and age at graduation changes AUC by about 0.01 or less (Table~\ref{tab:outcome_defs}).
+
+Stricter definitions of the positive class are, if anything, more predictable: 0.682 when at least one company is still operating, 0.666 when the first company reports positive sales, and 0.701 for respondents with two or more companies.
+
+On the common set of cohorts that graduated in 2013 or earlier, graduation year alone is at chance for every window (0.505, 0.486, 0.503 and 0.493 for 3, 5, 7 and 10 years; 0.53 with five-year cohort dummies), while the full model declines slightly with window length (0.672 to 0.654; Table~\ref{tab:windows}). The 0.541 of the baseline on the primary sample comes from the 2014 to 2018 cohorts, whose five-year founding rate (24.1\%) and share of founding at or before graduation (29\% of first foundings, against 21 to 25\% in the 1980s to 2000s cohorts; 16\% strictly before graduation, against 8 to 13\%) are both higher. Founding years show mild recall heaping: 24.9\% end in 0 or 5, against 20\% expected, and 37\% for events 3 to 5 years old.
+
+The survival models agree with the classifiers. The model with yearly time steps gives a five-year AUC of 0.662 [0.651, 0.673] on the comparable sample (0.674 when founders who founded before graduating count as events at $t = 0$) and Harrell's $C$ of 0.636 (0.632 for the Cox model; Table~\ref{tab:tte}). The yearly rate of first founding is roughly flat at 2 to 4\% from the second year after graduation through year 20 (6.5\% in the first year, which includes companies founded in the graduation year), with no later peak (Figure~\ref{fig:hazard}).
+
+\begin{table}[htbp]
+\tbl{Outcome window and cohort composition: AUC of graduation-year-only baselines and of the full logistic model, on each window's own sample and on the common cohorts (graduated $\le$ 2013).}
+{\footnotesize
+\begin{tabular}{llrcccc}
+\toprule
+Window & Cohorts & $n$ & Base rate & Grad.\ year only & 5-yr cohort dummies & Full LR\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from robustness_windows.csv
+3 yrs & own sample & 19,157 & 0.151 & 0.564 & 0.567 & 0.680\\
+3 yrs & $\le$ 2013 (common) & 12,185 & 0.129 & 0.505 & 0.530 & 0.672\\
+5 yrs & own sample & 16,792 & 0.192 & 0.541 & 0.555 & 0.671\\
+5 yrs & $\le$ 2013 (common) & 12,185 & 0.177 & 0.486 & 0.531 & 0.663\\
+7 yrs & own sample & 14,648 & 0.238 & 0.524 & 0.540 & 0.660\\
+7 yrs & $\le$ 2013 (common) & 12,185 & 0.231 & 0.503 & 0.534 & 0.660\\
+10 yrs & own sample & 12,185 & 0.299 & 0.493 & 0.532 & 0.654\\
+10 yrs & $\le$ 2013 (common) & 12,185 & 0.299 & 0.493 & 0.532 & 0.654\\
+ever & own sample & 21,432 & 0.388 & 0.662 & 0.658 & 0.722\\
+ever & $\le$ 2013 (common) & 12,798 & 0.478 & 0.607 & 0.603 & 0.685\\
+\bottomrule\\[2pt]\multicolumn{7}{p{0.97\linewidth}}{\footnotesize On the common cohorts the graduation-year baseline is at chance for every window; the apparent cohort signal in the primary sample reflects the U-shaped base rate across decades, not a predictive trend.}
+\end{tabular}}
+\label{tab:windows}
+\end{table}
+
+\begin{table}[htbp]
+\tbl{Discrimination of the pooled out-of-fold predictions evaluated within each graduation decade (models trained on all cohorts). Cohorts before 1980 ($n$ < 300) are omitted.}
+{\footnotesize
+\begin{tabular}{lrcccrccc}
+\toprule
+& \multicolumn{4}{c}{Founded within 5 years (primary)} & \multicolumn{4}{c}{Strictly after graduation, within 5 years}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Graduation decade & $n$ & Base rate & LR AUC & HGB AUC & $n$ & Base rate & LR AUC & HGB AUC\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from robustness_strict_within_decade.csv
+1980s & 1,122 & 0.217 & 0.649 & 0.634 & 1,122 & 0.168 & 0.610 & 0.582\\
+1990s & 3,049 & 0.166 & 0.648 & 0.641 & 3,049 & 0.132 & 0.615 & 0.613\\
+2000s & 5,127 & 0.164 & 0.674 & 0.668 & 5,127 & 0.124 & 0.659 & 0.656\\
+2010s & 7,168 & 0.221 & 0.679 & 0.673 & 7,168 & 0.157 & 0.629 & 0.633\\
+All & 16,792 & 0.192 & 0.671 & 0.669 & 16,792 & 0.142 & 0.635 & 0.638\\
+\bottomrule
+\end{tabular}}
+\label{tab:decade}
+\end{table}
+
+\begin{table}[htbp]
+\tbl{Sensitivity of the primary result to the outcome definition and to founders with no reported founding year.}
+{\footnotesize
+\begin{tabular}{p{5.6cm}rrccc}
+\toprule
+Outcome definition & $n$ & Positives & Base rate & LR AUC [95\% CI] & HGB AUC [95\% CI]\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from robustness_outcome_variants.csv + robustness_multiple_imputation.csv
+primary: founded within 5 years & 16,792 & 3,229 & 0.192 & 0.671 [0.661, 0.682] & 0.669 [0.659, 0.680]\\
+(a) ... and $\ge$ 1 company still in operation & 16,792 & 2,382 & 0.142 & 0.682 [0.671, 0.693] & 0.690 [0.678, 0.700]\\
+(b) ... and company 1 last-year sales $>$ 0 & 16,792 & 2,599 & 0.155 & 0.666 [0.655, 0.678] & 0.665 [0.654, 0.677]\\
+(c) ... and $\ge$ 2 companies founded & 16,792 & 1,808 & 0.108 & 0.701 [0.688, 0.713] & 0.690 [0.678, 0.703]\\
+excluding founders with first founding $<$ graduation year & 16,375 & 2,812 & 0.172 & 0.657 [0.646, 0.668] & 0.660 [0.649, 0.670]\\
+positives only if a company was founded $>$ graduation year (strict) & 16,792 & 2,389 & 0.142 & 0.635 [0.623, 0.646] & 0.638 [0.626, 0.649]\\
+Missing founding year multiply imputed ($m$ = 20) & 17,545 & --- & 0.202 & 0.672 (SD 0.0016)$^{\dagger}$ & ---\\
+\bottomrule\\[2pt]\multicolumn{6}{p{0.97\linewidth}}{\footnotesize Rows (a)--(c) restrict the positive class to founders with at least one company still operating, with positive last-year sales for the first company, or with two or more companies. The imputation model predicts (first founding year $-$ graduation year) for founders with a reported year and draws residuals by bootstrap.}
+\end{tabular}}
+\label{tab:outcome_defs}
+\end{table}
+
+\begin{table}[htbp]
+\tbl{Time-to-event models of first founding after graduation, all undergraduate cohorts with a known graduation year (censored at the 2023 survey).}
+{\footnotesize
+\begin{tabular}{llrrcc}
+\toprule
+Pre-graduation founders & Model & $n$ & Events & 5-yr AUC (OOF) [95\% CI] & Harrell's $C$ (OOF)\\
+\midrule
+%% table body generated by scripts/18_update_manuscript.py from robustness_tte.csv
+excluded & discrete-time hazard (cohort strata) & 19,898 & 6,773 & 0.662 [0.651, 0.673] & 0.636\\
+excluded & Cox PH (cohort strata) & 19,898 & 6,773 & --- & 0.632\\
+event at $t$ = 0 & discrete-time hazard (cohort strata) & 20,563 & 7,438 & 0.674 [0.664, 0.685] & 0.650\\
+event at $t$ = 0 & Cox PH (cohort strata) & 20,563 & 7,438 & --- & 0.643\\
+\bottomrule\\[2pt]\multicolumn{6}{p{0.97\linewidth}}{\footnotesize Discrete-time hazard: person-period logistic regression with year-since-graduation dummies (1--15, 15+ pooled) and 5-year cohort strata; 5-year AUC computed on cohorts with $\ge$ 5 years of follow-up. Founders with no reported founding year are censored at graduation.}
+\end{tabular}}
+\label{tab:tte}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig7_hazard.pdf}
+\caption{(a) Empirical hazard of first founding by year since graduation, all undergraduate cohorts with a known graduation year, censored at the 2023 survey; blue bars exclude founders whose first company predates graduation (main analysis), grey bars count them as events at $t = 0$. (b) Hazard by gender, pre-graduation founders excluded.}
+\label{fig:hazard}
+\end{figure}
+
+The search over the 255 combinations of eight variable blocks did not find a better specification. On the untouched 20\% hold-out, the full model reached AUC 0.680; the best combination found in development was the full set itself, and adding the five derived indicator features gave 0.681 (difference $+0.001$, 95\% bootstrap CI $[-0.002, 0.003]$). Gradient boosting on the same feature sets performed equivalently. Used alone, the most informative block was family occupation (development AUC 0.603), followed by cohort (0.577), program (0.577) and gender (0.554).
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+% TODO (your prose). Structure agreed after the second review:
+%  1. The ceiling in context: 0.66-0.67 under every timing definition, 0.68-0.70 for persistent/serial
+%     founding; compare with Salganik et al. (2020) and dropout-from-pre-entry-data studies (Matz 2023,
+%     Cannistrà 2022); calibration is good, discrimination is the limit.
+%  2. What the signal is: sex, parental business ownership, field, age at graduation; parental education
+%     and financial aid add nothing once occupation is in the model -> replication of the intergenerational
+%     transmission literature (Lindquist, Hoffmann, Vladasel; Greene for mothers) in a Latin American elite
+%     university, and a non-replication of the family-resources story. Age at graduation as a new
+%     interpretable predictor (delayed graduation / part-time study / founding during studies; cannot be
+%     distinguished here).
+%  3. Diagnostic, not screening: equal AUC by gender/school/campus but predicted levels reproduce the gaps;
+%     a score used to allocate support would allocate it to men and children of business owners
+%     (Deho et al. 2023; learning-analytics ethics). Associations, not causes.
+%  4. Stricter outcomes are MORE predictable (still operating 0.682; >= 2 companies 0.701), while strict
+%     timing is lower (0.635-0.638, base rate 14.2%): background predicts persistent and serial entrepreneurship
+%     better than one-off founding.
+%  5. The flat hazard: no early-founding peak; the window is a convention; discrimination is the same at
+%     3/5/7/10 years on common cohorts (Merida & Rocha; Roszkowska on horizons).
+%  6. Cohorts: partial replication of Ayala-Gaytán (2024), confined to the 2014-2018 cohorts and partly a
+%     rise in founding at or before graduation (ecosystem effect vs definitional drift vs recall; cannot be
+%     separated). Graduation year is at chance on cohorts <= 2013. Compare base rates with Guerrero et al.
+%     (2018) and Ayala-Gaytán et al. (2024) using results/review2/base_rates_comparable.csv (our
+%     'before or within 5 years' share is 18.4% of all alumni with >= 5 years of follow-up).
+%  7. The gradient as a measurement result: T2a (+0.11) is life-course information, not an artifact; T2b/T3
+%     are structural; T1a is the one collectable-at-graduation lead (r 0.50-0.67 with today's ratings);
+%     Kapoor & Narayanan taxonomy; retrospective surveys as a class.
+%  8. Single institution; the audit is the transferable contribution; future work with administrative
+%     pre-graduation records (entrepreneurship courses, incubator participation; Lira & Guerrero;
+%     Salter & Almehdawe 2022) and a contemporaneous competency instrument.
+%  NEW 2026-11-20 -> 9. GPA and failed credits (Section 4.3): the ceiling does not move; a weak negative
+%     monotone association (OR 0.85 per SD, adjusted) consistent with Colombo et al. (2020) and with
+%     selection of lower achievers into self-employment; cannot separate 'founding during studies lowers
+%     grades' from 'lower achievers found'; coverage is cohort-dependent (80% of the primary sample).
+
+\subsection{Limitations and future research}\label{sec:limitations}
+% TODO (your prose). Must contain: voluntary online alumni survey with the response rate and a
+% respondent-vs-registry comparison on gender/campus/school/cohort (NOW AVAILABLE: Table~\ref{tab:representativeness};
+% 8.7% response rate; over-representation of engineering and of 2010s/2020s cohorts, under-representation of
+% 2000s cohorts; gender matches the registry); survivor selection in older
+% cohorts (ever-founded 66.6% among 1980s respondents; under-prediction for the 1980s cohort); self-reported
+% founding with no size threshold (and the seriousness variants); recall heaping (24.9% of founding years end
+% in 0 or 5; 37% for events 3-5 years old); the rise of at/before-graduation founding in recent cohorts as a
+% possible definitional drift; founders without a founding year (bounds, covariate comparison, MI); age
+% derived from a 2023 self-report (±1 year; out-of-range cluster set to missing); academic records limited
+% to GPA and failed credits, available for 80% of the primary sample with cohort-dependent coverage and two
+% missing codes (no course enrollment, no incubator records); for the 417 respondents who founded before
+% graduating (and the 423 in the graduation year) founding may itself have lowered the GPA (reverse causality),
+% so the negative GPA association is read as a correlate, not an effect; single institution; frozen tuning across tiers (conservative); associations, not causes;
+% founder-only items (incubator use) cannot enter the models, illustrated by Figure S2.
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+%=====================================================================
+% TODO (your prose). One-sentence message: using only what the university knew before graduation, a group
+% twice as likely to found within five years can be identified, but the signal is sex, family business
+% background, field and age at graduation; it is the same signal whatever the window; and it describes who
+% already founds, not whom to support.
+
+%=====================================================================
+% Declarations (Taylor & Francis house headings)
+%=====================================================================
+\section*{Acknowledgements}
+% TODO: alumni office / survey owners. Remove from the anonymized file.
+
+\section*{Disclosure statement}
+No potential conflict of interest was reported by the author(s).
+
+\section*{Funding}
+% TODO: scholarship / grant, or "No funding was received."
+
+\section*{Ethical approval}
+The survey was administered by Tecnol\'ogico de Monterrey with informed consent for research use of the responses. This study is a secondary analysis of de-identified data. %% TODO: confirm with the institution whether a committee approval or exemption applies and insert it here; Cogent asks for it.
+
+\section*{Informed consent}
+% TODO: how consent was obtained in the survey.
+%% NEW 2026-11-20: the alumni office states that participation was voluntary (invitation by e-mail and social
+%% media, February--March 2023) but did not supply the consent text shown to respondents; request the exact
+%% Qualtrics intro/privacy notice before submission. Draft, pending that text:
+Participation in the survey was voluntary; alumni were invited by e-mail and through institutional social-media channels and could leave the questionnaire at any point. %% END NEW
+
+\section*{Data availability statement}
+The data that support the findings of this study are owned by Tecnol\'ogico de Monterrey and are not publicly available due to privacy and institutional data-protection restrictions. De-identified data may be made available from the corresponding author upon reasonable request and with the permission of the institution. Analysis code and the full leakage-audit variable dictionary are available at [repository URL/DOI]. %% NEW 2026-11-20
+The administrative GPA and failed-credit records and the registry distribution tables were provided by the institution's alumni office on request and are subject to the same restrictions; the scripts that use them are in the same repository. %% END NEW
+
+\section*{Declaration of AI use}
+No generative AI was used in the research method; the free-text scorer in tier T1d is a TF-IDF logistic regression. %% TODO at the end: add the writing part (language editing of the authors' drafts; tool and version).
+
+\section*{Author contributions}
+% TODO (CRediT): D.N.R.T.: Conceptualization, Methodology, Software, Formal analysis, Data curation,
+% Visualization, Writing -- original draft. N.H.G.: Supervision, Methodology, Writing -- review & editing.
+
+\section*{Notes on contributors}
+% TODO: 2-3 lines each.
+
+\bibliographystyle{apacite}
+\bibliography{references}
+
+\end{document}

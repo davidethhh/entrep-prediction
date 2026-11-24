@@ -15,6 +15,7 @@ Place the data locally at:
 
     data/raw/Base_de_respuestas_80_aniversario_QS.xlsx
     data/processed/Base80_Clean_PreGrad_Audited.xlsx
+    data/raw/Peticion_Base80_academico.xlsx     # alumni-office reply (Nov 2026): GPA, failed units, registry tables
 
 (The first read of the raw workbook writes a pickle cache next to it; it is gitignored.)
 
@@ -33,17 +34,27 @@ or script by script:
 |---|---|---|
 | `01_column_probe.py` | single-feature AUC of all 226 columns by audit class | `results/column_probe.csv` |
 | `02_clean_models.py` | all levels, ever founded, default settings (original check) | `results/clean_models_*.csv` |
-| `03_contamination_gradient.py` | **RQ3** clean vs contaminated tiers, incl. free-text tier | `results/contamination_gradient_<tag>.csv` |
-| `04_nested_cv.py` | **RQ1** per-model nested CV; `--horizon 0/5`, `--population all` for secondary outcomes | `results/nested_cv_summary_<tag>.csv`, `results/nested/<tag>/` |
-| `05_shap.py` | **RQ2** SHAP importance and direction, LR and HGB | `results/shap/` |
-| `06_robustness.py` | within-decade AUC, pre-graduation founders, missing-year bounds, no-exposure model | `results/robustness_*.csv` |
-| `07_feature_search.py` | 255 block combinations + engineered features + interactions on a holdout | `results/feature_search/` |
-| `08_figures.py` | manuscript figures | `figures/fig1..fig5` |
+| `03_contamination_gradient.py` | **RQ3** clean vs contaminated tiers (v2 tiers T1a-d, T2a/b, T2, T2+T1b, T3), pooled bootstrap, free-text tier | `results/contamination_gradient_<tag>.csv` |
+| `04_nested_cv.py` | **RQ1** per-model nested CV; `--strict`, `--horizon 10/0`, `--population all` for secondary outcomes | `results/nested_cv_summary_<tag>.csv`, `results/nested/<tag>/` |
+| `15_rq1_postprocess.py` | pooled AUC with paired bootstrap vs LR, Brier skill, calibration slope/intercept, subgroup AUCs | `results/rq1_table_<tag>.csv`, `calibration_<tag>.csv`, `subgroup_auc_<tag>.csv` |
+| `05_shap.py` | **RQ2** cross-fitted SHAP importance and direction (LR, HGB); grouped permutation importance (LR) | `results/shap/` |
+| `06_robustness.py` | within-decade AUC (ever founded), no-exposure model | `results/robustness_within_decade.csv`, `robustness_no_exposure.csv` |
+| `11_strict_target.py` | strict post-graduation target; within-decade AUC for primary and strict | `results/robustness_strict_*.csv` |
+| `13_windows.py` | 3/5/7/10-year and ever windows on own sample and common cohorts; cohort baselines | `results/robustness_windows.csv` |
+| `14_outcome_variants.py` | seriousness variants (a)-(c), pre-graduation founders, strict; missing-year bounds, covariate comparison, multiple imputation (m = 20); interaction contrasts | `results/robustness_outcome_variants.csv`, `robustness_missing_year_*.csv`, `robustness_multiple_imputation.csv`, `robustness_interactions.csv` |
+| `16_time_to_event.py` | discrete-time hazard and Cox models (lifelines), empirical hazard by year | `results/robustness_tte.csv`, `hazard_by_year*.csv` |
+| `07_feature_search.py` | 255 block combinations + engineered features on a holdout | `results/feature_search/` |
+| `10_academic_records.py` | **extension** administrative GPA and failed credits added to the audited set | `results/academic/` |
+| `12_representativeness.py` | registry vs respondents: response rate, χ², Cramér's V | `results/representativeness*.csv` |
+| `17_descriptives.py` | descriptive statistics quoted in the text | `results/descriptives.csv` |
+| `08_figures.py` | manuscript figures | `figures/fig1..fig7, figS3` |
 | `09_results_summary.py` | compiles all tables into a fact sheet | `results/RESULTS.md` |
+| `18_update_manuscript.py` | rewrites the numeric table bodies of `paper/main.tex` from `results/` | `paper/main.tex` |
 
-Primary analysis: undergraduates (`--population undergrad`), founded within 10 years of
-graduation (`--horizon 10`). Both are the defaults. Tags: `undergrad_h10`, `undergrad_h5`,
-`undergrad_hever`, `all_h10`.
+Primary analysis (manuscript v2): undergraduates (`--population undergrad`), founded within 5 years of
+graduation (`--horizon 5`), cohorts graduating in 2018 or earlier, age at graduation as predictor.
+Both are the defaults (`src/entrep/config.py`: `PRIMARY_HORIZON`, `NUMERIC`). Tags: `undergrad_h5`,
+`undergrad_h5strict`, `undergrad_h10`, `undergrad_hever`, `all_h5`.
 
 All splits and estimators are seeded (`src/entrep/config.py`); reruns reproduce exactly
 (tree ensembles can differ in the 4th decimal across machines).

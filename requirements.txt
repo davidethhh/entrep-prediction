@@ -6,3 +6,6 @@ shap>=0.45
 matplotlib>=3.8
 jupyter>=1.0
 ipykernel>=6.29
+statsmodels>=0.14
+scipy>=1.11
+lifelines>=0.29

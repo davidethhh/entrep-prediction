@@ -11,7 +11,8 @@ Run one model at a time (all folds), or one fold at a time for slow models:
     python scripts/04_nested_cv.py --model lr
     python scripts/04_nested_cv.py --model svm --fold 0
     python scripts/04_nested_cv.py --summarise
-Secondary outcomes: --horizon 0 (ever founded), --horizon 5, --population all
+Primary (manuscript v2): undergraduates, --horizon 5 (default), cohorts <= 2018.
+Secondary outcomes: --strict, --horizon 10, --horizon 0 (ever founded), --population all
 """
 import argparse
 import itertools
@@ -43,7 +44,7 @@ MODELS = {
            [{"C": c} for c in (0.003, 0.01, 0.03, 0.1, 0.3, 1.0)]),
     "svm": (lambda p: SVC(kernel="rbf", gamma="scale", random_state=C.SEED, **p), True,
             [{"C": c} for c in (0.3, 1.0, 3.0)]),
-    "mlp": (lambda p: MLPClassifier(early_stopping=True, max_iter=400, random_state=C.SEED, **p), True,
+    "mlp": (lambda p: MLPClassifier(early_stopping=True, validation_fraction=0.15, n_iter_no_change=25, max_iter=400, random_state=C.SEED, **p), True,
             [{"hidden_layer_sizes": h, "alpha": a}
              for h, a in itertools.product([(32,), (64, 32)], [1e-4, 1e-3, 1e-2])]),
     "rf": (lambda p: RandomForestClassifier(n_estimators=300, n_jobs=-1, random_state=C.SEED, **p), False,
@@ -58,7 +59,7 @@ ORDER = ["exposure_only", "lr", "svm", "mlp", "rf", "hgb"]
 
 
 def tag_for(a):
-    return f"{a.population}_h{a.horizon or 'ever'}"
+    return f"{a.population}_h{a.horizon or 'ever'}" + ("strict" if a.strict else "")
 
 
 def scores(pipe, X):
@@ -131,7 +132,8 @@ def main():
     ap.add_argument("--model", choices=list(MODELS))
     ap.add_argument("--fold", type=int, default=None)
     ap.add_argument("--population", default="undergrad", choices=["undergrad", "all"])
-    ap.add_argument("--horizon", type=int, default=10, help="0 = ever founded")
+    ap.add_argument("--horizon", type=int, default=C.PRIMARY_HORIZON, help="0 = ever founded")
+    ap.add_argument("--strict", action="store_true", help="positives only if first founding is strictly after the graduation year")
     ap.add_argument("--outer-folds", type=int, default=5)
     ap.add_argument("--inner-folds", type=int, default=3)
     ap.add_argument("--summarise", action="store_true")
@@ -144,7 +146,7 @@ def main():
 
     aud = load_audited(C.DATA_AUDITED)
     raw, _ = load_raw(C.DATA_RAW)
-    mask, y = build_outcome(aud, raw, a.population, a.horizon or None)
+    mask, y = build_outcome(aud, raw, a.population, a.horizon or None, strict_after_graduation=a.strict)
     categorical = C.categorical_for(a.population)
     numeric = ["Graduation_Year"] if a.model == "exposure_only" else C.NUMERIC
     categorical = [] if a.model == "exposure_only" else categorical

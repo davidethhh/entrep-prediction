@@ -1,0 +1,7 @@
+dimension,chi2,dof,p_value,cramers_v,max_abs_diff_pp,category_max_abs_diff
+gender,0.03,1.0,0.8675972214632952,0.0011,0.06,F
+school,325.7,5.0,2.9686544258549536e-68,0.0548,5.24,Ingeniería y Ciencias
+campus,553.64,28.0,5.679291477989796e-99,0.0302,3.83,MTY
+graduation_decade,1296.04,5.0,4.607245279066673e-278,0.11,6.87,2000s
+overall response rate (undergraduates),,,,,,"21,711 / 250,347 = 8.67%"
+overall response rate (all levels),,,,,,"24,115 / 292,134 = 8.25%"

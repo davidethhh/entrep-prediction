@@ -1,0 +1,4 @@
+model,key,n,base_rate,roc_auc_mean,roc_auc_sd,roc_auc_pooled,ci_lo,ci_hi,pr_auc,pr_auc_sd,brier,brier_sd,brier_base,brier_skill,top10_precision,top10_lift,top10_lift_sd,delta_vs_lr,delta_lo,delta_hi
+Graduation year only (baseline),exposure_only,21711,0.3901,0.6633,0.0092,0.6631,0.6556,0.6708,0.5448,0.0089,0.2198,0.0019,0.2379,0.0761,0.6377,1.635,0.03,-0.058,-0.0637,-0.0518
+Logistic regression,lr,21711,0.3901,0.7212,0.0079,0.7211,0.7141,0.728,0.6208,0.0118,0.2037,0.0026,0.2379,0.1439,0.7333,1.88,0.058,,,
+Gradient boosting,hgb,21711,0.3901,0.721,0.0088,0.7209,0.7137,0.7279,0.6203,0.0153,0.2038,0.0029,0.2379,0.1433,0.7471,1.915,0.05,-0.0002,-0.0024,0.0022

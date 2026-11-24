@@ -1,2 +1,2 @@
 model,fold,n_test,roc_auc,pr_auc,brier,brier_base,top10_precision,top10_lift,base_rate,best_params,inner_auc
-hgb,4,3358,0.6756489333041087,0.33389835934969603,0.1454181827199182,0.15536774028921477,0.41964285714285715,2.181363334807607,0.1923764145324598,"{""min_samples_leaf"": 100, ""max_leaf_nodes"": 7, ""max_features"": 0.6, ""learning_rate"": 0.1, ""l2_regularization"": 0.0}",0.6617000140537367
+hgb,4,3358,0.678943258719417,0.33445664069182424,0.1452057017343266,0.15536774028921477,0.41964285714285715,2.181363334807607,0.1923764145324598,"{""min_samples_leaf"": 100, ""max_leaf_nodes"": 7, ""max_features"": 0.6, ""learning_rate"": 0.1, ""l2_regularization"": 0.0}",0.6644518919615515
