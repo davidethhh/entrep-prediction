@@ -1,0 +1,4 @@
+variable,mean,sd,note
+Graduation_Year,2005.378752,10.426183,"primary sample; median-imputed before scaling in the pipeline (StandardScaler, population SD)"
+Age_At_Graduation,22.426183,1.652084,"primary sample; median-imputed before scaling in the pipeline (StandardScaler, population SD)"
+Scholarship_Pct,26.642389,30.990464,"primary sample; median-imputed before scaling in the pipeline (StandardScaler, population SD)"

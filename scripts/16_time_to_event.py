@@ -103,8 +103,10 @@ def cox(d, cat, seed):
         cph = CoxPHFitter(penalizer=0.05, l1_ratio=0.0).fit(Xtr, "time", "event", strata=["cohort5"])
         Xte["cohort5"] = dte["cohort5"].values
         risk[te] = cph.predict_partial_hazard(Xte).values
+        # with strata, lifelines returns the survival columns grouped by stratum, not in input order:
+        # align explicitly on the row index before assigning
         sf = cph.predict_survival_function(Xte, times=[5])
-        c5[te] = 1 - sf.loc[5].values
+        c5[te] = 1 - sf.loc[5].reindex(Xte.index).values
     return c5, risk
 
 

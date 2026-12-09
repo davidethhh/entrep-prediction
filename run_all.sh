@@ -51,6 +51,12 @@ echo "== 08 figures"
 python scripts/08_figures.py
 echo "== 09 fact sheet"
 python scripts/09_results_summary.py
+echo "== 22 checks added after the simulated review (cohort-forward validation, operating points, calibration by group, gradient variants, predictor subsets, 4-year window, father occupation)"
+python scripts/22_reviewer_checks.py
 echo "== 18 regenerate the numeric tables of paper/main.tex from results/"
 python scripts/18_update_manuscript.py
+echo "== 19 supplementary material (paper/supplement.tex, figure S2)"
+python scripts/19_supplement.py
+echo "== 21 check that every number in the manuscript prose traces to results/ (fails the build otherwise)"
+python scripts/21_check_manuscript.py
 echo "All done. See results/RESULTS.md, figures/ and paper/main.tex"

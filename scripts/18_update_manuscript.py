@@ -10,6 +10,7 @@ Run after every other script:  python scripts/18_update_manuscript.py
 import re
 
 import numpy as np
+import math
 import pandas as pd
 
 from entrep import config as C
@@ -89,7 +90,7 @@ def tab_gradient():
              ("T1d_Q50_narrative", "T1d: + free-text score (life contribution)"), ("T1d_Q50_narrative_stripped", "T1d$'$: + free-text score, outcome words removed"),
              ("T2a_career_trajectory", "T2a: + career trajectory (without current status)"), ("T2b_current_status", "T2b: + current employment status (Q9)"),
              ("T2_career", "T2: + career trajectory and current status"), ("T2_T1b_combined", "T2+T1b: + career and today's competencies"),
-             ("T3_structural", "T3: + one founders-only item (tautological)")]
+             ("T3_structural", "T3: + one founder-only item (tautological)")]
     rows = []
     for t, lab in order:
         lr = g[(g.tier == t) & (g.model == "LR")]; hg = g[(g.tier == t) & (g.model == "HGB")]
@@ -150,21 +151,122 @@ def tab_outcome_defs():
            "(b) ... and company 1 last-year sales > 0": "(b) ... and company 1 last-year sales $>$ 0",
            "(c) ... and >= 2 companies founded": "(c) ... and $\\ge$ 2 companies founded",
            "excluding founders with first founding < graduation year": "excluding founders with first founding $<$ graduation year",
+           "excluding founders with first founding <= graduation year": "excluding founders with first founding $\\le$ graduation year",
            "positives only if a company was founded > graduation year (strict)": "positives only if a company was founded $>$ graduation year (strict)"}
     for lab0 in v.definition.unique():
         lab = tex.get(lab0, lab0)
         lr = v[(v.definition == lab0) & (v.model == "LR")].iloc[0]; hg = v[(v.definition == lab0) & (v.model == "HGB")].iloc[0]
         rows.append(f"{lab} & {n_(lr.n)} & {n_(lr.positives)} & {lr.base_rate:.3f} & {f3(lr.roc_auc_pooled)} {ci(lr.ci_lo, lr.ci_hi)} & {f3(hg.roc_auc_pooled)} {ci(hg.ci_lo, hg.ci_hi)}\\\\")
+    bnd = pd.read_csv(R / "robustness_missing_year_bounds.csv")
+    for lab0, lab in [("no-year founders counted as positive (upper bound)", "Missing founding year counted as founded within 5 years"),
+                      ("no-year founders counted as negative (lower bound)", "Missing founding year counted as not founded within 5 years")]:
+        lr = bnd[(bnd.definition == lab0) & (bnd.model == "LR")].iloc[0]; hg = bnd[(bnd.definition == lab0) & (bnd.model == "HGB")].iloc[0]
+        rows.append(f"{lab} & {n_(lr.n)} & {n_(lr.positives)} & {lr.base_rate:.3f} & {f3(lr.roc_auc_pooled)} {ci(lr.ci_lo, lr.ci_hi)} & {f3(hg.roc_auc_pooled)} {ci(hg.ci_lo, hg.ci_hi)}\\\\")
     rows.append(f"Missing founding year multiply imputed ($m$ = {int(mi.m)}) & {n_(mi.n)} & --- & {mi.base_rate_mean:.3f} & {f3(mi.auc_pooled_mean)} (SD {mi.between_sd:.4f})$^{{\\dagger}}$ & ---\\\\")
+    ne = pd.read_csv(R / "robustness_no_exposure.csv")
+    lr = ne[(ne.analysis.str.contains("without")) & (ne.model == "LR")].iloc[0]; hg = ne[(ne.analysis.str.contains("without")) & (ne.model == "HGB")].iloc[0]
+    rows.append(f"Primary outcome without graduation year and age at graduation & {n_(lr.n)} & --- & {lr.base_rate:.3f} & {f3(lr.roc_auc)} (fold mean) & {f3(hg.roc_auc)} (fold mean)\\\\")
     return "\n".join(rows)
 
 
 def tab_tte():
     d = pd.read_csv(R / "robustness_tte.csv"); rows = []
     for r in d.itertuples():
-        auc = "---" if "Cox" in r.model else f"{f3(r.auc_5y_oof)} {ci(r.ci_lo, r.ci_hi)}"
+        auc = f"{f3(r.auc_5y_oof)} {ci(r.ci_lo, r.ci_hi)}"
         rows.append(f"{r.pregrad_founders.replace('t = 0', '$t$ = 0')} & {r.model} & {n_(r.n)} & {n_(r.events)} & {auc} & {f3(r.harrell_c_oof)}\\\\")
     return "\n".join(rows)
+
+
+def tab_forward():
+    d = pd.read_csv(R / "robustness_cohort_forward.csv"); rows = []
+    for r in d.itertuples():
+        pred = r.predictors.replace("15 (with graduation year)", "15 (with graduation year)").replace("14 (without graduation year)", "14 (without graduation year)")
+        rows.append(f"{pred} & {r.model} & {r.test_cohorts.replace('-', '--')} ({n_(r.n_test)}) & {r.base_rate_test:.3f} & {r.mean_predicted:.3f} & "
+                    f"{f3(r.roc_auc)} {ci(r.ci_lo, r.ci_hi)} & {r.calibration_slope:.2f} & {r.calibration_in_the_large:+.2f}\\\\")
+    return "\n".join(rows)
+
+
+def tab_summary_checks():
+    """Table: one-line summary of the seven further pre-specified checks (xi)-(xvii); LR, primary sample."""
+    pc = lambda v: f"{100*v:.1f}\\%"
+    sgn = lambda v: ("$-$" if v < 0 else "$+$") + f"{abs(v):.2f}"
+    op = pd.read_csv(R / "fairness_operating_point.csv"); op = op[op.top_fraction == 0.1]
+    full = op[op.predictor_set == "all 15 predictors"].set_index("group"); nog = op[op.predictor_set == "14 predictors (without gender)"].set_index("group")
+    ps = pd.read_csv(R / "robustness_predictor_subsets.csv"); ps = ps[ps.model == "LR"].set_index("predictor_set")
+    cb = pd.read_csv(R / "calibration_by_group.csv"); cb = cb[(cb.model == "LR") & (cb.group != "All")]
+    dec = cb[cb.group == "Decade"].set_index("level"); others = cb[~cb.level.isin(["1980s", "2000s"])]
+    gv = pd.read_csv(R / "contamination_gradient_variants.csv"); gv = gv[gv.model == "LR"].set_index("tier")
+    wt = pd.read_csv(R / "robustness_window_truncation.csv")
+    w4 = wt[(wt.definition == "H = 4, cohorts <= 2018") & (wt.model == "LR")].iloc[0]; w419 = wt[(wt.definition == "H = 4, cohorts <= 2019") & (wt.model == "LR")].iloc[0]
+    y5 = wt[wt.definition.str.contains("2014-2017")].iloc[0]
+    sh = pd.read_csv(R / "robustness_founding_year_shift.csv"); sh = sh[sh.model == "LR"]
+    shifted = sh[sh.shift_years != 0]; jit = sh[sh.scenario.str.startswith("heaped")].iloc[0]
+    rk = pd.read_csv(R / "robustness_raking.csv").set_index("quantity")["LR"]
+    rows = [
+        ("(xi) Operating point, top decile",
+         f"selects {pc(full.loc['women','selected_share'])} of women and {pc(full.loc['men','selected_share'])} of men; recall {pc(full.loc['women','recall'])} and {pc(full.loc['men','recall'])}; precision {pc(full.loc['women','precision'])} and {pc(full.loc['men','precision'])}; false-positive rate {pc(full.loc['women','false_positive_rate'])} and {pc(full.loc['men','false_positive_rate'])}",
+         "S21"),
+        ("(xi) Without gender (14 predictors), top decile",
+         f"AUC {f3(ps.loc['all 15 without gender','roc_auc_pooled'])}; selects {pc(nog.loc['women','selected_share'])} of women and {pc(nog.loc['men','selected_share'])} of men; precision {pc(nog.loc['women','precision'])} and {pc(nog.loc['men','precision'])}",
+         "S24, S32"),
+        ("(xii) Calibration within groups",
+         f"slopes {others.calibration_slope.min():.2f}--{cb.calibration_slope.max():.2f}; calibration-in-the-large within $\\pm${math.ceil(others.calibration_in_the_large.abs().max()*100)/100:.2f} except the 2000s ({sgn(dec.loc['2000s','calibration_in_the_large'])}) and the 1980s ({sgn(dec.loc['1980s','calibration_in_the_large'])})",
+         "S22"),
+        ("(xiii) Gradient variants",
+         f"Tec contacts without the business-partner item: $+${gv.loc['T1c_without_business_partner_item','delta_vs_T0']:.3f} instead of $+${gv.loc['T1c_Q46_network','delta_vs_T0']:.3f}; career trajectory without the position and size items: $+${gv.loc['T2a_without_position_items','delta_vs_T0']:.3f} instead of $+${gv.loc['T2a_career_trajectory','delta_vs_T0']:.3f}",
+         "S23"),
+        ("(xiv) Reduced predictor sets",
+         f"registry variables only {f3(ps.loc['registry only: gender, campus, program, school, graduation year','roc_auc_pooled'])} {ci(ps.loc['registry only: gender, campus, program, school, graduation year','ci_lo'], ps.loc['registry only: gender, campus, program, school, graduation year','ci_hi'])}; without gender, school and program {f3(ps.loc['all 15 without gender, school and program','roc_auc_pooled'])}",
+         "S24"),
+        ("(xv) Four-year window",
+         f"{f3(w4.roc_auc_pooled)} {ci(w4.ci_lo, w4.ci_hi)} on the primary cohorts, {f3(w419.roc_auc_pooled)} with the 2019 cohort; {pc(y5.base_rate)} of the positives in the 2014--2017 cohorts first founded in year +5",
+         "S25"),
+        ("(xvi) Recall error in founding years",
+         f"all years shifted one or two years: AUC {f3(shifted.roc_auc_pooled.min())}--{f3(shifted.roc_auc_pooled.max())}, base rate {pc(shifted.base_rate.min())}--{pc(shifted.base_rate.max())}; heaped years jittered: {f3(jit.roc_auc_pooled)}",
+         "S30"),
+        ("(xvii) Raking to registry margins",
+         f"weighted founding rate {pc(rk['five-year founding rate, raked'])} against {pc(rk['five-year founding rate, unweighted'])}; AUC {f3(rk['out-of-fold AUC, raked'])} against {f3(rk['out-of-fold AUC, unweighted'])}; rate in the frame {pc(rk['frame founding rate if founders responded 1.5x more often'])}, {pc(rk['frame founding rate if founders responded 2x more often'])} or {pc(rk['frame founding rate if founders responded 3x more often'])} if founders responded 1.5, 2 or 3 times as often",
+         "S31"),
+    ]
+    return "\n".join(f"{a} & {b} & {c}\\\\" for a, b, c in rows)
+
+
+def tab_academic():
+    """Table: administrative academic performance (academic_bootstrap.csv for AUC/CI/deltas, academic_cv.csv for n, base rates and the GPA-only rows)."""
+    b = pd.read_csv(R / "academic" / "academic_bootstrap.csv"); cv = pd.read_csv(R / "academic" / "academic_cv.csv")
+    def cell(sample, model, feat, delta):
+        r = b[(b["sample"] == sample) & (b.model == model) & (b.features == feat)].iloc[0]
+        a = f"{f3(r.roc_auc)} {ci(r.ci_lo, r.ci_hi)}"
+        if not delta: return a + " & ---"
+        return a + f" & ${r.delta_vs_T0:+.3f}$ [${r.delta_lo:+.3f}$, ${r.delta_hi:+.3f}$]".replace("$+", "$+").replace("[$-0.000$", "[$-0.000$")
+    def head(sample, title):
+        r = cv[cv["sample"] == sample].iloc[0]
+        nn = f"{int(r.n):,}".replace(",", "{,}")
+        return f"\\multicolumn{{5}}{{l}}{{\\textit{{{title}}}, $n = {nn}$, base rate {r.base_rate:.3f}}}\\\\"
+    def only(sample, feat, label):
+        r = cv[(cv["sample"] == sample) & (cv.features == feat) & (cv.model == "LR")].iloc[0]
+        return f"{label} & {f3(r.roc_auc_pooled)} & & & \\\\"
+    T0, G, GF = "T0: 15 pre-graduation predictors", "T0 + GPA", "T0 + GPA + failed units"
+    rows = []
+    S = "within 5 yrs, undergraduates (primary)"
+    rows += [head(S, "Within 5 years, undergraduates (primary)"),
+             f"T0: 15 pre-graduation predictors & {cell(S,'LR',T0,False)} & {cell(S,'HGB',T0,False)}\\\\",
+             f"\\quad + GPA & {cell(S,'LR',G,True)} & {cell(S,'HGB',G,True)}\\\\",
+             f"\\quad + GPA + failed units & {cell(S,'LR',GF,True)} & {cell(S,'HGB',GF,True)}\\\\",
+             only(S, "GPA only", "GPA only"), only(S, "GPA + failed units only", "GPA + failed units only"), "\\addlinespace"]
+    for S, title in [("within 5 yrs, GPA observed only", "Within 5 years, respondents with an observed GPA"), ("within 10 yrs, undergraduates", "Within 10 years, undergraduates"), ("ever founded, undergraduates", "Ever founded, undergraduates")]:
+        rows += [head(S, title), f"T0 & {cell(S,'LR',T0,False)} & {cell(S,'HGB',T0,False)}\\\\", f"\\quad + GPA + failed units & {cell(S,'LR',GF,True)} & {cell(S,'HGB',GF,True)}\\\\"]
+        if S.startswith("ever"): rows.append(only(S, "GPA only", "GPA only"))
+        else: rows.append("\\addlinespace")
+    return "\n".join(rows)
+
+
+def texminus(body: str) -> str:
+    """Typeset negative numbers with a math minus and print negative zero as zero (table cells and CI brackets)."""
+    # a standalone negative zero (a cell value, not a CI bound inside brackets) prints as zero
+    body = re.sub(r"(?<![\w$\[])-0\.0+(?=\s*(?:&|\\\\|\$\\pm\$))", lambda m: m.group(0)[1:], body)
+    body = re.sub(r"(?<![\w$\\-])-(?=\d)", "$-$", body)                                   # bare -0.002 -> $-$0.002
+    return body
 
 
 def main():
@@ -174,7 +276,8 @@ def main():
             ("tab:gradient", tab_gradient, f"contamination_gradient_{PRIMARY}.csv"), ("tab:shap", tab_shap, "shap/variable_importance_*.csv"),
             ("tab:windows", tab_windows, "robustness_windows.csv"), ("tab:decade", tab_decade, "robustness_strict_within_decade.csv"),
             ("tab:outcome_defs", tab_outcome_defs, "robustness_outcome_variants.csv + robustness_multiple_imputation.csv"),
-            ("tab:tte", tab_tte, "robustness_tte.csv")]
+            ("tab:tte", tab_tte, "robustness_tte.csv"), ("tab:forward", tab_forward, "robustness_cohort_forward.csv"), ("tab:academic", tab_academic, "academic/academic_bootstrap.csv + academic/academic_cv.csv"),
+            ("tab:summary_checks", tab_summary_checks, "fairness_operating_point.csv, calibration_by_group.csv, contamination_gradient_variants.csv, robustness_predictor_subsets.csv, robustness_window_truncation.csv, robustness_founding_year_shift.csv, robustness_raking.csv")]
     done = []
     for label, fn, src in jobs:
         try:
@@ -183,7 +286,7 @@ def main():
             print(f"skip {label}: missing {e.filename}"); continue
         if f"\\label{{{label}}}" not in tex:
             print(f"skip {label}: not in main.tex"); continue
-        tex = replace_body(tex, label, body, src); done.append(label)
+        tex = replace_body(tex, label, texminus(body), src); done.append(label)
     TEX.write_text(tex, encoding="utf-8")
     print("updated:", ", ".join(done))
 

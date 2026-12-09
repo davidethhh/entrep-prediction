@@ -1,0 +1,9 @@
+subset,n,share_ending_0_or_5,expected_share
+all undergraduate founders with a year,7583,0.248846,0.205479
+events 3-5 years before the survey,1549,0.37379,0.333333
+events 10-19 years before the survey,2048,0.232422,0.2
+events 20 or more years before the survey,1719,0.255963,0.203704
+events in the 1980s,314,0.22293,0.2
+events in the 1990s,741,0.207827,0.2
+events in the 2000s,1604,0.228803,0.2
+events in the 2010s,3390,0.206195,0.2

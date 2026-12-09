@@ -1,4 +1,4 @@
-# ===== DATA: NEVER COMMITTED (IRB + restricted-access data statement) =====
+# ===== DATA: NEVER COMMITTED (data-use arrangement + restricted-access data statement) =====
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep

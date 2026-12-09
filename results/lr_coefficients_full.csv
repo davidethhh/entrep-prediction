@@ -1,0 +1,178 @@
+feature,coefficient,odds_ratio
+intercept,-1.431853,
+num__Graduation_Year,0.0683,1.071
+num__Age_At_Graduation,0.1269,1.135
+num__Scholarship_Pct,-0.011,0.989
+num__missingindicator_Age_At_Graduation,-0.0528,0.949
+cat__Gender_F,-0.3444,0.709
+cat__Gender_M,0.3325,1.394
+cat__Campus_Aguascalientes,0.0649,1.067
+cat__Campus_Central de Veracruz,-0.0733,0.929
+cat__Campus_Chiapas,0.1245,1.133
+cat__Campus_Chihuahua,-0.0291,0.971
+cat__Campus_Ciudad Juárez,-0.0735,0.929
+cat__Campus_Ciudad de México,-0.3134,0.731
+cat__Campus_Cuernavaca,0.0495,1.051
+cat__Campus_Estado de México,-0.1712,0.843
+cat__Campus_Guadalajara,-0.0155,0.985
+cat__Campus_Guaymas,0.0787,1.082
+cat__Campus_Hidalgo,0.0227,1.023
+cat__Campus_Irapuato,-0.0605,0.941
+cat__Campus_Laguna,0.0427,1.044
+cat__Campus_León,0.2174,1.243
+cat__Campus_Mazatlán,-0.0004,1.0
+cat__Campus_Monterrey,-0.1671,0.846
+cat__Campus_Morelia,-0.027,0.973
+cat__Campus_OTHER,0.0015,1.001
+cat__Campus_Puebla,0.1494,1.161
+cat__Campus_Querétaro,0.0363,1.037
+cat__Campus_Saltillo,0.0363,1.037
+cat__Campus_San Luis Potosí,0.0101,1.01
+cat__Campus_Santa Fe,0.0229,1.023
+cat__Campus_Sinaloa,-0.196,0.822
+cat__Campus_Sonora Norte,0.0596,1.061
+cat__Campus_Tampico,0.0107,1.011
+cat__Campus_Toluca,-0.0111,0.989
+cat__Campus_Zacatecas,0.1991,1.22
+cat__Program_Arquitecto,0.2024,1.224
+cat__Program_B.S. in Industrial Engineering with minor in Systems Engineering,0.0079,1.008
+cat__Program_Contador Público,-0.0455,0.955
+cat__Program_Contador Público Financiero,-0.1708,0.843
+cat__Program_Ingeniero Agrónomo Zootecnista,0.1281,1.137
+cat__Program_Ingeniero Agrónomo en Producción,0.0856,1.089
+cat__Program_Ingeniero Biomédico,-0.0868,0.917
+cat__Program_Ingeniero Bioquímico,0.0335,1.034
+cat__Program_Ingeniero Bioquímico Administrador en Procesado de Alimentos,0.0646,1.067
+cat__Program_Ingeniero Civil,0.3679,1.445
+cat__Program_Ingeniero Físico Industrial,-0.1609,0.851
+cat__Program_Ingeniero Industrial y de Sistemas,-0.1593,0.853
+cat__Program_Ingeniero Mecánico Administrador,-0.088,0.916
+cat__Program_Ingeniero Mecánico Electricista,-0.2487,0.78
+cat__Program_Ingeniero Químico Administrador,-0.1343,0.874
+cat__Program_Ingeniero Químico y de Sistemas,-0.0813,0.922
+cat__Program_Ingeniero en Biotecnología,-0.0135,0.987
+cat__Program_Ingeniero en Desarrollo Sustentable,0.1203,1.128
+cat__Program_Ingeniero en Electrónica y Comunicaciones,-0.0845,0.919
+cat__Program_Ingeniero en Industrias Alimentarias,-0.0537,0.948
+cat__Program_Ingeniero en Mecatrónica,-0.1765,0.838
+cat__Program_Ingeniero en Negocios y Tecnologías de Información,-0.0768,0.926
+cat__Program_Ingeniero en Producción Musical Digital,0.0836,1.087
+cat__Program_Ingeniero en Sistemas Computacionales,0.1466,1.158
+cat__Program_Ingeniero en Sistemas Digitales y Robótica,-0.0304,0.97
+cat__Program_Ingeniero en Sistemas Electrónicos,0.1714,1.187
+cat__Program_Ingeniero en Sistemas de Información,0.0391,1.04
+cat__Program_Ingeniero en Tecnologías Computacionales,-0.1209,0.886
+cat__Program_Ingeniero en Tecnologías Electrónicas,-0.1716,0.842
+cat__Program_Ingeniero en Tecnologías de Información y Comunicaciones,0.0824,1.086
+cat__Program_Licenciado en Administración Financiera,-0.064,0.938
+cat__Program_Licenciado en Administración de Tecnologías de Información,0.0001,1.0
+cat__Program_Licenciado en Administración y Estrategia de Negocios,0.0439,1.045
+cat__Program_Licenciado en Animación y Arte Digital,-0.1253,0.882
+cat__Program_Licenciado en Ciencias Químicas,-0.1068,0.899
+cat__Program_Licenciado en Ciencias de la Comunicación,-0.0075,0.992
+cat__Program_Licenciado en Comercio Internacional,-0.1115,0.894
+cat__Program_Licenciado en Comunicación y Medios Digitales,0.2417,1.273
+cat__Program_Licenciado en Contaduría Pública y Finanzas,-0.0235,0.977
+cat__Program_Licenciado en Creación y Desarrollo de Empresas,0.4952,1.641
+cat__Program_Licenciado en Derecho,0.1951,1.215
+cat__Program_Licenciado en Diseño Industrial,0.2849,1.33
+cat__Program_Licenciado en Economía,-0.1875,0.829
+cat__Program_Licenciado en Innovación y Dirección de Negocios,0.0019,1.002
+cat__Program_Licenciado en Letras Españolas,-0.0519,0.949
+cat__Program_Licenciado en Mercadotecnia,0.0917,1.096
+cat__Program_Licenciado en Mercadotecnia y Comunicación,0.179,1.196
+cat__Program_Licenciado en Negocios Internacionales,-0.048,0.953
+cat__Program_Licenciado en Nutrición y Bienestar Integral,0.1673,1.182
+cat__Program_Licenciado en Periodismo y Medios de Información,-0.1048,0.901
+cat__Program_Licenciado en Psicología Organizacional,-0.1549,0.856
+cat__Program_Licenciado en Relaciones Internacionales,-0.0811,0.922
+cat__Program_Licenciado en Sistemas de Computación Administrativa,0.1093,1.115
+cat__Program_Médico Cirujano,-0.2733,0.761
+cat__Program_OTHER,-0.1119,0.894
+"cat__School_Arquitectura, Arte y Diseño",0.3574,1.43
+cat__School_Ciencias Sociales y Gobierno,-0.1027,0.902
+cat__School_Humanidades y Educación,0.0701,1.073
+cat__School_Ingeniería y Ciencias,-0.2779,0.757
+cat__School_Medicina y Ciencias de la Salud,-0.0714,0.931
+cat__School_Negocios,0.0291,1.03
+cat__School_OTHER,-0.0166,0.984
+cat__Nationality_Ecuador,-0.0102,0.99
+cat__Nationality_Mexican,0.0241,1.024
+cat__Nationality_OTHER,-0.0259,0.974
+cat__Country_Before_Studies_Ecuador,-0.0342,0.966
+cat__Country_Before_Studies_México,-0.0066,0.993
+cat__Country_Before_Studies_OTHER,0.0872,1.091
+cat__Country_Before_Studies_United States of America,-0.0583,0.943
+cat__State_Before_Studies_Aguascalientes,0.0327,1.033
+cat__State_Before_Studies_Baja California,0.006,1.006
+cat__State_Before_Studies_Baja California Sur,-0.0582,0.943
+cat__State_Before_Studies_Campeche,0.0101,1.01
+cat__State_Before_Studies_Chiapas,-0.0146,0.985
+cat__State_Before_Studies_Chihuahua,0.0203,1.021
+cat__State_Before_Studies_Ciudad de México,-0.0,1.0
+cat__State_Before_Studies_Coahuila,-0.064,0.938
+cat__State_Before_Studies_Colima,-0.0229,0.977
+cat__State_Before_Studies_Durango,-0.0886,0.915
+cat__State_Before_Studies_Estado de México,-0.0388,0.962
+cat__State_Before_Studies_Guanajuato,-0.0044,0.996
+cat__State_Before_Studies_Guerrero,-0.1348,0.874
+cat__State_Before_Studies_Hidalgo,0.1257,1.134
+cat__State_Before_Studies_Jalisco,0.2066,1.229
+cat__State_Before_Studies_MISSING,-0.0053,0.995
+cat__State_Before_Studies_Michoacán,0.1544,1.167
+cat__State_Before_Studies_Morelos,0.051,1.052
+cat__State_Before_Studies_Nayarit,0.0656,1.068
+cat__State_Before_Studies_Nuevo León,-0.1722,0.842
+cat__State_Before_Studies_Oaxaca,0.0438,1.045
+cat__State_Before_Studies_Puebla,0.0795,1.083
+cat__State_Before_Studies_Querétaro,0.0369,1.038
+cat__State_Before_Studies_Quintana Roo,0.0451,1.046
+cat__State_Before_Studies_San Luis Potosí,0.0938,1.098
+cat__State_Before_Studies_Sinaloa,-0.1334,0.875
+cat__State_Before_Studies_Sonora,-0.0941,0.91
+cat__State_Before_Studies_Tabasco,0.0069,1.007
+cat__State_Before_Studies_Tamaulipas,-0.1739,0.84
+cat__State_Before_Studies_Tlaxcala,-0.013,0.987
+cat__State_Before_Studies_Veracruz,-0.1465,0.864
+cat__State_Before_Studies_Yucatán,0.1079,1.114
+cat__State_Before_Studies_Zacatecas,0.0664,1.069
+cat__Father_Education_High School,0.0903,1.094
+cat__Father_Education_Not applicable,-0.0225,0.978
+cat__Father_Education_Postgraduate,-0.0068,0.993
+cat__Father_Education_Primary level,0.1012,1.106
+cat__Father_Education_Secondary level,0.0069,1.007
+cat__Father_Education_Technical Career,-0.1469,0.863
+cat__Father_Education_University,-0.0317,0.969
+cat__Father_Education_Without studies,-0.0025,0.998
+cat__Mother_Education_High School,-0.0161,0.984
+cat__Mother_Education_Not applicable,-0.0078,0.992
+cat__Mother_Education_Postgraduate,0.181,1.198
+cat__Mother_Education_Primary level,-0.132,0.876
+cat__Mother_Education_Secondary level,0.1083,1.114
+cat__Mother_Education_Technical Career,-0.0929,0.911
+cat__Mother_Education_University,0.0285,1.029
+cat__Mother_Education_Without studies,-0.0809,0.922
+cat__Father_Occupation_At_Enrollment_Employee of a company,-0.2015,0.818
+cat__Father_Occupation_At_Enrollment_Freelancer,0.0352,1.036
+cat__Father_Occupation_At_Enrollment_Housework,-0.0303,0.97
+cat__Father_Occupation_At_Enrollment_MISSING,-0.1097,0.896
+cat__Father_Occupation_At_Enrollment_Manager of a company,0.0448,1.046
+"cat__Father_Occupation_At_Enrollment_Other, which one?",-0.1447,0.865
+cat__Father_Occupation_At_Enrollment_Partner or owner of a company,0.4556,1.577
+"cat__Father_Occupation_At_Enrollment_Public Servant (federal, state or municipal)",0.0493,1.051
+"cat__Father_Occupation_At_Enrollment_Technician or tradesman (for example, plumber)",-0.0447,0.956
+cat__Father_Occupation_At_Enrollment_Trader,0.1995,1.221
+cat__Father_Occupation_At_Enrollment_Worker of a company,-0.2655,0.767
+cat__Mother_Occupation_At_Enrollment_Employee of a company,-0.113,0.893
+cat__Mother_Occupation_At_Enrollment_Freelancer,0.1142,1.121
+cat__Mother_Occupation_At_Enrollment_Housework,0.0047,1.005
+cat__Mother_Occupation_At_Enrollment_Manager of a company,-0.1434,0.866
+cat__Mother_Occupation_At_Enrollment_OTHER,0.0283,1.029
+"cat__Mother_Occupation_At_Enrollment_Other, which one?",-0.2712,0.762
+cat__Mother_Occupation_At_Enrollment_Partner or owner of a company,0.2965,1.345
+"cat__Mother_Occupation_At_Enrollment_Public Servant (federal, state or municipal)",-0.147,0.863
+"cat__Mother_Occupation_At_Enrollment_Technician or tradesman (for example, plumber)",0.1221,1.13
+cat__Mother_Occupation_At_Enrollment_Trader,0.1493,1.161
+cat__Mother_Occupation_At_Enrollment_Worker of a company,-0.0525,0.949
+cat__Scholarship_No,0.0911,1.095
+cat__Scholarship_Yes,-0.103,0.902

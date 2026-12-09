@@ -1,15 +1,12 @@
 # Predicting Realized Entrepreneurship from Pre-Graduation Academic Trajectories
 
-> **Requires Python 3.11 or newer** (tested with 3.12 and 3.13). The macOS system `python3` is 3.9 and will not work: create the environment with `python3.12 -m venv .venv`, then `python -m pip install --upgrade pip` before `pip install -e .`.
-
-
 PhD manuscript repository — Tecnológico de Monterrey.
 Target venue: *Cogent Education* (Taylor & Francis).
 
 ## Data policy
 
 **Survey data are never committed.** The 80th Anniversary Alumni Survey is covered
-by institutional ethics approval and a restricted-access data availability statement.
+by the institution's data-use arrangement for institutional research (the alumni office released the de-identified responses to the authors; no ethics-committee review was required for this secondary analysis) and by a restricted-access data availability statement.
 `.gitignore` excludes all spreadsheet and pickle formats, and a pre-commit hook
 (`.githooks/pre-commit`, enabled by `setup.sh`) blocks any commit that stages them.
 Only aggregate result tables (`results/`) and figures are tracked.
@@ -53,6 +50,7 @@ or script by script:
 | `08_figures.py` | manuscript figures | `figures/fig1..fig7, figS3` |
 | `09_results_summary.py` | compiles all tables into a fact sheet | `results/RESULTS.md` |
 | `18_update_manuscript.py` | rewrites the numeric table bodies of `paper/main.tex` from `results/` | `paper/main.tex` |
+| `19_supplement.py` | builds the Supplementary Material (objects numbered S1… in order of first reference from the article; static tables in `paper/supp_static/`; S1 audit dictionary and tiers, S2 founder-only item, S3 calibration, robustness tables, S13 interactions, S14 academic records) | `paper/supplement.tex`, `figures/figS2_*` |
 
 Primary analysis (manuscript v2): undergraduates (`--population undergrad`), founded within 5 years of
 graduation (`--horizon 5`), cohorts graduating in 2018 or earlier, age at graduation as predictor.
@@ -77,3 +75,14 @@ predictors. The rare-category rule (n < 30 → OTHER) is learned from training r
     figures/           manuscript figures (tracked)
     paper/             LaTeX manuscript (interact class, apacite)
     data/              local only — never committed
+
+
+## Number check (added 3 Dec 2026)
+
+`scripts/21_check_manuscript.py` is the last step of `run_all.sh`. It reads `paper/main.tex` and
+`paper/number_sources.tsv` (one row per number quoted in the Abstract, Public Interest Statement,
+Discussion, Limitations and Conclusion: file, row query, column, rounding rule), recomputes each
+value from `results/` and fails if the text and the file disagree, if a quoted context is no longer
+found exactly once, or if a number appears in those sections without a manifest row. Numbers in the
+Methods and Results prose must exist in a summary CSV up to rounding. Run it alone with
+`python scripts/21_check_manuscript.py`; when you add a number to the text, add its row to the manifest.

@@ -1,0 +1,177 @@
+predictor,level,n,share,founding_rate_5y
+Gender,M,9903,0.589745,0.225285
+Gender,F,6889,0.410255,0.144869
+Campus,Monterrey,6144,0.365889,0.170573
+Campus,Estado de México,1842,0.109695,0.170467
+Campus,Ciudad de México,1748,0.104097,0.16476
+Campus,Querétaro,1235,0.073547,0.231579
+Campus,Guadalajara,1191,0.070927,0.24937
+Campus,Toluca,643,0.038292,0.186625
+Campus,Puebla,488,0.029061,0.266393
+Campus,Chihuahua,434,0.025846,0.198157
+Campus,Santa Fe,424,0.02525,0.259434
+Campus,Laguna,308,0.018342,0.188312
+Campus,Cuernavaca,295,0.017568,0.213559
+Campus,San Luis Potosí,271,0.016139,0.214022
+Campus,León,261,0.015543,0.291188
+Campus,Tampico,192,0.011434,0.15625
+Campus,Sonora Norte,187,0.011136,0.224599
+Campus,Saltillo,159,0.009469,0.194969
+Campus,Aguascalientes,133,0.00792,0.255639
+Campus,Hidalgo,127,0.007563,0.204724
+Campus,Sinaloa,124,0.007384,0.08871
+Campus,Morelia,108,0.006432,0.222222
+Campus,Zacatecas,91,0.005419,0.318681
+Campus,Ciudad Juárez,87,0.005181,0.16092
+Campus,Guaymas,78,0.004645,0.192308
+Campus,Central de Veracruz,65,0.003871,0.107692
+Campus,Irapuato,58,0.003454,0.137931
+Campus,Chiapas,38,0.002263,0.342105
+Campus,Mazatlán,31,0.001846,0.16129
+Campus,other levels (each < 30; 3 levels),30,0.001787,0.2
+Program,Ingeniero Industrial y de Sistemas,2196,0.130777,0.154827
+Program,Licenciado en Administración y Estrategia de Negocios,1227,0.073071,0.228199
+Program,Licenciado en Mercadotecnia,965,0.057468,0.205181
+Program,Licenciado en Comercio Internacional,901,0.053657,0.192009
+Program,Ingeniero en Mecatrónica,851,0.050679,0.162162
+Program,Ingeniero en Sistemas Computacionales,684,0.040734,0.19883
+Program,Licenciado en Administración Financiera,637,0.037935,0.22449
+Program,Arquitecto,620,0.036922,0.329032
+Program,Licenciado en Ciencias de la Comunicación,560,0.033349,0.182143
+Program,Ingeniero Mecánico Administrador,542,0.032277,0.169742
+Program,Licenciado en Relaciones Internacionales,401,0.02388,0.15212
+Program,Ingeniero en Sistemas Electrónicos,392,0.023344,0.209184
+Program,Ingeniero en Electrónica y Comunicaciones,379,0.02257,0.145119
+Program,Licenciado en Sistemas de Computación Administrativa,368,0.021915,0.171196
+Program,Contador Público Financiero,360,0.021439,0.166667
+Program,Contador Público,354,0.021081,0.172316
+Program,Licenciado en Diseño Industrial,344,0.020486,0.343023
+Program,Ingeniero Mecánico Electricista,342,0.020367,0.114035
+Program,Ingeniero Civil,307,0.018283,0.306189
+Program,Licenciado en Derecho,299,0.017806,0.247492
+Program,Ingeniero en Biotecnología,274,0.016317,0.149635
+Program,Licenciado en Economía,252,0.015007,0.123016
+Program,Ingeniero Químico Administrador,237,0.014114,0.109705
+Program,Licenciado en Comunicación y Medios Digitales,186,0.011077,0.284946
+Program,Licenciado en Animación y Arte Digital,182,0.010838,0.225275
+Program,Ingeniero en Tecnologías Computacionales,164,0.009767,0.146341
+Program,Médico Cirujano,156,0.00929,0.115385
+Program,Licenciado en Psicología Organizacional,149,0.008873,0.107383
+Program,Licenciado en Negocios Internacionales,141,0.008397,0.198582
+Program,Licenciado en Mercadotecnia y Comunicación,138,0.008218,0.268116
+Program,Ingeniero en Industrias Alimentarias,125,0.007444,0.128
+Program,Ingeniero en Sistemas de Información,116,0.006908,0.172414
+Program,Ingeniero Biomédico,107,0.006372,0.121495
+Program,Ingeniero Químico y de Sistemas,103,0.006134,0.106796
+Program,Licenciado en Creación y Desarrollo de Empresas,98,0.005836,0.540816
+Program,Ingeniero en Tecnologías de Información y Comunicaciones,96,0.005717,0.21875
+Program,Ingeniero en Negocios y Tecnologías de Información,93,0.005538,0.129032
+Program,Ingeniero Físico Industrial,85,0.005062,0.082353
+Program,Licenciado en Contaduría Pública y Finanzas,77,0.004586,0.207792
+Program,Ingeniero en Desarrollo Sustentable,72,0.004288,0.222222
+Program,Ingeniero en Tecnologías Electrónicas,63,0.003752,0.079365
+Program,Ingeniero en Sistemas Digitales y Robótica,63,0.003752,0.174603
+Program,Ingeniero Bioquímico Administrador en Procesado de Alimentos,59,0.003514,0.220339
+Program,Ingeniero Agrónomo Zootecnista,47,0.002799,0.297872
+Program,Ingeniero Bioquímico,46,0.002739,0.195652
+Program,Licenciado en Administración de Tecnologías de Información,43,0.002561,0.186047
+Program,Licenciado en Ciencias Químicas,43,0.002561,0.046512
+Program,Ingeniero en Producción Musical Digital,41,0.002442,0.317073
+Program,Ingeniero Agrónomo en Producción,41,0.002442,0.268293
+Program,Licenciado en Nutrición y Bienestar Integral,41,0.002442,0.317073
+Program,B.S. in Industrial Engineering with minor in Systems Engineering,39,0.002323,0.205128
+Program,Licenciado en Periodismo y Medios de Información,35,0.002084,0.057143
+Program,Licenciado en Innovación y Dirección de Negocios,35,0.002084,0.228571
+Program,Licenciado en Letras Españolas,30,0.001787,0.1
+Program,other levels (each < 30; 70 levels),586,0.034898,0.163823
+School,Ingeniería y Ciencias,8257,0.491722,0.166646
+School,Negocios,5237,0.311875,0.209471
+School,"Arquitectura, Arte y Diseño",1155,0.068783,0.316017
+School,Ciencias Sociales y Gobierno,1044,0.062172,0.173372
+School,Humanidades y Educación,868,0.051691,0.199309
+School,Medicina y Ciencias de la Salud,230,0.013697,0.16087
+School,other levels (each < 30; 1 levels),1,6e-05,0.0
+Nationality,Mexican,16487,0.981837,0.19203
+Nationality,Ecuador,57,0.003394,0.192982
+Nationality,other levels (each < 30; 32 levels),248,0.014769,0.209677
+Country_Before_Studies,México,16421,0.977906,0.191706
+Country_Before_Studies,United States of America,77,0.004586,0.194805
+Country_Before_Studies,Ecuador,57,0.003394,0.175439
+Country_Before_Studies,other levels (each < 30; 32 levels),237,0.014114,0.236287
+State_Before_Studies,Nuevo León,2694,0.160434,0.150705
+State_Before_Studies,Ciudad de México,2375,0.141436,0.184842
+State_Before_Studies,Estado de México,2287,0.136196,0.178837
+State_Before_Studies,Coahuila,881,0.052465,0.174801
+State_Before_Studies,Jalisco,838,0.049905,0.26969
+State_Before_Studies,Chihuahua,695,0.041389,0.202878
+State_Before_Studies,Querétaro,628,0.037399,0.234076
+State_Before_Studies,Guanajuato,601,0.035791,0.229617
+State_Before_Studies,Tamaulipas,599,0.035672,0.146912
+State_Before_Studies,Veracruz,555,0.033051,0.162162
+State_Before_Studies,Sonora,434,0.025846,0.193548
+State_Before_Studies,Sinaloa,423,0.025191,0.160757
+State_Before_Studies,Puebla,405,0.024119,0.259259
+State_Before_Studies,San Luis Potosí,370,0.022034,0.221622
+State_Before_Studies,Hidalgo,347,0.020665,0.230548
+State_Before_Studies,Morelos,346,0.020605,0.213873
+State_Before_Studies,Michoacán,326,0.019414,0.263804
+State_Before_Studies,Chiapas,236,0.014054,0.199153
+State_Before_Studies,Aguascalientes,204,0.012149,0.22549
+State_Before_Studies,Durango,155,0.009231,0.148387
+State_Before_Studies,Zacatecas,148,0.008814,0.243243
+State_Before_Studies,Tabasco,141,0.008397,0.198582
+State_Before_Studies,Guerrero,136,0.008099,0.147059
+State_Before_Studies,Baja California,126,0.007504,0.206349
+State_Before_Studies,Oaxaca,102,0.006074,0.235294
+State_Before_Studies,Nayarit,65,0.003871,0.230769
+State_Before_Studies,Colima,63,0.003752,0.174603
+State_Before_Studies,Quintana Roo,55,0.003275,0.254545
+State_Before_Studies,Baja California Sur,53,0.003156,0.169811
+State_Before_Studies,Yucatán,50,0.002978,0.3
+State_Before_Studies,Tlaxcala,47,0.002799,0.191489
+State_Before_Studies,Campeche,36,0.002144,0.222222
+State_Before_Studies,missing,371,0.022094,0.218329
+Father_Education,University,8695,0.517806,0.191719
+Father_Education,Postgraduate,4017,0.239221,0.189943
+Father_Education,High School,1312,0.078132,0.223323
+Father_Education,Technical Career,1179,0.070212,0.149279
+Father_Education,Secondary level,665,0.039602,0.213534
+Father_Education,Primary level,569,0.033885,0.219684
+Father_Education,Not applicable,209,0.012446,0.162679
+Father_Education,Without studies,146,0.008695,0.19863
+Mother_Education,University,6601,0.393104,0.194819
+Mother_Education,Technical Career,3654,0.217604,0.16694
+Mother_Education,High School,2663,0.158587,0.202779
+Mother_Education,Postgraduate,1991,0.118568,0.209442
+Mother_Education,Secondary level,1083,0.064495,0.218837
+Mother_Education,Primary level,581,0.0346,0.172117
+Mother_Education,Without studies,156,0.00929,0.166667
+Mother_Education,Not applicable,63,0.003752,0.206349
+Father_Occupation_At_Enrollment,Partner or owner of a company,4393,0.261613,0.271568
+Father_Occupation_At_Enrollment,Employee of a company,3808,0.226775,0.133141
+Father_Occupation_At_Enrollment,Manager of a company,2220,0.132206,0.18018
+Father_Occupation_At_Enrollment,"Public Servant (federal, state or municipal)",2028,0.120772,0.175542
+Father_Occupation_At_Enrollment,Freelancer,1905,0.113447,0.185302
+Father_Occupation_At_Enrollment,Trader,1222,0.072773,0.217676
+Father_Occupation_At_Enrollment,"Other, which one?",697,0.041508,0.134864
+Father_Occupation_At_Enrollment,Worker of a company,163,0.009707,0.07362
+Father_Occupation_At_Enrollment,"Technician or tradesman (for example, plumber)",158,0.009409,0.14557
+Father_Occupation_At_Enrollment,Housework,37,0.002203,0.135135
+Father_Occupation_At_Enrollment,missing,161,0.009588,0.124224
+Mother_Occupation_At_Enrollment,Housework,7962,0.474154,0.18852
+Mother_Occupation_At_Enrollment,Employee of a company,2391,0.142389,0.15642
+Mother_Occupation_At_Enrollment,"Public Servant (federal, state or municipal)",1758,0.104693,0.159272
+Mother_Occupation_At_Enrollment,Partner or owner of a company,1468,0.087423,0.297003
+Mother_Occupation_At_Enrollment,Freelancer,1130,0.067294,0.226549
+Mother_Occupation_At_Enrollment,Trader,941,0.056039,0.219979
+Mother_Occupation_At_Enrollment,"Other, which one?",688,0.040972,0.136628
+Mother_Occupation_At_Enrollment,Manager of a company,318,0.018938,0.169811
+Mother_Occupation_At_Enrollment,"Technician or tradesman (for example, plumber)",58,0.003454,0.241379
+Mother_Occupation_At_Enrollment,Worker of a company,53,0.003156,0.132075
+Mother_Occupation_At_Enrollment,missing,25,0.001489,0.24
+Scholarship,Yes,9116,0.542878,0.167069
+Scholarship,No,7676,0.457122,0.222251
+Graduation_Year,"mean 2005.38, SD 10.43, median 2008",16792,1.0,
+Age_At_Graduation,"mean 22.43, SD 1.65, median 22",16744,0.997141,
+Age_At_Graduation,missing,48,0.002859,0.0625
+Scholarship_Pct,"mean 26.64, SD 30.99, median 20",16792,1.0,

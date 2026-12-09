@@ -1,71 +1,108 @@
 item,value,n
 primary sample n,16792.0,
-primary base rate,0.1923,
-"5y rate, Gender=F",0.1449,6889.0
-"5y rate, Gender=M",0.2253,9903.0
-"5y rate, father = Partner or owner of a company",0.2716,4393.0
-"5y rate, father = Employee of a company",0.1331,3808.0
-"5y rate, mother = Partner or owner of a company",0.297,1468.0
-"5y rate, mother = Employee of a company",0.1564,2391.0
-"5y rate, school = Ingeniería y Ciencias",0.1666,8257.0
-"5y rate, school = Negocios",0.2095,5237.0
-"5y rate, school = Arquitectura, Arte y Diseño",0.316,1155.0
-"5y rate, school = Ciencias Sociales y Gobierno",0.1734,1044.0
-"5y rate, school = Humanidades y Educación",0.1993,868.0
-"5y rate, school = Medicina y Ciencias de la Salud",0.1609,230.0
+primary base rate,0.192294,
+"5y rate, Gender=F",0.144869,6889.0
+"5y rate, Gender=M",0.225285,9903.0
+"5y rate, father = Partner or owner of a company",0.271568,4393.0
+"5y rate, father = Employee of a company",0.133141,3808.0
+"5y rate, mother = Partner or owner of a company",0.297003,1468.0
+"5y rate, mother = Employee of a company",0.15642,2391.0
+"5y rate, school = Ingeniería y Ciencias",0.166646,8257.0
+"5y rate, school = Negocios",0.209471,5237.0
+"5y rate, school = Arquitectura, Arte y Diseño",0.316017,1155.0
+"5y rate, school = Ciencias Sociales y Gobierno",0.173372,1044.0
+"5y rate, school = Humanidades y Educación",0.199309,868.0
+"5y rate, school = Medicina y Ciencias de la Salud",0.16087,230.0
 "5y rate, school = SD",0.0,1.0
-"5y rate, scholarship 0%",0.2222,7682.0
-"5y rate, scholarship 1-49%",0.1684,5219.0
-"5y rate, scholarship >= 50%",0.1653,3891.0
-"5y rate, age at graduation quintile (16.999, 21.0]",0.1425,4111.0
-"5y rate, age at graduation quintile (21.0, 22.0]",0.1778,5929.0
-"5y rate, age at graduation quintile (22.0, 23.0]",0.2214,3983.0
-"5y rate, age at graduation quintile (23.0, 58.0]",0.2587,2721.0
-"5y rate, age at graduation capped at 30, quintile (16.999, 21.0]",0.1425,4111.0
-"5y rate, age at graduation capped at 30, quintile (21.0, 22.0]",0.1778,5929.0
-"5y rate, age at graduation capped at 30, quintile (22.0, 23.0]",0.2214,3983.0
-"5y rate, age at graduation capped at 30, quintile (23.0, 30.0]",0.2587,2721.0
-"5y rate, age at graduation capped at 26, quintile (16.999, 21.0]",0.1425,4111.0
-"5y rate, age at graduation capped at 26, quintile (21.0, 22.0]",0.1778,5929.0
-"5y rate, age at graduation capped at 26, quintile (22.0, 23.0]",0.2214,3983.0
-"5y rate, age at graduation capped at 26, quintile (23.0, 26.0]",0.2587,2721.0
-"5y rate, cohorts 2015-2018",0.2413,3887.0
-"5y rate, cohorts 2014-2018",0.2325,4607.0
-"5y rate, cohorts 1995-2009",0.1636,6981.0
-"5y rate, cohorts 2010-2014",0.1975,3281.0
+"5y rate, scholarship 0%",0.222208,7682.0
+"5y rate, scholarship 1-49%",0.168423,5219.0
+"5y rate, scholarship >= 50%",0.165253,3891.0
+share with any scholarship at enrollment (primary sample),0.54252,9110.0
+share graduating in 1990 or later (primary sample),0.913768,15344.0
+"5y rate, women, mother owner",0.230769,663.0
+"5y rate, women, mother not owner",0.135721,6226.0
+"5y rate, men, mother owner",0.351553,805.0
+"5y rate, men, mother not owner",0.214113,9098.0
+"5y rate, women, father owner",0.211413,1840.0
+"5y rate, women, father not owner",0.120618,5049.0
+"5y rate, men, father owner",0.314924,2553.0
+"5y rate, men, father not owner",0.19415,7350.0
+"ratio of 5y rates, women / men",0.643045,6889.0
+"ratio of 5y rates, women: mother owner / mother not owner",1.700319,663.0
+"ratio of 5y rates, men: mother owner / mother not owner",1.641903,805.0
+"5y rate, age at graduation quartile (16.999, 21.0]",0.142544,4111.0
+"5y rate, age at graduation quartile (21.0, 22.0]",0.17777,5929.0
+"5y rate, age at graduation quartile (22.0, 23.0]",0.221441,3983.0
+"5y rate, age at graduation quartile (23.0, 58.0]",0.258728,2721.0
+"5y rate, age at graduation <= 30 only, quartile (16.999, 21.0]",0.142544,4111.0
+"5y rate, age at graduation <= 30 only, quartile (21.0, 22.0]",0.17777,5929.0
+"5y rate, age at graduation <= 30 only, quartile (22.0, 23.0]",0.221441,3983.0
+"5y rate, age at graduation <= 30 only, quartile (23.0, 30.0]",0.25696,2658.0
+"5y rate, age at graduation > 30 (excluded group)",0.333333,63.0
+"5y rate, age at graduation <= 26 only, quartile (16.999, 21.0]",0.142544,4111.0
+"5y rate, age at graduation <= 26 only, quartile (21.0, 22.0]",0.17777,5929.0
+"5y rate, age at graduation <= 26 only, quartile (22.0, 23.0]",0.221441,3983.0
+"5y rate, age at graduation <= 26 only, quartile (23.0, 26.0]",0.252973,2439.0
+"5y rate, age at graduation > 26 (excluded group)",0.308511,282.0
+"5y rate, cohorts 2015-2018",0.241317,3887.0
+"5y rate, cohorts 2014-2018",0.232472,4607.0
+"5y rate, cohorts 1995-2009",0.163587,6981.0
+"5y rate, cohorts 2010-2014",0.197501,3281.0
 "share of 5y first foundings at or before graduation, 1950s",0.0,2.0
-"share of 5y first foundings at or before graduation, 1960s",0.0909,11.0
-"share of 5y first foundings at or before graduation, 1970s",0.2632,38.0
-"share of 5y first foundings at or before graduation, 1980s",0.2254,244.0
-"share of 5y first foundings at or before graduation, 1990s",0.2075,506.0
-"share of 5y first foundings at or before graduation, 2000s",0.247,842.0
-"share of 5y first foundings at or before graduation, 2010s",0.2907,1586.0
-"share of 5y first foundings at or before graduation, 2014-2018",0.2923,1071.0
+"share of 5y first foundings at or before graduation, 1960s",0.090909,11.0
+"share of 5y first foundings at or before graduation, 1970s",0.263158,38.0
+"share of 5y first foundings at or before graduation, 1980s",0.22541,244.0
+"share of 5y first foundings at or before graduation, 1990s",0.20751,506.0
+"share of 5y first foundings at or before graduation, 2000s",0.247031,842.0
+"share of 5y first foundings at or before graduation, 2010s",0.290668,1586.0
+"share of 5y first foundings at or before graduation, 2014-2018",0.29225,1071.0
+"share of 5y first foundings strictly before graduation, 1950s",0.0,2.0
+"share of 5y first foundings strictly before graduation, 1960s",0.0,11.0
+"share of 5y first foundings strictly before graduation, 1970s",0.105263,38.0
+"share of 5y first foundings strictly before graduation, 1980s",0.077869,244.0
+"share of 5y first foundings strictly before graduation, 1990s",0.096838,506.0
+"share of 5y first foundings strictly before graduation, 2000s",0.125891,842.0
+"share of 5y first foundings strictly before graduation, 2010s",0.150694,1586.0
+"share of 5y first foundings strictly before graduation, 2014-2018",0.156863,1071.0
+"5y rate, cohorts 1995-1999",0.161812,1854.0
+"5y rate, cohorts 2000-2004",0.154963,2136.0
+"5y rate, cohorts 2005-2009",0.170846,2991.0
+"5y rate, strictly after graduation, age at graduation quartile (16.999, 21.0]",0.113598,4111.0
+"5y rate, strictly after graduation, age at graduation quartile (21.0, 22.0]",0.135942,5929.0
+"5y rate, strictly after graduation, age at graduation quartile (22.0, 23.0]",0.163696,3983.0
+"5y rate, strictly after graduation, age at graduation quartile (23.0, 60.0]",0.170158,2721.0
 positives founded before graduation year,417.0,
 positives founded in graduation year,423.0,
-"founding years ending in 0 or 5, share (undergrad founders with a year)",0.2488,7583.0
-"founding years ending in 0 or 5, events 3-5 years old",0.3738,1549.0
-corr recalled vs today competency Q21_1,0.4997,25273.0
-mean difference today - recalled Q21_1,1.4014,
-corr recalled vs today competency Q21_2,0.6661,25269.0
-mean difference today - recalled Q21_2,0.982,
-corr recalled vs today competency Q21_3,0.5449,25242.0
-mean difference today - recalled Q21_3,1.1211,
-corr recalled vs today competency Q21_4,0.5913,25211.0
-mean difference today - recalled Q21_4,0.5567,
-corr recalled vs today competency Q21_5,0.5522,25236.0
-mean difference today - recalled Q21_5,0.8002,
-corr recalled vs today competency Q21_6,0.5705,25255.0
-mean difference today - recalled Q21_6,0.7884,
-corr recalled vs today competency Q21_7,0.5773,25221.0
-mean difference today - recalled Q21_7,0.8786,
-"corr recalled vs today competencies, min",0.4997,
-"corr recalled vs today competencies, max",0.6661,
-"ever founded, 1980s undergraduate respondents",0.6658,1191.0
-"founded before or within 5 years, share of all undergrad alumni with >= 5y follow-up (no-year founders as 0)",0.184,17545.0
+"founding years ending in 0 or 5, share (undergrad founders with a year)",0.248846,7583.0
+"founding years ending in 0 or 5, events 3-5 years old",0.37379,1549.0
+corr recalled vs today competency Q21_1,0.499736,25273.0
+mean difference today - recalled Q21_1,1.401377,
+corr recalled vs today competency Q21_2,0.66606,25269.0
+mean difference today - recalled Q21_2,0.981994,
+corr recalled vs today competency Q21_3,0.544905,25242.0
+mean difference today - recalled Q21_3,1.121108,
+corr recalled vs today competency Q21_4,0.591311,25211.0
+mean difference today - recalled Q21_4,0.556662,
+corr recalled vs today competency Q21_5,0.552237,25236.0
+mean difference today - recalled Q21_5,0.800246,
+corr recalled vs today competency Q21_6,0.57048,25255.0
+mean difference today - recalled Q21_6,0.788398,
+corr recalled vs today competency Q21_7,0.577281,25221.0
+mean difference today - recalled Q21_7,0.878554,
+"corr recalled vs today competencies, min",0.499736,
+"corr recalled vs today competencies, max",0.66606,
+"ever founded, 1980s undergraduate respondents",0.665827,1191.0
+"founded before or within 5 years, share of all undergrad alumni with >= 5y follow-up (no-year founders as 0)",0.184041,17545.0
+undergraduate founders (all cohorts),8470.0,
 undergraduate founders without a founding year,887.0,
 "undergraduate founders without a founding year, cohorts <= 2018",753.0,
-"LR mean predicted probability, Gender=F",0.1462,
-"LR mean predicted probability, Gender=M",0.2243,
-"LR mean predicted probability, 1980s cohort",0.1603,
-"observed 5y rate, 1980s cohort",0.2175,
+undergraduate respondents with a known graduation year,21432.0,
+undergraduate respondents without a graduation year,279.0,
+no-year founders among respondents with a graduation year,869.0,
+"time-to-event sample, pre-graduation founders as events at t = 0",20563.0,
+"pre-graduation founders, all cohorts with a graduation year",665.0,
+"time-to-event sample, pre-graduation founders excluded",19898.0,
+"LR mean predicted probability, Gender=F",0.146228,
+"LR mean predicted probability, Gender=M",0.224294,
+"LR mean predicted probability, 1980s cohort",0.160254,
+"observed 5y rate, 1980s cohort",0.217469,

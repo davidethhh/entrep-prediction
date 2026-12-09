@@ -125,8 +125,11 @@ def main():
             pipe = make().fit(X.iloc[tr], y.iloc[tr]); Xte = X.iloc[te].reset_index(drop=True)
             base = roc_auc_score(y.iloc[te], pipe.predict_proba(Xte)[:, 1]); d_ = {}
             for v in C.NUMERIC + cat:
-                Xp = Xte.copy(); Xp[v] = rng.permutation(Xp[v].values)
-                d_[v] = base - roc_auc_score(y.iloc[te], pipe.predict_proba(Xp)[:, 1])
+                drops = []
+                for _ in range(10):  # 10 permutations per fold, averaged; SD is still taken over folds
+                    Xp = Xte.copy(); Xp[v] = rng.permutation(Xp[v].values)
+                    drops.append(base - roc_auc_score(y.iloc[te], pipe.predict_proba(Xp)[:, 1]))
+                d_[v] = float(np.mean(drops))
             perm.append(d_)
         perm = pd.DataFrame(perm)
         pd.DataFrame({"variable": perm.columns, "perm_mean": perm.mean().values, "perm_sd": perm.std(ddof=1).values}).sort_values("perm_mean", ascending=False).to_csv(outdir / "permutation_importance_lr.csv", index=False)

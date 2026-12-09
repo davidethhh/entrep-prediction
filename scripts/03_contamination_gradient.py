@@ -106,9 +106,9 @@ def main():
                         continue
                     r = summarise(run_text_tier(X, y, text, est, sc, C.NUMERIC, base_cat, a.repeats), f"{name}|{m}")
                     out.append({"tier": name, "description": desc + (" (outcome words removed)" if "stripped" in name else ""),
-                                "model": m, "n_extra": 1, "roc_auc": round(r["roc_auc_mean"], 4),
-                                "roc_auc_sd": round(r["roc_auc_sd"], 4), "pr_auc": round(r["pr_auc_mean"], 4),
-                                "brier": round(r["brier_mean"], 4)})
+                                "model": m, "n_extra": 1, "roc_auc": round(r["roc_auc_mean"], 6),
+                                "roc_auc_sd": round(r["roc_auc_sd"], 6), "pr_auc": round(r["pr_auc_mean"], 6),
+                                "brier": round(r["brier_mean"], 6)})
                     print(f"{name:26s} {m:4s} AUC {out[-1]['roc_auc']:.4f} ± {out[-1]['roc_auc_sd']:.4f}")
             continue
         if a.only_text:
@@ -126,15 +126,15 @@ def main():
             p = oof_predictions(est, build_preprocessor(num, cat, sc), X, y)
             bs = np.array([roc_auc_score(yv[i], p[i]) for i in idx])
             row = {"tier": tier, "description": desc, "model": m, "n_extra": len(extra),
-                   "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4),
-                   "pr_auc": round(r["pr_auc_mean"], 4), "brier": round(r["brier_mean"], 4),
-                   "roc_auc_pooled": round(roc_auc_score(y, p), 4), "ci_lo": round(np.percentile(bs, 2.5), 4), "ci_hi": round(np.percentile(bs, 97.5), 4)}
+                   "roc_auc": round(r["roc_auc_mean"], 6), "roc_auc_sd": round(r["roc_auc_sd"], 6),
+                   "pr_auc": round(r["pr_auc_mean"], 6), "brier": round(r["brier_mean"], 6),
+                   "roc_auc_pooled": round(roc_auc_score(y, p), 6), "ci_lo": round(np.percentile(bs, 2.5), 6), "ci_hi": round(np.percentile(bs, 97.5), 6)}
             if tier == "T0_audited":
                 base_oof[m] = (p, bs)
             elif m in base_oof:
                 d = bs - base_oof[m][1]
-                row.update({"delta_vs_T0": round(roc_auc_score(y, p) - roc_auc_score(y, base_oof[m][0]), 4),
-                            "delta_lo": round(np.percentile(d, 2.5), 4), "delta_hi": round(np.percentile(d, 97.5), 4)})
+                row.update({"delta_vs_T0": round(roc_auc_score(y, p) - roc_auc_score(y, base_oof[m][0]), 6),
+                            "delta_lo": round(np.percentile(d, 2.5), 6), "delta_hi": round(np.percentile(d, 97.5), 6)})
             out.append(row)
             print(f"{tier:26s} {m:4s} AUC {row['roc_auc']:.4f} ± {row['roc_auc_sd']:.4f} pooled {row['roc_auc_pooled']:.4f} [{row['ci_lo']:.4f}, {row['ci_hi']:.4f}]" + (f" Δ {row['delta_vs_T0']:+.4f} [{row['delta_lo']:+.4f}, {row['delta_hi']:+.4f}]" if 'delta_vs_T0' in row else ''))
 

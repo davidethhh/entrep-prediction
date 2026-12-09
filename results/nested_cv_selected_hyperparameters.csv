@@ -1,0 +1,26 @@
+model,fold,selected,roc_auc
+HGB,0,"min_samples_leaf = 100, max_leaf_nodes = 7, max_features = 0.6, learning_rate = 0.1, l2_regularization = 1.0",0.665911
+HGB,1,"min_samples_leaf = 50, max_leaf_nodes = 15, max_features = 0.6, learning_rate = 0.05, l2_regularization = 0.0",0.664732
+HGB,2,"min_samples_leaf = 100, max_leaf_nodes = 7, max_features = 0.6, learning_rate = 0.02, l2_regularization = 1.0",0.662124
+HGB,3,"min_samples_leaf = 100, max_leaf_nodes = 7, max_features = 0.6, learning_rate = 0.1, l2_regularization = 0.0",0.675132
+HGB,4,"min_samples_leaf = 100, max_leaf_nodes = 7, max_features = 0.6, learning_rate = 0.1, l2_regularization = 0.0",0.678943
+LR,0,C = 0.1,0.668144
+LR,1,C = 0.03,0.675759
+LR,2,C = 0.03,0.657237
+LR,3,C = 0.1,0.677783
+LR,4,C = 0.03,0.680189
+MLP,0,"hidden_layer_sizes = [32], alpha = 0.01",0.661424
+MLP,1,"hidden_layer_sizes = [64, 32], alpha = 0.01",0.672636
+MLP,2,"hidden_layer_sizes = [32], alpha = 0.001",0.650111
+MLP,3,"hidden_layer_sizes = [32], alpha = 0.01",0.672454
+MLP,4,"hidden_layer_sizes = [64, 32], alpha = 0.001",0.664043
+RF,0,"min_samples_leaf = 30, max_features = sqrt",0.671837
+RF,1,"min_samples_leaf = 10, max_features = sqrt",0.666204
+RF,2,"min_samples_leaf = 10, max_features = sqrt",0.664875
+RF,3,"min_samples_leaf = 10, max_features = sqrt",0.672303
+RF,4,"min_samples_leaf = 10, max_features = sqrt",0.678929
+SVM,0,"C = 1.0, gamma = 0.01",0.671839
+SVM,1,"C = 0.3, gamma = 0.03",0.669417
+SVM,2,"C = 1.0, gamma = 0.01",0.661062
+SVM,3,"C = 0.3, gamma = 0.03",0.673739
+SVM,4,"C = 1.0, gamma = 0.01",0.685099

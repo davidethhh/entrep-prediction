@@ -1,5 +1,5 @@
 analysis,model,n,base_rate,roc_auc,roc_auc_sd,pr_auc,brier
-"5-yr outcome, all 15 predictors",LR,16792,0.1923,0.671,0.0113,0.333,0.1458
-"5-yr outcome, all 15 predictors",HGB,16792,0.1923,0.67,0.0107,0.3297,0.1461
-"5-yr outcome, without Graduation_Year and Age_At_Graduation",LR,16792,0.1923,0.6671,0.0121,0.3268,0.1463
-"5-yr outcome, without Graduation_Year and Age_At_Graduation",HGB,16792,0.1923,0.6597,0.0116,0.3155,0.1473
+"5-yr outcome, all 15 predictors",LR,16792,0.192294,0.670962,0.011292,0.333047,0.145759
+"5-yr outcome, all 15 predictors",HGB,16792,0.192294,0.66999,0.010703,0.329667,0.146081
+"5-yr outcome, without Graduation_Year and Age_At_Graduation",LR,16792,0.192294,0.667099,0.012107,0.326763,0.146293
+"5-yr outcome, without Graduation_Year and Age_At_Graduation",HGB,16792,0.192294,0.65975,0.011552,0.315458,0.147293

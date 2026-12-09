@@ -95,8 +95,8 @@ def fig_gradient(tag):
 def fig_importance():
     lr = pd.read_csv(C.RESULTS / "shap" / "variable_importance_lr.csv")
     hg = pd.read_csv(C.RESULTS / "shap" / "variable_importance_hgb.csv")
-    pretty = {"Father_Occupation_At_Enrollment": "Father's occupation at enrolment",
-              "Mother_Occupation_At_Enrollment": "Mother's occupation at enrolment",
+    pretty = {"Father_Occupation_At_Enrollment": "Father's occupation at enrollment",
+              "Mother_Occupation_At_Enrollment": "Mother's occupation at enrollment",
               "Age_At_Graduation": "Age at graduation", "Graduation_Year": "Graduation year",
               "Scholarship_Pct": "Scholarship %", "State_Before_Studies": "State before studies",
               "Country_Before_Studies": "Country before studies", "Father_Education": "Father's education",
@@ -120,7 +120,7 @@ def fig_direction():
               "Humanidades y Educación": "Humanities & Education", "Ciencias Sociales y Gobierno": "Social Sciences & Government",
               "Ingeniería y Ciencias": "Engineering & Sciences", "Medicina y Ciencias de la Salud": "Medicine & Health Sciences"}
     panels = [("Gender", {"M": "Men", "F": "Women"}), ("Father_Occupation_At_Enrollment", {}), ("School", school)]
-    titles = ["Gender", "Father's occupation at enrolment", "School"]
+    titles = ["Gender", "Father's occupation at enrollment", "School"]
     fig, axes = plt.subplots(1, 3, figsize=(W * 2.2, W * 0.9), gridspec_kw={"width_ratios": [1, 2.3, 2.3]})
     for ax, (v, rename), t in zip(axes, panels, titles):
         d = e[(e.variable == v) & (e.n >= 300)].sort_values("mean_shap_when_present")
@@ -167,7 +167,8 @@ def fig_decade():
         if s_.empty: continue
         name = MODEL_STYLE["lr" if m == "LR" else "hgb"][0]
         ax.plot(s_.decade, s_.roc_auc, color=col, ls=ls, lw=1.4, marker="o", ms=3.5, label=f"{name}, {'primary' if 'primary' in o else 'strict'}")
-    ax.set_xlabel("Graduation decade"); ax.set_ylabel("ROC AUC within decade"); ax.set_ylim(0.55, 0.72); ax.legend(fontsize=6, loc="upper left")
+    ax.set_xticks(sorted(d.decade.unique())); ax.set_xticklabels([f"{int(x)}s" for x in sorted(d.decade.unique())])
+    ax.set_xlabel("Graduation decade"); ax.set_ylabel("ROC AUC within decade"); ax.set_ylim(0.55, 0.72); ax.legend(fontsize=6, loc="lower right", ncol=1)
     save(fig, "fig6_within_decade")
 
 

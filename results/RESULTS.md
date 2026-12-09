@@ -29,9 +29,9 @@ n = 16,792; base rate = 0.192; Brier of predicting the base rate = 0.155. Fold m
 | Random forest                   |          0.671 |        0.006 |            0.670 |   0.660 |   0.681 |        -0.002 |     -0.006 |      0.003 |    0.330 |   0.147 |         0.056 |             0.401 |        2.083 |
 | Gradient boosting               |          0.669 |        0.007 |            0.669 |   0.659 |   0.679 |        -0.003 |     -0.008 |      0.002 |    0.327 |   0.146 |         0.058 |             0.392 |        2.037 |
 | MLP                             |          0.664 |        0.009 |            0.663 |   0.653 |   0.674 |        -0.009 |     -0.012 |     -0.005 |    0.326 |   0.147 |         0.056 |             0.391 |        2.034 |
-| SVM (RBF)                       |          0.599 |        0.016 |            0.599 |   0.588 |   0.609 |        -0.073 |     -0.084 |     -0.063 |    0.284 |   0.151 |         0.026 |             0.345 |        1.792 |
+| SVM (RBF)                       |          0.672 |        0.009 |            0.672 |   0.662 |   0.683 |         0.000 |     -0.003 |      0.003 |    0.334 |   0.146 |         0.063 |             0.406 |        2.111 |
 
-Selected hyperparameters per model (all folds): **hgb**: {"min_samples_leaf": 100, "max_leaf_nodes": 7, "max_features": 0.6, "learning_rate": 0.02, "l2_regularization": 1.0}; {"min_samples_leaf": 100, "max_leaf_nodes": 7, "max_features": 0.6, "learning_rate": 0.1, "l2_regularization": 0.0}; {"min_samples_leaf": 100, "max_leaf_nodes": 7, "max_features": 0.6, "learning_rate": 0.1, "l2_regularization": 1.0}; {"min_samples_leaf": 50, "max_leaf_nodes": 15, "max_features": 0.6, "learning_rate": 0.05, "l2_regularization": 0.0}; **lr**: {"C": 0.03}; {"C": 0.1}; **mlp**: {"hidden_layer_sizes": [32], "alpha": 0.001}; {"hidden_layer_sizes": [32], "alpha": 0.01}; {"hidden_layer_sizes": [64, 32], "alpha": 0.001}; {"hidden_layer_sizes": [64, 32], "alpha": 0.01}; **rf**: {"min_samples_leaf": 10, "max_features": "sqrt"}; {"min_samples_leaf": 30, "max_features": "sqrt"}; **svm**: {"C": 0.3}; {"C": 1.0}
+Selected hyperparameters per model (all folds): **hgb**: {"min_samples_leaf": 100, "max_leaf_nodes": 7, "max_features": 0.6, "learning_rate": 0.02, "l2_regularization": 1.0}; {"min_samples_leaf": 100, "max_leaf_nodes": 7, "max_features": 0.6, "learning_rate": 0.1, "l2_regularization": 0.0}; {"min_samples_leaf": 100, "max_leaf_nodes": 7, "max_features": 0.6, "learning_rate": 0.1, "l2_regularization": 1.0}; {"min_samples_leaf": 50, "max_leaf_nodes": 15, "max_features": 0.6, "learning_rate": 0.05, "l2_regularization": 0.0}; **lr**: {"C": 0.03}; {"C": 0.1}; **mlp**: {"hidden_layer_sizes": [32], "alpha": 0.001}; {"hidden_layer_sizes": [32], "alpha": 0.01}; {"hidden_layer_sizes": [64, 32], "alpha": 0.001}; {"hidden_layer_sizes": [64, 32], "alpha": 0.01}; **rf**: {"min_samples_leaf": 10, "max_features": "sqrt"}; {"min_samples_leaf": 30, "max_features": "sqrt"}; **svm**: {"C": 0.3, "gamma": 0.03}; {"C": 1.0, "gamma": 0.01}
 
 
 ### Secondary: strictly after graduation, within 5 years
@@ -485,9 +485,9 @@ Primary population and outcome; tuned settings fixed across tiers. Pooled out-of
 | pregrad_founders   | model                                |     n |   events |   n_at_risk_5y |   auc_5y_oof |   ci_lo |   ci_hi |   harrell_c_oof |
 |:-------------------|:-------------------------------------|------:|---------:|---------------:|-------------:|--------:|--------:|----------------:|
 | excluded           | discrete-time hazard (cohort strata) | 19898 |     6773 |          16375 |       0.6619 |  0.6507 |  0.6730 |          0.6362 |
-| excluded           | Cox PH (cohort strata)               | 19898 |     6773 |          16375 |       0.4981 |  0.4862 |  0.5099 |          0.6316 |
+| excluded           | Cox PH (cohort strata)               | 19898 |     6773 |          16375 |       0.6602 |  0.6487 |  0.6714 |          0.6316 |
 | event at t = 0     | discrete-time hazard (cohort strata) | 20563 |     7438 |          16792 |       0.6740 |  0.6641 |  0.6848 |          0.6504 |
-| event at t = 0     | Cox PH (cohort strata)               | 20563 |     7438 |          16792 |       0.4976 |  0.4865 |  0.5087 |          0.6431 |
+| event at t = 0     | Cox PH (cohort strata)               | 20563 |     7438 |          16792 |       0.6720 |  0.6620 |  0.6828 |          0.6431 |
 
 
 ### Descriptive statistics quoted in the text (script 17)
@@ -512,18 +512,20 @@ Primary population and outcome; tuned settings fixed across tiers. Pooled out-of
 | 5y rate, scholarship 0%                                                                                      |     0.2222 |  7682.0000 |
 | 5y rate, scholarship 1-49%                                                                                   |     0.1684 |  5219.0000 |
 | 5y rate, scholarship >= 50%                                                                                  |     0.1653 |  3891.0000 |
-| 5y rate, age at graduation quintile (16.999, 21.0]                                                           |     0.1425 |  4111.0000 |
-| 5y rate, age at graduation quintile (21.0, 22.0]                                                             |     0.1778 |  5929.0000 |
-| 5y rate, age at graduation quintile (22.0, 23.0]                                                             |     0.2214 |  3983.0000 |
-| 5y rate, age at graduation quintile (23.0, 58.0]                                                             |     0.2587 |  2721.0000 |
-| 5y rate, age at graduation capped at 30, quintile (16.999, 21.0]                                             |     0.1425 |  4111.0000 |
-| 5y rate, age at graduation capped at 30, quintile (21.0, 22.0]                                               |     0.1778 |  5929.0000 |
-| 5y rate, age at graduation capped at 30, quintile (22.0, 23.0]                                               |     0.2214 |  3983.0000 |
-| 5y rate, age at graduation capped at 30, quintile (23.0, 30.0]                                               |     0.2587 |  2721.0000 |
-| 5y rate, age at graduation capped at 26, quintile (16.999, 21.0]                                             |     0.1425 |  4111.0000 |
-| 5y rate, age at graduation capped at 26, quintile (21.0, 22.0]                                               |     0.1778 |  5929.0000 |
-| 5y rate, age at graduation capped at 26, quintile (22.0, 23.0]                                               |     0.2214 |  3983.0000 |
-| 5y rate, age at graduation capped at 26, quintile (23.0, 26.0]                                               |     0.2587 |  2721.0000 |
+| 5y rate, age at graduation quartile (16.999, 21.0]                                                           |     0.1425 |  4111.0000 |
+| 5y rate, age at graduation quartile (21.0, 22.0]                                                             |     0.1778 |  5929.0000 |
+| 5y rate, age at graduation quartile (22.0, 23.0]                                                             |     0.2214 |  3983.0000 |
+| 5y rate, age at graduation quartile (23.0, 58.0]                                                             |     0.2587 |  2721.0000 |
+| 5y rate, age at graduation <= 30 only, quartile (16.999, 21.0]                                               |     0.1425 |  4111.0000 |
+| 5y rate, age at graduation <= 30 only, quartile (21.0, 22.0]                                                 |     0.1778 |  5929.0000 |
+| 5y rate, age at graduation <= 30 only, quartile (22.0, 23.0]                                                 |     0.2214 |  3983.0000 |
+| 5y rate, age at graduation <= 30 only, quartile (23.0, 30.0]                                                 |     0.2570 |  2658.0000 |
+| 5y rate, age at graduation > 30 (excluded group)                                                             |     0.3333 |    63.0000 |
+| 5y rate, age at graduation <= 26 only, quartile (16.999, 21.0]                                               |     0.1425 |  4111.0000 |
+| 5y rate, age at graduation <= 26 only, quartile (21.0, 22.0]                                                 |     0.1778 |  5929.0000 |
+| 5y rate, age at graduation <= 26 only, quartile (22.0, 23.0]                                                 |     0.2214 |  3983.0000 |
+| 5y rate, age at graduation <= 26 only, quartile (23.0, 26.0]                                                 |     0.2530 |  2439.0000 |
+| 5y rate, age at graduation > 26 (excluded group)                                                             |     0.3085 |   282.0000 |
 | 5y rate, cohorts 2015-2018                                                                                   |     0.2413 |  3887.0000 |
 | 5y rate, cohorts 2014-2018                                                                                   |     0.2325 |  4607.0000 |
 | 5y rate, cohorts 1995-2009                                                                                   |     0.1636 |  6981.0000 |
@@ -536,6 +538,21 @@ Primary population and outcome; tuned settings fixed across tiers. Pooled out-of
 | share of 5y first foundings at or before graduation, 2000s                                                   |     0.2470 |   842.0000 |
 | share of 5y first foundings at or before graduation, 2010s                                                   |     0.2907 |  1586.0000 |
 | share of 5y first foundings at or before graduation, 2014-2018                                               |     0.2923 |  1071.0000 |
+| share of 5y first foundings strictly before graduation, 1950s                                                |     0.0000 |     2.0000 |
+| share of 5y first foundings strictly before graduation, 1960s                                                |     0.0000 |    11.0000 |
+| share of 5y first foundings strictly before graduation, 1970s                                                |     0.1053 |    38.0000 |
+| share of 5y first foundings strictly before graduation, 1980s                                                |     0.0779 |   244.0000 |
+| share of 5y first foundings strictly before graduation, 1990s                                                |     0.0968 |   506.0000 |
+| share of 5y first foundings strictly before graduation, 2000s                                                |     0.1259 |   842.0000 |
+| share of 5y first foundings strictly before graduation, 2010s                                                |     0.1507 |  1586.0000 |
+| share of 5y first foundings strictly before graduation, 2014-2018                                            |     0.1569 |  1071.0000 |
+| 5y rate, cohorts 1995-1999                                                                                   |     0.1618 |  1854.0000 |
+| 5y rate, cohorts 2000-2004                                                                                   |     0.1550 |  2136.0000 |
+| 5y rate, cohorts 2005-2009                                                                                   |     0.1708 |  2991.0000 |
+| 5y rate, strictly after graduation, age at graduation quartile (16.999, 21.0]                                |     0.1136 |  4111.0000 |
+| 5y rate, strictly after graduation, age at graduation quartile (21.0, 22.0]                                  |     0.1359 |  5929.0000 |
+| 5y rate, strictly after graduation, age at graduation quartile (22.0, 23.0]                                  |     0.1637 |  3983.0000 |
+| 5y rate, strictly after graduation, age at graduation quartile (23.0, 60.0]                                  |     0.1702 |  2721.0000 |
 | positives founded before graduation year                                                                     |   417.0000 |   nan      |
 | positives founded in graduation year                                                                         |   423.0000 |   nan      |
 | founding years ending in 0 or 5, share (undergrad founders with a year)                                      |     0.2488 |  7583.0000 |
@@ -558,8 +575,15 @@ Primary population and outcome; tuned settings fixed across tiers. Pooled out-of
 | corr recalled vs today competencies, max                                                                     |     0.6661 |   nan      |
 | ever founded, 1980s undergraduate respondents                                                                |     0.6658 |  1191.0000 |
 | founded before or within 5 years, share of all undergrad alumni with >= 5y follow-up (no-year founders as 0) |     0.1840 | 17545.0000 |
+| undergraduate founders (all cohorts)                                                                         |  8470.0000 |   nan      |
 | undergraduate founders without a founding year                                                               |   887.0000 |   nan      |
 | undergraduate founders without a founding year, cohorts <= 2018                                              |   753.0000 |   nan      |
+| undergraduate respondents with a known graduation year                                                       | 21432.0000 |   nan      |
+| undergraduate respondents without a graduation year                                                          |   279.0000 |   nan      |
+| no-year founders among respondents with a graduation year                                                    |   869.0000 |   nan      |
+| time-to-event sample, pre-graduation founders as events at t = 0                                             | 20563.0000 |   nan      |
+| pre-graduation founders, all cohorts with a graduation year                                                  |   665.0000 |   nan      |
+| time-to-event sample, pre-graduation founders excluded                                                       | 19898.0000 |   nan      |
 | LR mean predicted probability, Gender=F                                                                      |     0.1462 |   nan      |
 | LR mean predicted probability, Gender=M                                                                      |     0.2243 |   nan      |
 | LR mean predicted probability, 1980s cohort                                                                  |     0.1603 |   nan      |
@@ -731,13 +755,13 @@ Primary outcome. 80/20 stratified split; 255 block combinations scored by 5-fold
 
 ### Holdout comparison
 
-| model                                                                                     |   holdout_auc |   diff_vs_full |   ci_low |   ci_high |
-|:------------------------------------------------------------------------------------------|--------------:|---------------:|---------:|----------:|
-| Full model, all 8 blocks (LR)                                                             |        0.6802 |         0.0000 |   0.0000 |    0.0000 |
-| Search winner: COHORT+PROGRAM+CAMPUS+GENDER+FAMILY_OCC+FAMILY_EDU+SCHOLARSHIP+ORIGIN (LR) |        0.6802 |         0.0000 |   0.0000 |    0.0000 |
-| Full + 5 ESA engineered features (LR)                                                     |        0.6806 |         0.0005 |  -0.0016 |    0.0028 |
-| Full, gradient boosting (interactions)                                                    |        0.6811 |         0.0012 |  -0.0078 |    0.0105 |
-| Full + engineered, gradient boosting                                                      |        0.6820 |         0.0021 |  -0.0080 |    0.0118 |
+| model                                                                                     |   holdout_auc |   diff_vs_full |   ci_low |   ci_high |   n_holdout |   n_dev |
+|:------------------------------------------------------------------------------------------|--------------:|---------------:|---------:|----------:|------------:|--------:|
+| Full model, all 8 blocks (LR)                                                             |        0.6802 |         0.0000 |   0.0000 |    0.0000 |        3359 |   13433 |
+| Search winner: COHORT+PROGRAM+CAMPUS+GENDER+FAMILY_OCC+FAMILY_EDU+SCHOLARSHIP+ORIGIN (LR) |        0.6802 |         0.0000 |   0.0000 |    0.0000 |        3359 |   13433 |
+| Full + 5 ESA engineered features (LR)                                                     |        0.6806 |         0.0005 |  -0.0016 |    0.0028 |        3359 |   13433 |
+| Full, gradient boosting (interactions)                                                    |        0.6811 |         0.0012 |  -0.0078 |    0.0105 |        3359 |   13433 |
+| Full + engineered, gradient boosting                                                      |        0.6820 |         0.0021 |  -0.0080 |    0.0118 |        3359 |   13433 |
 
 
 ### Single blocks (dev CV)

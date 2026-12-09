@@ -1,0 +1,246 @@
+idx,code,question_text,class,reason
+0,StartDate,Start Date,META,Qualtrics administrative field
+1,EndDate,End Date,META,Qualtrics administrative field
+2,Status,Response Type,META,Qualtrics administrative field
+3,IPAddress,IP Address,META,Qualtrics administrative field
+4,Progress,Progress,META,Qualtrics administrative field
+5,Duration (in seconds),Duration (in seconds),META,Qualtrics administrative field
+6,Finished,Finished,META,Qualtrics administrative field
+7,RecordedDate,Recorded Date,META,Qualtrics administrative field
+8,ResponseId,Response ID,META,Qualtrics administrative field
+9,Acceso,Acceso,META,Qualtrics administrative field
+10,ExternalReference,External Data Reference,META,Qualtrics administrative field
+11,Género,Género,PRE,Gender (institutional record)
+12,Campus,Campus,REDUNDANT,duplicate Campus column (identical to idx 13)
+13,Campus.1,Campus,PRE,Campus
+14,Programa,Programa,REDUNDANT,program code (dup of name)
+15,programa nombre,programa nombre,PRE,Program name
+16,Nivel,Nivel,REDUNDANT,level code
+17,nivel_descripción,nivel_descripción,PRE,Degree level
+18,escuela,escuela,PRE,School
+19,años de graduación,años de graduación,PRE,Graduation year
+20,Decada,Decada,REDUNDANT,Decade (derived from grad year)
+21,lustro,lustro,REDUNDANT,Lustro (derived)
+22,LocationLatitude,Location Latitude,META,Qualtrics administrative field
+23,LocationLongitude,Location Longitude,META,Qualtrics administrative field
+24,DistributionChannel,Distribution Channel,META,Qualtrics administrative field
+25,UserLanguage,User Language,META,Qualtrics administrative field
+26,Q1,You are: - Selected Choice,EXCLUDED_AMBIGUOUS,Q1 self-reported gender (dup of admin record)
+27,Q1_4_TEXT,You are: - I prefer describe myself like as: - Text,OPEN_TEXT,Q1_4_TEXT gender self-description
+28,Q1.1_1,How old are you?,PRE,Age at survey (exposure control)
+29,Q2,nationality,PRE,Nationality
+30,Q3,living country,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+31,Q3.1_1,In which state do you live?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+32,Q4,living country - before studies,PRE,Country before studies
+33,Q4.1_1,living state - before studies,PRE,State before studies
+34,Q5_1,Which is the education level of your parents? - Father,PRE,Father education
+35,Q5_2,Which is the education level of your parents? - Mother,PRE,Mother education
+36,Q5.1_1,Which of the following best describes the occupation of your father and mother when you began your studies at Tecnologico de Monterrey? - Father,PRE,Father occupation at enrollment
+37,Q5.1_2,Which of the following best describes the occupation of your father and mother when you began your studies at Tecnologico de Monterrey? - Mother,PRE,Mother occupation at enrollment
+38,Q6,"During your studies at Tecnologico de Monterrey, did you receive the support of any scholarship (scholarship is understood as economic resources, which you did ",PRE,Scholarship
+39,Q6.1_1,What percentage of support did you receive from the scholarship?,PRE,Scholarship percentage
+40,Q7,Have you completed postgraduate studies?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+41,Q8#1_1,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Study level - Program 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+42,Q8#1_2,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Study level - Program 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+43,Q8#1_3,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Study level - Program 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+44,Q8#2_1,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - University - Program 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+45,Q8#2_2,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - University - Program 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+46,Q8#2_3,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - University - Program 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+47,Q8.1#1_1,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Years in the program - Program 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+48,Q8.1#1_2,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Years in the program - Program 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+49,Q8.1#1_3,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Years in the program - Program 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+50,Q8.1#2_1,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Earned the title - Program 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+51,Q8.1#2_2,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Earned the title - Program 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+52,Q8.1#2_3,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - Earned the title - Program 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+53,Q8.1#3_1,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - In which year did you earn your degree? - Program 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+54,Q8.1#3_2,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - In which year did you earn your degree? - Program 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+55,Q8.1#3_3,"Por favor, háganos saber lo que estudió - CONTESTE TODAS LAS COLUMNAS HACIA LA DERECHA    - In which year did you earn your degree? - Program 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+56,Q9,Please select the option that best describes your current situation - Selected Choice,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+57,Q9_6_TEXT,"Please select the option that best describes your current situation - Not employed and not looking for employment, why? - Text",OPEN_TEXT,Q9_6_TEXT why not employed
+58,Q10_1,How many hours do you usually work per week?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+59,Q11#1_1,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Position - 1. Your first formal job after graduating from,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+60,Q11#1_2,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Position - 2. Current job position (If you are not curren,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+61,Q11#2_1,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Sector - 1. Your first formal job after graduating from p,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+62,Q11#2_2,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Sector - 2. Current job position (If you are not currentl,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+63,Q11.1#1_1,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Organization size - 1. Your first formal job after gradua,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+64,Q11.1#1_2,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Organization size - 2. Current job position (If you are n,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+65,Q11.1#2_1,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Initial year at the position - 1. Your first formal job a,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+66,Q11.1#2_2,Por favor conteste las siguientes preguntas de los puestos de trabajo que ha tenido.  Se entiende... - Initial year at the position - 2. Current job position (I,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+67,Q12#1_1_1,"salary - Gross monthly income (before taxes, numbers only) - 1. Your first formal job after graduating from professional level - (pesos per month)",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+68,Q12#1_2_1,"salary - Gross monthly income (before taxes, numbers only) - 2. Current job position (If you are not currently working, describe the las... - 2. Current job pos",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+69,Q13#1_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - Country - 1. Your first formal job after graduating from p",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+70,Q13#1_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - Country - 2. Current job position (If you are not currentl",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+71,Q13.1#1_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - State - 1. Your first formal job after graduating from pro",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+72,Q13.1#1_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas en que ha... - State - 2. Current job position (If you are not currently ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+73,Q14,"Taking into consideration all relevant aspects of your work experience provided by your current job, on a scale of 1 to 10, where 1 is Not satisfied and 10 is V",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+74,Q15,"Working brings different benefits in addition to a salary, such as personal development, learning, personal relationships, personal fulfillment, among others. B",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+75,Q16,"After your graduation, have you worked abroad during your professional career?",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+76,Q17,How many years have you worked abroad ?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+77,Q18_1_1,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - VP/ Deputy Director",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+78,Q18_2_1,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Chief Executive Officer (CEO)",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+79,Q18_3_1,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Director in some area of a company (Finance, Operations, Sales, Human Res",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+80,Q18_4_1,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Head of  a secretariat, institute, agency or social and/or public organiz",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+81,Q18_5_1,"En su trayectoria profesional, ¿ha ocupado alguno de los siguientes puestos? - Q18#1 - Elected office position (Congressman, Senator, Mayor, Governor, etc. )",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+82,Q18.1#1_1,¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - VP/ Deputy Director,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+83,Q18.1#1_2,¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Chief Executive Officer (CEO),POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+84,Q18.1#1_3,"¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Director in some area of a company (Finance, Operations, Sales, Human Re",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+85,Q18.1#1_4,"¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Head of  a secretariat, institute, agency or social and/or public organi",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+86,Q18.1#1_5,"¿Durante cuánto tiempo (años) lo ha ocupado los siguientes puestos? - How many years? - Elected office position (Congressman, Senator, Mayor , Governor, etc. )",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+87,Q19,"In your current job position, how many people report to you?",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+88,Q20,"In your current job, how often do you apply the knowledge, skills and/or technology tools specific to your LAST academic program studied at Tecnológico de Monte",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+89,Q21_1,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+90,Q21_2,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+91,Q21_3,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+92,Q21_4,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+93,Q21_5,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+94,Q21_6,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+95,Q21_7,"Rate each of these competencies according to your perception of your level of personal achievement, upon graduation from the last degree obtained at the Tecnoló",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+96,Q21.1_1,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+97,Q21.1_2,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+98,Q21.1_3,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+99,Q21.1_4,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+100,Q21.1_5,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+101,Q21.1_6,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+102,Q21.1_7,UP TODAY please rate each of these competencies according to your perceived level of personal achievement. Where 1= Lowest achievemnt anf 10=Highest achievement,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+103,Q22_2,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - My family has pushed me t",EXCLUDED_AMBIGUOUS,retrospective skill-development attribution at survey time (one option is post-grad work experience)
+104,Q22_3,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - I took courses or diploma",EXCLUDED_AMBIGUOUS,retrospective skill-development attribution at survey time (one option is post-grad work experience)
+105,Q22_4,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - I earned other academic d",EXCLUDED_AMBIGUOUS,retrospective skill-development attribution at survey time (one option is post-grad work experience)
+106,Q22_5,"What other factors may have contributed to the development of these skills, in addition to studying for a professional career?
+
+Maxi - Through work experience",EXCLUDED_AMBIGUOUS,retrospective skill-development attribution at survey time (one option is post-grad work experience)
+107,Q23,"Since graduating from Tecnológico de Monterrey, have you founded a company, either as part of the group of partners or as owner? By partner we mean those who co",TARGET_SOURCE,Q23: founded company since graduating -> is_entrepreneur
+108,Q24,How many companies have you founded?,ENTREP_DETAIL,conditional on outcome; descriptive only
+109,Q25,How many are still in operation (actives)?,ENTREP_DETAIL,conditional on outcome; descriptive only
+110,Q26,Did any of the companies you founded receive support from the Entrepreneurship Ecosystem: Entrepreneurial Program or the incubator program at Tecnologico de Mon,ENTREP_DETAIL,conditional on outcome; descriptive only
+111,Q27#1_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 1",ENTREP_DETAIL,conditional on outcome; descriptive only
+112,Q27#1_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 2",ENTREP_DETAIL,conditional on outcome; descriptive only
+113,Q27#1_3,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 3",ENTREP_DETAIL,conditional on outcome; descriptive only
+114,Q27#1_4,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 4",ENTREP_DETAIL,conditional on outcome; descriptive only
+115,Q27#1_5,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Sector - company 5",ENTREP_DETAIL,conditional on outcome; descriptive only
+116,Q27#2_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 1",ENTREP_DETAIL,conditional on outcome; descriptive only
+117,Q27#2_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 2",ENTREP_DETAIL,conditional on outcome; descriptive only
+118,Q27#2_3,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 3",ENTREP_DETAIL,conditional on outcome; descriptive only
+119,Q27#2_4,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 4",ENTREP_DETAIL,conditional on outcome; descriptive only
+120,Q27#2_5,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Foundation year - company 5",ENTREP_DETAIL,conditional on outcome; descriptive only
+121,Q27.1#1_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 1",ENTREP_DETAIL,conditional on outcome; descriptive only
+122,Q27.1#1_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 2",ENTREP_DETAIL,conditional on outcome; descriptive only
+123,Q27.1#1_3,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 3",ENTREP_DETAIL,conditional on outcome; descriptive only
+124,Q27.1#1_4,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 4",ENTREP_DETAIL,conditional on outcome; descriptive only
+125,Q27.1#1_5,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - # of years in operation - company 5",ENTREP_DETAIL,conditional on outcome; descriptive only
+126,Q27.1#2_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 1",ENTREP_DETAIL,conditional on outcome; descriptive only
+127,Q27.1#2_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 2",ENTREP_DETAIL,conditional on outcome; descriptive only
+128,Q27.1#2_3,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 3",ENTREP_DETAIL,conditional on outcome; descriptive only
+129,Q27.1#2_4,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 4",ENTREP_DETAIL,conditional on outcome; descriptive only
+130,Q27.1#2_5,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Number of employees in the last year - company 5",ENTREP_DETAIL,conditional on outcome; descriptive only
+131,Q27.1#3_1,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 1",ENTREP_DETAIL,conditional on outcome; descriptive only
+132,Q27.1#3_2,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 2",ENTREP_DETAIL,conditional on outcome; descriptive only
+133,Q27.1#3_3,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 3",ENTREP_DETAIL,conditional on outcome; descriptive only
+134,Q27.1#3_4,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 4",ENTREP_DETAIL,conditional on outcome; descriptive only
+135,Q27.1#3_5,"Por favor, nos puede proporcionar la siguiente información de las principales empresas que fundó,... - Country, where it is located - company 5",ENTREP_DETAIL,conditional on outcome; descriptive only
+136,Q28#1_1_1,Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 1 - Less th,ENTREP_DETAIL,conditional on outcome; descriptive only
+137,Q28#1_2_1,Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 2 - Less th,ENTREP_DETAIL,conditional on outcome; descriptive only
+138,Q28#1_3_1,Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 3 - Less th,ENTREP_DETAIL,conditional on outcome; descriptive only
+139,Q28#1_4_1,Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 4 - Less th,ENTREP_DETAIL,conditional on outcome; descriptive only
+140,Q28#1_5_1,Por favor conteste la siguiente pregunta sobre el ingreso por las ventas de las empresas que ha f... - last year sales  (in Mexican Pesos) - company 5 - Less th,ENTREP_DETAIL,conditional on outcome; descriptive only
+141,Q29,Have you participated as an Advisor in any Advisory Boards of a company?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+142,Q30,In how many Advisory Boards?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+143,Q31,"Since graduating from Tecnológico de Monterrey, have you founded a non-profit organization, as part of the founding group or main founder?",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+144,Q32,How many organizations have you founded?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+145,Q33,How many are still in operation (actives)?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+146,Q34#1_1,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+147,Q34#1_2,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+148,Q34#1_3,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+149,Q34#1_4,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 4",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+150,Q34#1_5,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Area - organization 5",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+151,Q34#2_1,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+152,Q34#2_2,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+153,Q34#2_3,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+154,Q34#2_4,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 4",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+155,Q34#2_5,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Foundation year - organization 5",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+156,Q35#1_1,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+157,Q35#1_2,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+158,Q35#1_3,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+159,Q35#1_4,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 4",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+160,Q35#1_5,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - # of years in operation - organization 5",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+161,Q35#2_1,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+162,Q35#2_2,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+163,Q35#2_3,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+164,Q35#2_4,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 4",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+165,Q35#2_5,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Number of employees in the last year - organization 5",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+166,Q35#3_1,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 1",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+167,Q35#3_2,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 2",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+168,Q35#3_3,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 3",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+169,Q35#3_4,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 4",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+170,Q35#3_5,"Por favor, nos puede proporcionar la siguiente información de las principales organizaciones soci... - Country - organization 5",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+171,Q36,Do you regularly donate money to social organizations?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+172,Q37,"How much money per year do you donate to social organizations? If you donate in another currency, please select an approximate amount in Mexican pesos..",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+173,Q38,"During the last year, have you done any volunteer work (unpaid) for social organizations?",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+174,Q39_1,Would you please share an estimate amount of how many hours per MONTH you donate to social organizations? - hours per month,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+175,Q40_1,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Books",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+176,Q40_2,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Book Chapters",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+177,Q40_3,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Articles in scientific journals",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+178,Q40_4,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Opinion articles, essay or professional ma",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+179,Q40_5,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Presentations in arbitrated research congr",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+180,Q40_6,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Innovations with intellectual or industria",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+181,Q40_7,"Since graduating from Tecnologico de Monterrey, have you authored or co-authored any of the following publications? - Innovations without intellectual or indust",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+182,Q40.1#1_1,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Books",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+183,Q40.1#1_2,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Book Chapters",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+184,Q40.1#1_3,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Articles in scientific journals",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+185,Q40.1#1_4,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Opinion articles, essay or professional magazi",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+186,Q40.1#1_5,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Presentations in arbitrated research congresse",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+187,Q40.1#1_6,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Innovations with intellectual or industrial pr",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+188,Q40.1#1_7,"Desde que se graduó  del Tec de Monterrey, ¿ha sido autor o co-autor de alguno de los siguientes... - How many? - Innovations without intellectual or industrial",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+189,Q41,"Do you have a researcher profile in any research network or bibliographic database (e.g. Scopus, ResearchGate, Google Scholar or ORCID)?",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+190,Q42_1,"Please rate each of the following statements using the appropiare scale: - In general, how happy or unhappy do you usually feel?
+ extremely unhappy:Where 1=Extr",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+191,Q42_2,"Please rate each of the following statements using the appropiare scale: - Overall, how satisfied are you with life as a whole these days??
+ Where 1 = Not satis",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+192,Q42_3,"Please rate each of the following statements using the appropiare scale: - IOverall, to what extent do you feel the things you do in your life are worthwhile? 
+",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+193,Q42_4,"Please rate each of the following statements using the appropiare scale: - In general, how would you rate your physical health?
+ Where 1 = Very poor physical he",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+194,Q42_5,"Please rate each of the following statements using the appropiare scale: - How would you rate your overall mental health?
+ Where 1= very poor mental health, 10=",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+195,Q42_6,"Please rate each of the following statements using the appropiare scale: - I always act to promote good in all circumstances, even in difficult and challenging ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+196,Q42_7,"Please rate each of the following statements using the appropiare scale: - I am always able to give up some happiness now for greater happiness later.
+ Where 1=",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+197,Q42_8,"Please rate each of the following statements using the appropiare scale: - I am content with my friendships and relationships.
+ Where 1 = strongly disagree, 10=",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+198,Q42_9,"Please rate each of the following statements using the appropiare scale: - My relationships are as satisfying as I would want them to be 
+ Where 1= strongly dis",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+199,Q42_10,"Please rate each of the following statements using the appropiare scale: - How often do you worry about being able to meet normal monthly living expenses?
+ Wher",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+200,Q42_11,"Please rate each of the following statements using the appropiare scale: - How often do you worry about safety, food, or housing?
+ Where 1= worry all the time, ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+201,Q42_12,"Please rate each of the following statements using the appropiare scale: - I understand my purpose in life 
+ Where 1 = strongly disagree, 10 = Strongly agree",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+202,Q43,"According to your professional experience, how do you consider the preparedness received at Tecnologico de Monterrey compared to the preparedness of graduates f",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+203,Q44_1,"Please rate on a scale of 0 to 10 the education you received at the Tecnologico de Monterrey, where 0 is Bad and 10 is Excellent - The education I received at T",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+204,Q45_1,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I trust Tec de Monterrey",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+205,Q45_2,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I feel committed to supporti",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+206,Q45_3,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - If I were to study again in ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+207,Q45_4,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I would recommend others to ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+208,Q45_5,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - Tec de Monterrey is always i",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+209,Q46#1_1,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - a. Is or was your sentimental partner",EXCLUDED_AMBIGUOUS,Q46a met romantic partner at Tec (status assessed post-grad)
+210,Q46#1_2,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - b. Is or was your partner in companies or organizations",EXCLUDED_AMBIGUOUS,Q46b met business partner at Tec (outcome-contaminated: partner implies founded)
+211,Q46#1_3,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - c. Is or was one of your main friends",EXCLUDED_AMBIGUOUS,Q46c met main friend at Tec (retrospective status)
+212,Q46#1_4,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - d. Made it easy for you to find good jobs",EXCLUDED_AMBIGUOUS,Q46d met job-facilitator at Tec (post-grad outcome)
+213,Q47_1,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - Climate change threatens my personal ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+214,Q47_2,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - Have a sustainable lifestyle and habi",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+215,Q47_3,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - My stay at the Tecnologico de Monterr",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+216,Q48,Do you directly contribute to protecting the environment and/or combating climate change?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+217,Q49_1,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Public policy design,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+218,Q49_6,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Through technological innovation/practi,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+219,Q49_7,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Through research,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+220,Q49_8,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Social work with communities,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+221,Q49_9,Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Awareness raising and dissemination of ,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+222,Q49_10,"Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Selected Choice - Other, which one?",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
+223,Q49_10_TEXT,"Select the mechanisms through which you protect the environment and/or help mitigate climate change: - Other, which one? - Text",OPEN_TEXT,Q49_10_TEXT other env mechanism
+224,Q50,How has Tecnológico de Monterrey contributed to your life?,OPEN_TEXT,Q50 how Tec contributed to your life
+225,Q51,"If you could indicate a single area of opportunity that the Tecnologico de Monterrey should focus on the next 5 years, which would you propose?",OPEN_TEXT,Q51 area of opportunity for Tec

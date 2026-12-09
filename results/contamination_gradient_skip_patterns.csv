@@ -1,0 +1,8 @@
+tier,n_items,share_rows_any_missing,roc_auc_pooled,delta_vs_T0,delta_lo,delta_hi
+T0_audited,0,,0.671279,,,
+T1a_Q21_at_grad,7,0.0,0.671279,0.0,0.0,0.0
+T1b_Q21_today,7,0.011553,0.669609,-0.001672,-0.00249,-0.000983
+T1c_Q46_network,4,0.009647,0.670791,-0.000495,-0.001349,0.000259
+T2a_career_trajectory,10,0.146022,0.679272,0.007962,0.004213,0.011744
+T2b_current_status,1,0.0,0.671279,0.0,0.0,0.0
+T3_structural,1,0.600405,0.929716,0.258352,0.248881,0.267743

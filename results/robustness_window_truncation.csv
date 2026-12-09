@@ -1,0 +1,17 @@
+definition,model,n,positives,base_rate,roc_auc,roc_auc_sd,roc_auc_pooled,ci_lo,ci_hi
+"H = 5, cohorts <= 2018 (primary)",LR,16792,3229,0.192294,0.670962,0.011292,0.671279,0.661133,0.681954
+"H = 5, cohorts <= 2018 (primary)",HGB,16792,3229,0.192294,0.66999,0.010703,0.669399,0.659065,0.67999
+"H = 5, cohorts <= 2017",LR,15754,2998,0.190301,0.671694,0.010633,0.671208,0.661131,0.681797
+"H = 5, cohorts <= 2017",HGB,15754,2998,0.190301,0.671829,0.008368,0.672096,0.661616,0.682691
+"H = 4, cohorts <= 2018",LR,16792,2811,0.167401,0.676837,0.006327,0.675477,0.66469,0.686324
+"H = 4, cohorts <= 2018",HGB,16792,2811,0.167401,0.675986,0.006081,0.673837,0.662948,0.684939
+"H = 4, cohorts <= 2019",LR,17963,3081,0.171519,0.677419,0.009323,0.677754,0.667353,0.687575
+"H = 4, cohorts <= 2019",HGB,17963,3081,0.171519,0.677443,0.007786,0.677308,0.666522,0.687315
+"share of positives with first founding in year +5, cohorts 2014-2018",,1071,99,0.092437,,,,,
+"share of positives with first founding in year +5, cohorts 2014-2017 (2018 cannot contribute: its year +5 is the survey year)",,840,99,0.117857,,,,,
+"share of positives with first founding in year +5, all primary cohorts",,3229,418,0.129452,,,,,
+"share of positives with first founding in year +5, cohort 2014",,133,10,0.075188,,,,,
+"share of positives with first founding in year +5, cohort 2015",,203,35,0.172414,,,,,
+"share of positives with first founding in year +5, cohort 2016",,218,16,0.073394,,,,,
+"share of positives with first founding in year +5, cohort 2017",,286,38,0.132867,,,,,
+"share of positives with first founding in year +5, cohort 2018",,231,0,0.0,,,,,

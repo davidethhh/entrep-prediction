@@ -1,6 +1,6 @@
-model,holdout_auc,diff_vs_full,ci_low,ci_high
-"Full model, all 8 blocks (LR)",0.6802,0.0,0.0,0.0
-Search winner: COHORT+PROGRAM+CAMPUS+GENDER+FAMILY_OCC+FAMILY_EDU+SCHOLARSHIP+ORIGIN (LR),0.6802,0.0,0.0,0.0
-Full + 5 ESA engineered features (LR),0.6806,0.0005,-0.0016,0.0028
-"Full, gradient boosting (interactions)",0.6811,0.0012,-0.0078,0.0105
-"Full + engineered, gradient boosting",0.682,0.0021,-0.008,0.0118
+model,holdout_auc,diff_vs_full,ci_low,ci_high,n_holdout,n_dev
+"Full model, all 8 blocks (LR)",0.6802,0.0,0.0,0.0,3359,13433
+Search winner: COHORT+PROGRAM+CAMPUS+GENDER+FAMILY_OCC+FAMILY_EDU+SCHOLARSHIP+ORIGIN (LR),0.6802,0.0,0.0,0.0,3359,13433
+Full + 5 ESA engineered features (LR),0.6806,0.0005,-0.0016,0.0028,3359,13433
+"Full, gradient boosting (interactions)",0.6811,0.0012,-0.0078,0.0105,3359,13433
+"Full + engineered, gradient boosting",0.682,0.0021,-0.008,0.0118,3359,13433

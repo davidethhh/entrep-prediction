@@ -1,0 +1,568 @@
+quoted_context	file	query	column	transform	note
+an AUC of 0.67 that stays within 0.65--0.68	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	abstract
+stricter timing lowers it to 0.63 and stricter definitions	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	abstract lower bound (strict target)
+stricter definitions of founding raise it to 0.70.	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	abstract upper bound (two or more companies)
+raise the AUC to 0.71 with recalled	contamination_gradient_undergrad_h5.csv	tier == 'T1a_Q21_at_grad' and model == 'LR'	roc_auc_pooled	r2	abstract
+and 0.78 with career history	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	roc_auc_pooled	r2	abstract
+of whom 19.2\% founded	rq1_table_undergrad_h5.csv	key == 'lr'	base_rate	pct1	abstract
+reaches an AUC of 0.67 and stays there	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	discussion 1
+did not improve on logistic regression (0.672, 95\% CI 0.662--0.683): a support	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r3	discussion 1
+(0.672, 95\% CI 0.662--0.683): a support	rq1_table_undergrad_h5.csv	key == 'lr'	ci_lo	r3	discussion 1
+0.662--0.683): a support vector machine, random forests	rq1_table_undergrad_h5.csv	key == 'lr'	ci_hi	r3	discussion 1
+the AUC is 0.672, 0.663, 0.660 and 0.654	robustness_windows.csv	window == '3 yrs' and sample.str.startswith('common') and model == 'full_LR'	roc_auc	r3	discussion 1 window 3
+0.672, 0.663, 0.660 and 0.654 at three	robustness_windows.csv	window == '5 yrs' and sample.str.startswith('common') and model == 'full_LR'	roc_auc	r3	discussion 1 window 5
+0.663, 0.660 and 0.654	robustness_windows.csv	window == '7 yrs' and sample.str.startswith('common') and model == 'full_LR'	roc_auc	r3	discussion 1 window 7
+0.660 and 0.654 at three	robustness_windows.csv	window == '10 yrs' and sample.str.startswith('common') and model == 'full_LR'	roc_auc	r3	discussion 1 window 10
+calibration slope 1.00	calibration_undergrad_h5.csv	model == 'Logistic regression'	slope	r2	discussion 1
+intercept $+0.004$)	calibration_undergrad_h5.csv	model == 'Logistic regression'	intercept	r3	discussion 1
+(40.2\% against 19.2\%)	rq1_table_undergrad_h5.csv	key == 'lr'	top10_precision	pct1	discussion 1
+against 19.2\%); what the model	rq1_table_undergrad_h5.csv	key == 'lr'	base_rate	pct1	discussion 1
+account for 48\% of the SHAP attribution	shap/variable_importance_lr.csv	variable in ['Gender','Father_Occupation_At_Enrollment','School']	share	sum_pct0	discussion 2
+(22\%, 14\% and 12\%)	shap/variable_importance_lr.csv	variable == 'Gender'	share	pct0	discussion 2
+14\% and 12\%) and almost	shap/variable_importance_lr.csv	variable == 'Father_Occupation_At_Enrollment'	share	pct0	discussion 2
+and 12\%) and almost the same	shap/variable_importance_lr.csv	variable == 'School'	share	pct0	discussion 2
+age at graduation next (6\% and 10\%)	shap/variable_importance_lr.csv	variable == 'Age_At_Graduation'	share	pct0	discussion 2
+(6\% and 10\%). The raw rates	shap/variable_importance_hgb.csv	variable == 'Age_At_Graduation'	share	pct0	discussion 2
+22.5\% of men found within five years	descriptives.csv	item == '5y rate, Gender=M'	value	pct1	discussion 2
+against 14.5\% of women	descriptives.csv	item == '5y rate, Gender=F'	value	pct1	discussion 2
+27.2\% of graduates whose father owned	descriptives.csv	item == '5y rate, father = Partner or owner of a company'	value	pct1	discussion 2
+against 13.3\% of those whose father	descriptives.csv	item == '5y rate, father = Employee of a company'	value	pct1	discussion 2
+31.6\% in architecture	descriptives.csv	item == '5y rate, school = Arquitectura, Arte y Diseño'	value	pct1	discussion 2
+20.9\% in business against	descriptives.csv	item == '5y rate, school = Negocios'	value	pct1	discussion 2
+16.7\% in engineering	descriptives.csv	item == '5y rate, school = Ingeniería y Ciencias'	value	pct1	discussion 2
+together hold under 7\% of the attribution	shap/variable_importance_lr.csv	variable in ['Mother_Education','Father_Education']	share	sum_pct0_ceil	discussion 2 (4.5+2.4 = 6.9 -> under 7)
+scholarship variables costs 0.004 AUC	shap/permutation_importance_lr.csv	variable == 'Scholarship'	perm_mean	r3	discussion 2
+29.7\% of graduates whose mother owned	descriptives.csv	item == '5y rate, mother = Partner or owner of a company'	value	pct1	discussion 2
+against 15.6\% of those whose mother	descriptives.csv	item == '5y rate, mother = Employee of a company'	value	pct1	discussion 2
+Founding rises from 14.3\% in the youngest quartile	descriptives.csv	item == '5y rate, age at graduation quartile (16.999, 21.0]'	value	pct1	discussion 2
+youngest quartile to 25.9\% in the oldest. Part	descriptives.csv	item == '5y rate, age at graduation quartile (23.0, 58.0]'	value	pct1	discussion 2
+graduation year (11.4\% to 17.0\%)	descriptives.csv	item == '5y rate, strictly after graduation, age at graduation quartile (16.999, 21.0]'	value	pct1	discussion 2
+(11.4\% to 17.0\%), so late entry	descriptives.csv	item.str.startswith('5y rate, strictly after graduation, age at graduation quartile (23.0')	value	pct1	discussion 2
+women and men (AUC 0.656	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	roc_auc	r3	discussion 3
+95\% CI 0.638--0.674	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	ci_lo	r3	discussion 3
+0.638--0.674, against	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	ci_hi	r3	discussion 3
+against 0.658, 0.645--0.671	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	roc_auc	r3	discussion 3
+0.658, 0.645--0.671)	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	ci_lo	r3	discussion 3
+0.645--0.671), and it stays	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	ci_hi	r3	discussion 3
+across schools (0.641 to 0.680)	subgroup_auc_undergrad_h5.csv	group == 'School'	roc_auc	min_r3	discussion 3
+(0.641 to 0.680) and campuses	subgroup_auc_undergrad_h5.csv	group == 'School'	roc_auc	max_r3	discussion 3
+campuses (0.623 to 0.688)	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	min_r3	discussion 3
+(0.623 to 0.688). What differs	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	max_r3	discussion 3
+probability is 0.146 for women	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	mean_predicted	r3	discussion 3
+and 0.224 for men	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	mean_predicted	r3	discussion 3
+the AUC rises to 0.682 (95\% CI 0.671--0.693)	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	roc_auc_pooled	r3	discussion 4
+(95\% CI 0.671--0.693); when	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	ci_lo	r3	discussion 4
+0.671--0.693); when it requires two	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	ci_hi	r3	discussion 4
+to 0.701 (0.688--0.713)	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r3	discussion 4
+0.701 (0.688--0.713); when	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	ci_lo	r3	discussion 4
+(0.688--0.713); when it requires positive	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	ci_hi	r3	discussion 4
+it stays at 0.666 (0.655--0.678)	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(b)')	roc_auc_pooled	r3	discussion 4
+0.666 (0.655--0.678), indistinguishable	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(b)')	ci_lo	r3	discussion 4
+(0.655--0.678), indistinguishable from the primary 0.671	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(b)')	ci_hi	r3	discussion 4
+indistinguishable from the primary 0.671	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('primary')	roc_auc_pooled	r3	discussion 4
+Dropping the 417 respondents	robustness_strict_target.csv	model == 'LR' and target.str.contains('primary')	founders_before_graduation	int	discussion 4
+lowers the AUC to 0.657	robustness_outcome_variants.csv	model == 'LR' and definition == 'excluding founders with first founding < graduation year'	roc_auc_pooled	r3	discussion 4
+removes the 423 founded in that year	robustness_strict_target.csv	model == 'LR' and target.str.contains('primary')	founders_in_graduation_year	int	discussion 4
+lowers it to 0.635 (0.623--0.646)	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r3	discussion 4
+0.635 (0.623--0.646) with a base rate	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	ci_lo	r3	discussion 4
+(0.623--0.646) with a base rate of 14.2\%	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	ci_hi	r3	discussion 4
+with a base rate of 14.2\%	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	base_rate	pct1	discussion 4
+6.5\% founded for the first time	hazard_by_year.csv	period_int == 1 and pregrad_founders == 'excluded'	hazard	pct1	discussion 5
+stays between 2\% and 4\%	hazard_by_year.csv	period_int >= 2 and period_int <= 20 and pregrad_founders == 'excluded'	hazard	min_pct0	discussion 5 (floor of 2.2%)
+between 2\% and 4\% for two decades	hazard_by_year.csv	period_int >= 2 and period_int <= 20 and pregrad_founders == 'excluded'	hazard	max_pct0	discussion 5 (ceiling of 3.5%)
+throughout: 7.7\% against 4.8\%	hazard_by_year_gender.csv	period_int == 1 and Gender == 'M'	hazard	pct1	discussion 5
+7.7\% against 4.8\% in the first interval	hazard_by_year_gender.csv	period_int == 1 and Gender == 'F'	hazard	pct1	discussion 5
+five-year classifier (AUC 0.662	robustness_tte.csv	model.str.startswith('discrete') and pregrad_founders == 'excluded'	auc_5y_oof	r3	discussion 5
+95\% CI 0.651--0.673, at five years	robustness_tte.csv	model.str.startswith('discrete') and pregrad_founders == 'excluded'	ci_lo	r3	discussion 5
+0.651--0.673, at five years; concordance 0.636	robustness_tte.csv	model.str.startswith('discrete') and pregrad_founders == 'excluded'	ci_hi	r3	discussion 5
+concordance 0.636), and a Cox	robustness_tte.csv	model.str.startswith('discrete') and pregrad_founders == 'excluded'	harrell_c_oof	r3	discussion 5
+a Cox model gives 0.660 (0.649--0.671)	robustness_tte.csv	model.str.startswith('Cox') and pregrad_founders == 'excluded'	auc_5y_oof	r3	discussion 5
+0.660 (0.649--0.671) with a concordance	robustness_tte.csv	model.str.startswith('Cox') and pregrad_founders == 'excluded'	ci_lo	r3	discussion 5
+(0.649--0.671) with a concordance of 0.632	robustness_tte.csv	model.str.startswith('Cox') and pregrad_founders == 'excluded'	ci_hi	r3	discussion 5
+with a concordance of 0.632.	robustness_tte.csv	model.str.startswith('Cox') and pregrad_founders == 'excluded'	harrell_c_oof	r3	discussion 5
+from 16.4\% for the 1995--2009 graduates	descriptives.csv	item == '5y rate, cohorts 1995-2009'	value	pct1	discussion 6
+to 24.1\% for those of 2015--2018	descriptives.csv	item == '5y rate, cohorts 2015-2018'	value	pct1	discussion 6
+the 2023 survey gives 18.4\% overall	base_rates_comparable.csv	population == 'undergrad' and no_year_founders == 'negative' and cohort == 'all cohorts'	rate	pct1	discussion 6
+we find 19.6\% where they report 24.0\%	base_rates_comparable.csv	population == 'undergrad' and no_year_founders == 'negative' and cohort.str.startswith('2010-2012')	rate	pct1	discussion 6
+the AUC lies between 0.648 and 0.679	subgroup_auc_undergrad_h5.csv	group == 'decade'	roc_auc	min_r3	discussion 6
+between 0.648 and 0.679, close to the overall 0.672	subgroup_auc_undergrad_h5.csv	group == 'decade'	roc_auc	max_r3	discussion 6
+close to the overall 0.672	subgroup_auc_undergrad_h5.csv	group == 'All'	roc_auc	r3	discussion 6
+under-predicted (mean predicted probability 0.160	subgroup_auc_undergrad_h5.csv	group == 'decade' and level == '1980s'	mean_predicted	r3	discussion 6
+under-predicted (mean predicted probability 0.160 against an observed 0.217)	subgroup_auc_undergrad_h5.csv	group == 'decade' and level == '1980s'	base_rate	r3	discussion 6
+recalled years later, add 0.044 (0.671 to 0.715)	contamination_gradient_undergrad_h5.csv	tier == 'T1a_Q21_at_grad' and model == 'LR'	delta_vs_T0	r3	discussion 7
+(0.671 to 0.715); the career trajectory	contamination_gradient_undergrad_h5.csv	tier == 'T1a_Q21_at_grad' and model == 'LR'	roc_auc_pooled	r3	discussion 7
+the career trajectory adds 0.112 (to 0.783)	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	delta_vs_T0	r3	discussion 7
+adds 0.112 (to 0.783); career and current	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	roc_auc_pooled	r3	discussion 7
+competencies together add 0.124 (to 0.795)	contamination_gradient_undergrad_h5.csv	tier == 'T2_T1b_combined' and model == 'LR'	delta_vs_T0	r3	discussion 7
+add 0.124 (to 0.795); and a single item	contamination_gradient_undergrad_h5.csv	tier == 'T2_T1b_combined' and model == 'LR'	roc_auc_pooled	r3	discussion 7
+takes the AUC to 0.932	contamination_gradient_undergrad_h5.csv	tier == 'T3_structural' and model == 'LR'	roc_auc_pooled	r3	discussion 7
+0.80 is what a retrospective survey	contamination_gradient_undergrad_h5.csv	tier == 'T2_T1b_combined' and model == 'LR'	roc_auc_pooled	r2	discussion 7 (0.795 -> 0.80)
+and 0.93 is what a leaky variable	contamination_gradient_undergrad_h5.csv	tier == 'T3_structural' and model == 'LR'	roc_auc_pooled	r2	discussion 7
+held-out AUC (0.680) was matched	feature_search/holdout_comparison.csv	model.str.startswith('Full model')	holdout_auc	r3	discussion 8
+changed it by 0.0005; switching	feature_search/holdout_comparison.csv	model.str.contains('engineered features', regex=False) and model.str.endswith('(LR)')	diff_vs_full	r4	discussion 8
+changed it by 0.001. Two interactions	feature_search/holdout_comparison.csv	model.str.contains('(interactions)', regex=False)	diff_vs_full	r3	discussion 8
+added 0.0001 (95\% CI $-0.0007$ to $0.0009$)	robustness_interactions.csv	model.str.startswith('LR +')	delta	r4	discussion 8
+$-0.0007$ to $0.0009$) when entered	robustness_interactions.csv	model.str.startswith('LR +')	ci_lo	r4abs	discussion 8
+to $0.0009$) when entered explicitly	robustness_interactions.csv	model.str.startswith('LR +')	ci_hi	r4	discussion 8
+the 753 founders without a founding year were handled	descriptives.csv	item == 'undergraduate founders without a founding year, cohorts <= 2018'	value	int	discussion 8
+(20 imputations, Rubin's rules), the AUC is 0.672 (0.661--0.683)	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	discussion 8
+the AUC is 0.672 (0.661--0.683), identical	robustness_multiple_imputation.csv	m == 20	ci_lo	r3	discussion 8
+(0.661--0.683), identical to the primary	robustness_multiple_imputation.csv	m == 20	ci_hi	r3	discussion 8
+fraction of missing information of 9.3\%	robustness_multiple_imputation.csv	m == 20	fmi	pct1	discussion 8
+usable record for 80\% of the primary sample	academic/academic_cv.csv	sample.str.contains('primary') and features.str.startswith('T0:') and model == 'LR'	gpa_observed_share	pct0	discussion 9
+changes the AUC by 0.002 (95\% CI $-0.000$ to $0.003$)	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	discussion 9
+(95\% CI $-0.000$ to $0.003$); on its own	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	discussion 9
+to $0.003$); on its own, GPA	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	discussion 9
+on its own, GPA reaches 0.545	academic/academic_cv.csv	sample.str.contains('primary') and features == 'GPA only'	roc_auc_pooled	r3	discussion 9
+founding falls from 23.7\% in the lowest GPA quintile	academic/academic_descriptives.csv	GPA_quintile == 'Q1 (lowest)'	rate_5y	pct1	discussion 9
+lowest GPA quintile to 15.0\% in the highest, and the odds	academic/academic_descriptives.csv	GPA_quintile == 'Q5 (highest)'	rate_5y	pct1	discussion 9
+standard deviation of GPA is 0.85 (0.81--0.90)	academic/academic_logit_or.csv	index == 'GPA_z'	OR	r2	discussion 9
+GPA is 0.85 (0.81--0.90) after adjustment	academic/academic_logit_or.csv	index == 'GPA_z'	ci_lo	r2	discussion 9
+(0.81--0.90) after adjustment for cohort	academic/academic_logit_or.csv	index == 'GPA_z'	ci_hi	r2	discussion 9
+(adjusted odds ratio 1.04, 0.93--1.17)	academic/academic_logit_or.csv	index == 'AnyFail'	OR	r2	discussion 9
+odds ratio 1.04, 0.93--1.17). This agrees	academic/academic_logit_or.csv	index == 'AnyFail'	ci_lo	r2	discussion 9
+1.04, 0.93--1.17). This agrees with	academic/academic_logit_or.csv	index == 'AnyFail'	ci_hi	r2	discussion 9
+99.5\% of graduates from 2000 onward have a usable GPA	academic/academic_coverage.csv	item == 'GPA observed share, cohorts >= 2000'	value	pct1	discussion 9
+against 3\% of those who graduated before 1990	academic/academic_coverage.csv	item == 'GPA observed share, cohorts < 1990'	value	pct0	discussion 9
+give the same or higher discrimination (0.682 and 0.701)	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	roc_auc_pooled	r3	limitations
+(0.682 and 0.701); the same background	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r3	limitations
+(Cram\'er's $V$ 0.001, 0.030 and 0.055)	representativeness_summary.csv	dimension == 'gender'	cramers_v	r3	limitations
+$V$ 0.001, 0.030 and 0.055), with the largest	representativeness_summary.csv	dimension == 'campus'	cramers_v	r3	limitations
+0.030 and 0.055), with the largest difference	representativeness_summary.csv	dimension == 'school'	cramers_v	r3	limitations
+by graduation decade (0.110)	representativeness_summary.csv	dimension.str.contains('decade')	cramers_v	r3	limitations
+end in 0 or 5 (24.9\%, against 20.5	founding_year_heaping.csv	subset.str.startswith('all')	share_ending_0_or_5	pct1	limitations
+rated today (0.50 to 0.67)	descriptives.csv	item.str.startswith('corr recalled vs today competency')	value	min_r2	limitations
+(0.50 to 0.67) shows how much	descriptives.csv	item.str.startswith('corr recalled vs today competency')	value	max_r2	limitations
+Counting them as non-founders gives an AUC of 0.662	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('negative')	roc_auc_pooled	r3	limitations
+imputing their founding years twenty times gives 0.672	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	limitations
+lowers the AUC to 0.635 and weakens	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r3	limitations
+age at graduation (11.4\% to 17.0\% across quartiles)	descriptives.csv	item == '5y rate, strictly after graduation, age at graduation quartile (16.999, 21.0]'	value	pct1	limitations
+(11.4\% to 17.0\% across quartiles)	descriptives.csv	item.str.startswith('5y rate, strictly after graduation, age at graduation quartile (23.0')	value	pct1	limitations
+(99.5\% from 2000 onward, 3\% before 1990)	academic/academic_coverage.csv	item == 'GPA observed share, cohorts >= 2000'	value	pct1	limitations
+3\% before 1990), so their null result	academic/academic_coverage.csv	item == 'GPA observed share, cohorts < 1990'	value	pct0	limitations
+between 2.4\% and 4.2\% against	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'M'	hazard	min_pct1	discussion 5
+and 4.2\% against 1.5\%	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'M'	hazard	max_pct1	discussion 5
+against 1.5\% to 2.6\% in the following	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'F'	hazard	min_pct1	discussion 5
+to 2.6\% in the following years	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'F'	hazard	max_pct1	discussion 5
+after the graduation year gives 0.63, and stricter definitions	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	conclusion lower bound
+and stricter definitions of founding up to 0.70.	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	conclusion upper bound
+prediction of founding within five years reaches an AUC of 0.67 and stays there. We use	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	discussion 1 opening
+computes from its own survey (0.78 to 0.93 in our gradient)	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	roc_auc_pooled	r2	implications lower
+own survey (0.78 to 0.93 in our gradient) describe	contamination_gradient_undergrad_h5.csv	tier == 'T3_structural' and model == 'LR'	roc_auc_pooled	r2	implications upper
+prediction reaches a moderate ceiling: an AUC of about 0.67, where	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	intro contributions
+it stays between 0.63 and 0.70 across follow-up windows	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	intro lower
+stays between 0.63 and 0.70 across follow-up windows, outcome	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	intro upper
+undergraduate alumni ($n = 16,792$; base rate 19.2\%)	rq1_table_undergrad_h5.csv	key == 'lr'	n	int	results P0 n
+16,792$; base rate 19.2\%)	rq1_table_undergrad_h5.csv	key == 'lr'	base_rate	pct1	results P0 base rate
+baseline reaches AUC $= 0.541$ on the primary sample	rq1_table_undergrad_h5.csv	key == 'exposure_only'	roc_auc_pooled	r3	results P0 baseline
+(0.555 with five-year cohort dummies	robustness_windows.csv	window == '5 yrs' and sample == 'own sample' and model == 'cohort_5yr_dummies'	roc_auc	r3	results P0 (fold mean)
+0.554 with a spline)	robustness_windows.csv	window == '5 yrs' and sample == 'own sample' and model == 'grad_year_spline'	roc_auc	r3	results P0 (fold mean)
+logistic regression (0.672, 95\% CI 0.662--0.683), random forest	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r3	results P0
+(0.672, 95\% CI 0.662--0.683), random forest and gradient	rq1_table_undergrad_h5.csv	key == 'lr'	ci_lo	r3	results P0
+95\% CI 0.662--0.683), random forest and gradient boosting	rq1_table_undergrad_h5.csv	key == 'lr'	ci_hi	r3	results P0
+against logistic regression $-$0.002 [$-$0.006, 0.003] and	rq1_table_undergrad_h5.csv	key == 'rf'	delta_vs_lr	r3abs	results P0 rf delta
+logistic regression $-$0.002 [$-$0.006, 0.003] and $-$0.003	rq1_table_undergrad_h5.csv	key == 'rf'	delta_lo	r3abs	results P0
+regression $-$0.002 [$-$0.006, 0.003] and $-$0.003 [$-$0.008	rq1_table_undergrad_h5.csv	key == 'rf'	delta_hi	r3	results P0
+[$-$0.006, 0.003] and $-$0.003 [$-$0.008, 0.002]); the SVM matches it	rq1_table_undergrad_h5.csv	key == 'hgb'	delta_vs_lr	r3abs	results P0 hgb delta
+0.003] and $-$0.003 [$-$0.008, 0.002]); the SVM matches	rq1_table_undergrad_h5.csv	key == 'hgb'	delta_lo	r3abs	results P0
+and $-$0.003 [$-$0.008, 0.002]); the SVM	rq1_table_undergrad_h5.csv	key == 'hgb'	delta_hi	r3	results P0
+the MLP is 0.009 lower (nominal 95\% interval excluding zero)	rq1_table_undergrad_h5.csv	key == 'mlp'	delta_vs_lr	r3abs	results P0
+the SVM matches it (+0.000 [$-$0.003, 0.003])	rq1_table_undergrad_h5.csv	key == 'svm'	delta_vs_lr	r3abs	results P0
+matches it (+0.000 [$-$0.003, 0.003]) and the MLP	rq1_table_undergrad_h5.csv	key == 'svm'	delta_lo	r3abs	results P0
+(+0.000 [$-$0.003, 0.003]) and the MLP is 0.009 lower	rq1_table_undergrad_h5.csv	key == 'svm'	delta_hi	r3	results P0
+highest predicted probability under logistic regression, 40.2\% founded	rq1_table_undergrad_h5.csv	key == 'lr'	top10_precision	pct1	results P1
+40.2\% founded a company within five years, compared with 19.2\% in the population	rq1_table_undergrad_h5.csv	key == 'lr'	base_rate	pct1	results P1
+in the population (lift $= 2.09$)	rq1_table_undergrad_h5.csv	key == 'lr'	top10_lift	r2	results P1
+on the base rate (Brier $0.146$ versus $0.155$	rq1_table_undergrad_h5.csv	key == 'lr'	brier	r3	results P1
+(Brier $0.146$ versus $0.155$; Brier skill	rq1_table_undergrad_h5.csv	key == 'lr'	brier_base	r3	results P1
+Brier skill score 6.2\%), but they	rq1_table_undergrad_h5.csv	key == 'lr'	brier_skill	pct1	results P1
+well calibrated (slope 1.00, intercept +0.004	calibration_undergrad_h5.csv	model == 'Logistic regression'	slope	r2	results P1
+(slope 1.00, intercept +0.004; Table~	calibration_undergrad_h5.csv	model == 'Logistic regression'	intercept	r3	results P1
+AUC 0.656 [0.638, 0.674] for women and 0.658	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	roc_auc	r3	results P1
+0.656 [0.638, 0.674] for women and	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	ci_lo	r3	results P1
+[0.638, 0.674] for women and 0.658 [0.645	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	ci_hi	r3	results P1
+for women and 0.658 [0.645, 0.671] for men	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	roc_auc	r3	results P1
+women and 0.658 [0.645, 0.671] for men, 0.64	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	ci_lo	r3	results P1
+0.658 [0.645, 0.671] for men, 0.64--0.68 across schools	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	ci_hi	r3	results P1
+for men, 0.64--0.68 across schools and 0.62	subgroup_auc_undergrad_h5.csv	group == 'School'	roc_auc	min_r2	results P1
+men, 0.64--0.68 across schools and 0.62--0.69	subgroup_auc_undergrad_h5.csv	group == 'School'	roc_auc	max_r2	results P1
+0.64--0.68 across schools and 0.62--0.69 across campuses	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	min_r2	results P1
+across schools and 0.62--0.69 across campuses, where	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	max_r2	results P1
+reproduce the observed gaps (women 0.146 vs men 0.224)	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'F'	mean_predicted	r3	results P1
+(women 0.146 vs men 0.224), and the model	subgroup_auc_undergrad_h5.csv	group == 'Gender' and level == 'M'	mean_predicted	r3	results P1
+under-predicts for the 1980s cohort (0.160 vs 0.217 observed)	subgroup_auc_undergrad_h5.csv	group == 'decade' and level == '1980s'	mean_predicted	r3	results P1
+1980s cohort (0.160 vs 0.217 observed), the most	subgroup_auc_undergrad_h5.csv	group == 'decade' and level == '1980s'	base_rate	r3	results P1
+The ten-year window yields a slightly lower AUC ($0.653$)	rq1_table_undergrad_h10.csv	key == 'lr'	roc_auc_pooled	r3	results P2
+The ever-founded outcome reaches $0.721$	rq1_table_undergrad_hever.csv	key == 'lr'	roc_auc_pooled	r3	results P2
+graduation year alone already attains $0.663$ on that outcome	rq1_table_undergrad_hever.csv	key == 'exposure_only'	roc_auc_pooled	r3	results P2
+all degree levels leaves performance essentially unchanged ($0.661$)	rq1_table_all_h5.csv	key == 'lr'	roc_auc_pooled	r3	results P2
+within five years), logistic regression reaches 0.634 [0.622, 0.647] and gradient	rq1_table_undergrad_h5strict.csv	key == 'lr'	roc_auc_pooled	r3	results P2
+logistic regression reaches 0.634 [0.622, 0.647] and	rq1_table_undergrad_h5strict.csv	key == 'lr'	ci_lo	r3	results P2
+reaches 0.634 [0.622, 0.647] and gradient boosting 0.637	rq1_table_undergrad_h5strict.csv	key == 'lr'	ci_hi	r3	results P2
+and gradient boosting 0.637 [0.625, 0.650]; the fixed	rq1_table_undergrad_h5strict.csv	key == 'hgb'	roc_auc_pooled	r3	results P2
+gradient boosting 0.637 [0.625, 0.650]; the	rq1_table_undergrad_h5strict.csv	key == 'hgb'	ci_lo	r3	results P2
+boosting 0.637 [0.625, 0.650]; the fixed-setting	rq1_table_undergrad_h5strict.csv	key == 'hgb'	ci_hi	r3	results P2
+gender (22.3\% / 21.8\%), father's occupation	shap/variable_importance_lr.csv	variable == 'Gender'	share	pct1	results P3
+(22.3\% / 21.8\%), father's occupation at enrollment	shap/variable_importance_hgb.csv	variable == 'Gender'	share	pct1	results P3
+father's occupation at enrollment (14.1\% / 14.7\%) and school	shap/variable_importance_lr.csv	variable == 'Father_Occupation_At_Enrollment'	share	pct1	results P3
+(14.1\% / 14.7\%) and school (11.6	shap/variable_importance_hgb.csv	variable == 'Father_Occupation_At_Enrollment'	share	pct1	results P3
+and school (11.6\% / 11.8\%), which together	shap/variable_importance_lr.csv	variable == 'School'	share	pct1	results P3
+school (11.6\% / 11.8\%), which together account	shap/variable_importance_hgb.csv	variable == 'School'	share	pct1	results P3
+the same order (AUC drops 0.047, 0.030 and 0.016)	shap/permutation_importance_lr.csv	variable == 'Gender'	perm_mean	r3	results P3
+(AUC drops 0.047, 0.030 and 0.016). Age	shap/permutation_importance_lr.csv	variable == 'Father_Occupation_At_Enrollment'	perm_mean	r3	results P3
+drops 0.047, 0.030 and 0.016). Age at	shap/permutation_importance_lr.csv	variable == 'School'	perm_mean	r3	results P3
+Age at graduation (6.3\% / 9.7\%) and graduation year	shap/variable_importance_lr.csv	variable == 'Age_At_Graduation'	share	pct1	results P3
+(6.3\% / 9.7\%) and graduation year (3.8	shap/variable_importance_hgb.csv	variable == 'Age_At_Graduation'	share	pct1	results P3
+graduation year (3.8\% / 10.7\%) follow under	shap/variable_importance_lr.csv	variable == 'Graduation_Year'	share	pct1	results P3
+(3.8\% / 10.7\%) follow under gradient boosting	shap/variable_importance_hgb.csv	variable == 'Graduation_Year'	share	pct1	results P3
+higher rate than women (22.5\% versus 14.5\%)	descriptives.csv	item == '5y rate, Gender=M'	value	pct1	results P4
+(22.5\% versus 14.5\%). Alumni whose father	descriptives.csv	item == '5y rate, Gender=F'	value	pct1	results P4
+co-owned a company at enrollment founded at 27.2\%	descriptives.csv	item == '5y rate, father = Partner or owner of a company'	value	pct1	results P4
+compared with 13.3\% when the father was a company employee	descriptives.csv	item == '5y rate, father = Employee of a company'	value	pct1	results P4
+mothers who owned a company (29.7\% versus 15.6\%)	descriptives.csv	item == '5y rate, mother = Partner or owner of a company'	value	pct1	results P4
+(29.7\% versus 15.6\%). By school	descriptives.csv	item == '5y rate, mother = Employee of a company'	value	pct1	results P4
+Art and Design had the highest rate (31.6\%)	descriptives.csv	item == '5y rate, school = Arquitectura, Arte y Diseño'	value	pct1	results P4
+followed by Business (20.9\%)	descriptives.csv	item == '5y rate, school = Negocios'	value	pct1	results P4
+Engineering and Sciences lower (16.7\%)	descriptives.csv	item == '5y rate, school = Ingeniería y Ciencias'	value	pct1	results P4
+from 22.2\% among alumni with no scholarship	descriptives.csv	item == '5y rate, scholarship 0%'	value	pct1	results P4
+to 16.5\% among those with 50\% or more	descriptives.csv	item == '5y rate, scholarship >= 50%'	value	pct1	results P4
+from 14.3\% in the youngest quartile (17--21)	descriptives.csv	item == '5y rate, age at graduation quartile (16.999, 21.0]'	value	pct1	results P4
+to 25.9\% in the oldest (23 and above)	descriptives.csv	item == '5y rate, age at graduation quartile (23.0, 58.0]'	value	pct1	results P4
+The 2015--2018 cohorts founded within the window at 24.1\%	descriptives.csv	item == '5y rate, cohorts 2015-2018'	value	pct1	results P4
+against 15.5--17.1\% for the 1995--2009 cohorts	descriptives.csv	item == '5y rate, cohorts 2000-2004'	value	pct1	results P4 (lowest 5-yr block)
+15.5--17.1\% for the 1995--2009 cohorts, and	descriptives.csv	item == '5y rate, cohorts 2005-2009'	value	pct1	results P4 (highest 5-yr block)
+do not improve discrimination ($+0.0001$ AUC [$-0.0007$, $0.0009$]	robustness_interactions.csv	model.str.startswith('LR +')	delta	r4	results P4
+($+0.0001$ AUC [$-0.0007$, $0.0009$]; Table	robustness_interactions.csv	model.str.startswith('LR +')	ci_lo	r4abs	results P4
+AUC [$-0.0007$, $0.0009$]; Table	robustness_interactions.csv	model.str.startswith('LR +')	ci_hi	r4	results P4
+logistic regression moves from 0.671 [0.661, 0.682] to 0.673	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.startswith('T0:')	roc_auc	r3	results P5
+moves from 0.671 [0.661, 0.682] to 0.673 [0.663	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.startswith('T0:')	ci_lo	r3	results P5
+from 0.671 [0.661, 0.682] to 0.673 [0.663, 0.684]	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.startswith('T0:')	ci_hi	r3	results P5
+[0.661, 0.682] to 0.673 [0.663, 0.684] ($+0.002$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	roc_auc	r3	results P5
+0.682] to 0.673 [0.663, 0.684] ($+0.002$ [$-0.000$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	ci_lo	r3	results P5
+to 0.673 [0.663, 0.684] ($+0.002$ [$-0.000$, $0.003$])	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	ci_hi	r3	results P5
+0.673 [0.663, 0.684] ($+0.002$ [$-0.000$, $0.003$]) and gradient	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+[0.663, 0.684] ($+0.002$ [$-0.000$, $0.003$]) and gradient boosting	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	results P5
+($+0.002$ [$-0.000$, $0.003$]) and gradient boosting from 0.669	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
+and gradient boosting from 0.669 to 0.671 ($+0.002$ [$-0.001$, $0.005$])	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.startswith('T0:')	roc_auc	r3	results P5
+gradient boosting from 0.669 to 0.671 ($+0.002$ [$-0.001$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	roc_auc	r3	results P5
+from 0.669 to 0.671 ($+0.002$ [$-0.001$, $0.005$]). The result	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+0.671 ($+0.002$ [$-0.001$, $0.005$]). The result is	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	delta_lo	r3abs	results P5
+($+0.002$ [$-0.001$, $0.005$]). The result is the same	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	delta_hi	r3	results P5
+the same on the 10-year window ($+0.001$)	academic/academic_bootstrap.csv	sample.str.contains('10 yrs') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+restricted to the 13,491 respondents with an observed GPA	academic/academic_cv.csv	sample.str.contains('observed') and model == 'LR' and features == 'T0 + GPA + failed units'	n	int	results P5
+respondents with an observed GPA ($+0.002$ [$-0.000$, $0.004$])	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+with an observed GPA ($+0.002$ [$-0.000$, $0.004$]). Only	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	results P5
+observed GPA ($+0.002$ [$-0.000$, $0.004$]). Only the	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
+gains that exclude zero ($+0.004$ [$0.002$, $0.005$] for logistic	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+exclude zero ($+0.004$ [$0.002$, $0.005$] for logistic regression	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'LR' and features.str.contains('failed')	delta_lo	r3	results P5
+($+0.004$ [$0.002$, $0.005$] for logistic regression, $+0.002$	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
+for logistic regression, $+0.002$ [$0.001$, $0.004$] for gradient	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'HGB' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+$+0.002$ [$0.001$, $0.004$] for gradient boosting)	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'HGB' and features.str.contains('failed')	delta_lo	r3	results P5
+[$0.001$, $0.004$] for gradient boosting), and GPA	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'HGB' and features.str.contains('failed')	delta_hi	r3	results P5
+GPA on its own reaches 0.647 there against 0.545	academic/academic_cv.csv	sample.str.contains('ever') and features == 'GPA only'	roc_auc_pooled	r3	results P5
+reaches 0.647 there against 0.545 on the primary outcome	academic/academic_cv.csv	sample.str.contains('primary') and features == 'GPA only'	roc_auc_pooled	r3	results P5
+across cohorts ($r = 0.29$ with graduation year)	academic/academic_coverage.csv	item.str.startswith('corr(GPA')	value	r2	results P5
+GPA receives 5.7\% (logistic regression) and 5.6\%	academic/academic_shap_share.csv	index == 'GPA'	shap_share_lr	pct1	results P5
+(logistic regression) and 5.6\% (gradient boosting) of total	academic/academic_shap_share.csv	index == 'GPA'	shap_share_hgb	pct1	results P5
+and failed units 3.0\% and 1.4\%; permuting	academic/academic_shap_share.csv	index == 'Failed_Units'	shap_share_lr	pct1	results P5
+failed units 3.0\% and 1.4\%; permuting GPA	academic/academic_shap_share.csv	index == 'Failed_Units'	shap_share_hgb	pct1	results P5
+permuting GPA lowers out-of-fold AUC by $0.005 \pm 0.002$	academic/academic_shap_share.csv	index == 'GPA'	perm_delta_auc_lr	r3	results P5
+lowers out-of-fold AUC by $0.005 \pm 0.002$ and permuting	academic/academic_shap_share.csv	index == 'GPA'	perm_delta_auc_lr_sd	r3	results P5
+permuting failed units by $0.001 \pm 0.001$, both	academic/academic_shap_share.csv	index == 'Failed_Units'	perm_delta_auc_lr	r3	results P5
+failed units by $0.001 \pm 0.001$, both below	academic/academic_shap_share.csv	index == 'Failed_Units'	perm_delta_auc_lr_sd	r3	results P5
+rate falls from 23.7\% in the lowest GPA quintile (mean 80.7)	academic/academic_descriptives.csv	GPA_quintile == 'Q1 (lowest)'	rate_5y	pct1	results P6
+in the lowest GPA quintile (mean 80.7) to 15.0	academic/academic_descriptives.csv	GPA_quintile == 'Q1 (lowest)'	gpa_mean	r1	results P6
+(mean 80.7) to 15.0\% in the highest (mean 93.9)	academic/academic_descriptives.csv	GPA_quintile == 'Q5 (highest)'	rate_5y	pct1	results P6
+to 15.0\% in the highest (mean 93.9), and the odds	academic/academic_descriptives.csv	GPA_quintile == 'Q5 (highest)'	gpa_mean	r1	results P6
+of GPA (4.7 points) is 0.84 [0.80, 0.87] unadjusted	academic/academic_logit_or.csv	index == 'GPA_z (unadjusted)'	OR	r2	results P6
+(4.7 points) is 0.84 [0.80, 0.87] unadjusted and	academic/academic_logit_or.csv	index == 'GPA_z (unadjusted)'	ci_lo	r2	results P6
+is 0.84 [0.80, 0.87] unadjusted and 0.85	academic/academic_logit_or.csv	index == 'GPA_z (unadjusted)'	ci_hi	r2	results P6
+unadjusted and 0.85 [0.81, 0.90] after adjusting	academic/academic_logit_or.csv	index == 'GPA_z'	OR	r2	results P6
+and 0.85 [0.81, 0.90] after adjusting for graduation	academic/academic_logit_or.csv	index == 'GPA_z'	ci_lo	r2	results P6
+0.85 [0.81, 0.90] after adjusting for graduation year	academic/academic_logit_or.csv	index == 'GPA_z'	ci_hi	r2	results P6
+at least one failed unit founded at 23.9\% against 18.0\%	academic/academic_descriptives.csv	GPA_quintile == '>= 1 failed unit'	rate_5y	pct1	results P6
+founded at 23.9\% against 18.0\%, but the adjusted	academic/academic_descriptives.csv	GPA_quintile == 'no failed unit'	rate_5y	pct1	results P6
+but the adjusted odds ratio is 1.04 [0.93, 1.17]: the raw	academic/academic_logit_or.csv	index == 'AnyFail'	OR	r2	results P6
+adjusted odds ratio is 1.04 [0.93, 1.17]: the raw difference	academic/academic_logit_or.csv	index == 'AnyFail'	ci_lo	r2	results P6
+odds ratio is 1.04 [0.93, 1.17]: the raw difference is	academic/academic_logit_or.csv	index == 'AnyFail'	ci_hi	r2	results P6
+adds about 0.01 AUC ($+0.011$, fold mean)	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier in ['T0_audited', 'T1d_Q50_narrative']	roc_auc	diff_r3	results P7 (fold-mean difference)
+once outcome vocabulary is removed ($+0.006$)	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier in ['T0_audited', 'T1d_Q50_narrative_stripped']	roc_auc	diff_r3	results P7
+recalled as of graduation add $+0.044$ [0.037, 0.050]	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T1a_Q21_at_grad'	delta_vs_T0	r3	results P7
+add $+0.044$ [0.037, 0.050]; competencies	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T1a_Q21_at_grad'	delta_lo	r3	results P7
+[0.037, 0.050]; competencies rated today	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T1a_Q21_at_grad'	delta_hi	r3	results P7
+add a similar amount (AUC 0.71 to 0.72)	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T1b_Q21_today'	roc_auc_pooled	r2	results P7
+(AUC 0.71 to 0.72). The recalled	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T1c_Q46_network'	roc_auc_pooled	r2	results P7
+correlate only $r = 0.50$ to $0.67$ with today's	descriptives.csv	item == 'corr recalled vs today competencies, min'	value	r2	results P7
+$r = 0.50$ to $0.67$ with today's ratings	descriptives.csv	item == 'corr recalled vs today competencies, max'	value	r2	results P7
+current employment status (T2a: 0.783, $+0.112$ [0.102, 0.121])	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T2a_career_trajectory'	roc_auc_pooled	r3	results P7
+(T2a: 0.783, $+0.112$ [0.102, 0.121]); the question	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T2a_career_trajectory'	delta_vs_T0	r3	results P7
+$+0.112$ [0.102, 0.121]); the question on	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T2a_career_trajectory'	delta_lo	r3	results P7
+[0.102, 0.121]); the question on current	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T2a_career_trajectory'	delta_hi	r3	results P7
+or owner of a company'', reaches 0.752	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T2b_current_status'	roc_auc_pooled	r3	results P7
+and the two together reach 0.790	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T2_career'	roc_auc_pooled	r3	results P7
+asked only of founders produces AUC 0.93 to 0.94 by construction	contamination_gradient_undergrad_h5.csv	model == 'LR' and tier == 'T3_structural'	roc_auc_pooled	r2	results P7
+produces AUC 0.93 to 0.94 by construction and	contamination_gradient_undergrad_h5.csv	model == 'HGB' and tier == 'T3_structural'	roc_auc_pooled	r2	results P7
+logistic regression ranges from 0.648 to 0.679 for the primary	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r3	results P8
+ranges from 0.648 to 0.679 for the primary target	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	max_r3	results P8
+for the primary target and 0.61 to 0.66 for the strict	robustness_strict_within_decade.csv	target.str.startswith('strictly') and model == 'LR' and decade != 'all'	roc_auc	min_r2	results P8
+target and 0.61 to 0.66 for the strict target	robustness_strict_within_decade.csv	target.str.startswith('strictly') and model == 'LR' and decade != 'all'	roc_auc	max_r2	results P8
+founded before graduating gives 0.657 [0.646, 0.668]	robustness_outcome_variants.csv	model == 'LR' and definition == 'excluding founders with first founding < graduation year'	roc_auc_pooled	r3	results P8
+before graduating gives 0.657 [0.646, 0.668]; the strict	robustness_outcome_variants.csv	model == 'LR' and definition == 'excluding founders with first founding < graduation year'	ci_lo	r3	results P8
+gives 0.657 [0.646, 0.668]; the strict target	robustness_outcome_variants.csv	model == 'LR' and definition == 'excluding founders with first founding < graduation year'	ci_hi	r3	results P8
+the strict target gives 0.635 to 0.638	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r3	results P8
+strict target gives 0.635 to 0.638; because	robustness_outcome_variants.csv	model == 'HGB' and definition.str.contains('strict')	roc_auc_pooled	r3	results P8
+as positives or as negatives gives 0.662 in both cases	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('positive')	roc_auc_pooled	r3	results P8 (upper)
+or as negatives gives 0.662 in both cases (Table~S12), and	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('negative')	roc_auc_pooled	r3	results P8 (lower)
+imputation of their founding year gives 0.672 (95\% interval	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	results P8
+by Rubin's rules 0.661 to 0.683; fraction	robustness_multiple_imputation.csv	m == 20	ci_lo	r3	results P8
+rules 0.661 to 0.683; fraction of missing	robustness_multiple_imputation.csv	m == 20	ci_hi	r3	results P8
+fraction of missing information 9.3\%; Table~S14). These 753	robustness_multiple_imputation.csv	m == 20	fmi	pct1	results P8
+information 9.3\%; Table~S14). These 753 founders are not	descriptives.csv	item.str.startswith('undergraduate founders without a founding year, cohorts')	value	int	results P8
+they include more women (36.9\% versus 32.1\%)	robustness_missing_year_covariates.csv	variable == 'Gender' and level == 'F'	without_year	pct1	results P8 (no-year founders)
+(36.9\% versus 32.1\%), more business	robustness_missing_year_covariates.csv	variable == 'Gender' and level == 'F'	with_year	pct1	results P8
+more business graduates (42.4\% versus 34.0\%)	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Negocios'	without_year	pct1	results P8
+(42.4\% versus 34.0\%), fewer engineering	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Negocios'	with_year	pct1	results P8
+fewer engineering graduates (37.2\% versus 46.0\%)	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Ingeniería y Ciencias'	without_year	pct1	results P8
+(37.2\% versus 46.0\%) and more children	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Ingeniería y Ciencias'	with_year	pct1	results P8
+children of business owners (40.0\% versus 33.0\%)	robustness_missing_year_covariates.csv	variable == 'Father_Occupation_At_Enrollment' and level == 'Partner or owner of a company'	without_year	pct1	results P8
+(40.0\% versus 33.0\%); all standardized	robustness_missing_year_covariates.csv	variable == 'Father_Occupation_At_Enrollment' and level == 'Partner or owner of a company'	with_year	pct1	results P8
+all standardized differences are below 0.18	robustness_missing_year_covariates.csv	std_diff < 0	std_diff	min_r2abs	results P8 (largest |d| = 0.179, negative sign)
+more predictable: 0.682 when at least one company is still operating	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	roc_auc_pooled	r3	results P9
+0.666 when the first company reports positive sales	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(b)')	roc_auc_pooled	r3	results P9
+and 0.701 for respondents with two or more companies	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r3	results P9
+at chance for every window (0.505, 0.487, 0.503 and 0.493	robustness_windows.csv	sample != 'own sample' and window == '3 yrs' and model == 'grad_year_linear'	roc_auc	r3	results P10 (fold mean)
+every window (0.505, 0.487, 0.503 and 0.493 for	robustness_windows.csv	sample != 'own sample' and window == '5 yrs' and model == 'grad_year_linear'	roc_auc	r3	results P10
+(0.505, 0.487, 0.503 and 0.493 for 3, 5, 7	robustness_windows.csv	sample != 'own sample' and window == '7 yrs' and model == 'grad_year_linear'	roc_auc	r3	results P10
+0.487, 0.503 and 0.493 for 3, 5, 7 and 10 years	robustness_windows.csv	sample != 'own sample' and window == '10 yrs' and model == 'grad_year_linear'	roc_auc	r3	results P10
+0.53 with five-year cohort dummies), while	robustness_windows.csv	sample != 'own sample' and window == '5 yrs' and model == 'cohort_5yr_dummies'	roc_auc	r2	results P10
+declines slightly with window length (0.672 to 0.654	robustness_windows.csv	sample != 'own sample' and window == '3 yrs' and model == 'full_LR'	roc_auc	r3	results P10
+with window length (0.672 to 0.654; Table	robustness_windows.csv	sample != 'own sample' and window == '10 yrs' and model == 'full_LR'	roc_auc	r3	results P10
+The 0.541 of the baseline on the primary sample	rq1_table_undergrad_h5.csv	key == 'exposure_only'	roc_auc_pooled	r3	results P10
+whose five-year founding rate (23.2\%) and share	descriptives.csv	item == '5y rate, cohorts 2014-2018'	value	pct1	results P10
+at or before graduation (29\% of first foundings	descriptives.csv	item == 'share of 5y first foundings at or before graduation, 2014-2018'	value	pct0	results P10
+of first foundings, against 21 to 25\% in the 1980s to 2000s	descriptives.csv	item.str.startswith('share of 5y first foundings at or before graduation') and item.str.contains('1980s|1990s|2000s')	value	min_pct0r	results P10 (rounded)
+against 21 to 25\% in the 1980s to 2000s cohorts	descriptives.csv	item.str.startswith('share of 5y first foundings at or before graduation') and item.str.contains('1980s|1990s|2000s')	value	max_pct0r	results P10 (rounded)
+16\% strictly before graduation, against 8 to 13\%	descriptives.csv	item == 'share of 5y first foundings strictly before graduation, 2014-2018'	value	pct0	results P10
+strictly before graduation, against 8 to 13\%) are both	descriptives.csv	item.str.startswith('share of 5y first foundings strictly before graduation') and item.str.contains('1980s|1990s|2000s')	value	min_pct0r	results P10 (rounded)
+before graduation, against 8 to 13\%) are both higher	descriptives.csv	item.str.startswith('share of 5y first foundings strictly before graduation') and item.str.contains('1980s|1990s|2000s')	value	max_pct0r	results P10 (rounded)
+yearly time steps gives a five-year AUC of 0.662 [0.651, 0.673]	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('discrete')	auc_5y_oof	r3	results P11
+five-year AUC of 0.662 [0.651, 0.673] on the comparable	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('discrete')	ci_lo	r3	results P11
+AUC of 0.662 [0.651, 0.673] on the comparable sample	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('discrete')	ci_hi	r3	results P11
+(0.674 when founders who founded before graduating count as events	robustness_tte.csv	pregrad_founders != 'excluded' and model.str.startswith('discrete')	auc_5y_oof	r3	results P11
+and Harrell's $C$ of 0.636; the Cox	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('discrete')	harrell_c_oof	r3	results P11
+the Cox model gives a five-year AUC of 0.660 [0.649, 0.671]	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('Cox')	auc_5y_oof	r3	results P11
+Cox model gives a five-year AUC of 0.660 [0.649, 0.671] and	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('Cox')	ci_lo	r3	results P11
+gives a five-year AUC of 0.660 [0.649, 0.671] and $C$	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('Cox')	ci_hi	r3	results P11
+[0.649, 0.671] and $C$ of 0.632 (Table	robustness_tte.csv	pregrad_founders == 'excluded' and model.str.startswith('Cox')	harrell_c_oof	r3	results P11
+roughly flat at 2 to 4\% from the second year after graduation through year 20	hazard_by_year.csv	pregrad_founders == 'excluded' and period_int >= 2 and period_int <= 20	hazard	min_pct0	results P11 (floor)
+flat at 2 to 4\% from the second year after graduation through year 20 (6.5	hazard_by_year.csv	pregrad_founders == 'excluded' and period_int >= 2 and period_int <= 20	hazard	max_pct0	results P11 (ceil)
+through year 20 (6.5\% in the first interval	hazard_by_year.csv	pregrad_founders == 'excluded' and period_int == 1	hazard	pct1	results P11
+hold-out, the full model reached AUC 0.680	feature_search/holdout_comparison.csv	model.str.startswith('Full model')	holdout_auc	r3	results P12
+the five derived indicator features gave 0.681 (difference $+0.0005$	feature_search/holdout_comparison.csv	model.str.startswith('Full + 5 ESA')	holdout_auc	r3	results P12
+family occupation (development AUC 0.603)	feature_search/single_blocks.csv	blocks == 'FAMILY_OCC'	dev_cv_auc	r3	results P12
+followed by cohort (0.577), program	feature_search/single_blocks.csv	blocks == 'COHORT'	dev_cv_auc	r3	results P12
+program (0.577) and gender (0.554)	feature_search/single_blocks.csv	blocks == 'PROGRAM'	dev_cv_auc	r3	results P12
+and gender (0.554).	feature_search/single_blocks.csv	blocks == 'GENDER'	dev_cv_auc	r3	results P12
+known graduation year (21,432 of the 21,711 undergraduates)	descriptives.csv	item == 'undergraduate respondents with a known graduation year'	value	int	methods 3.9 flow
+the 869 founders without a founding year are excluded, leaving 20,563	descriptives.csv	item == 'no-year founders among respondents with a graduation year'	value	int	methods 3.9 flow
+leaving 20,563 respondents, and the 665	descriptives.csv	item == 'time-to-event sample, pre-graduation founders as events at t = 0'	value	int	methods 3.9 flow
+and the 665 who founded before graduating are either excluded (19,898	descriptives.csv	item == 'pre-graduation founders, all cohorts with a graduation year'	value	int	methods 3.9 flow
+either excluded (19,898, the main specification)	descriptives.csv	item == 'time-to-event sample, pre-graduation founders excluded'	value	int	methods 3.9 flow
+against 20.5\% expected from the calendar years covered	founding_year_heaping.csv	subset.str.startswith('all')	expected_share	pct1	results P10
+(23.2\% against 20.0\% expected for events 10 to 19	founding_year_heaping.csv	subset.str.startswith('events 10-19')	share_ending_0_or_5	pct1	results P10
+against 20.0\% expected for events 10 to 19 years	founding_year_heaping.csv	subset.str.startswith('events 10-19')	expected_share	pct1	results P10
+25.6\% against 20.4\% for events 20 or more years old	founding_year_heaping.csv	subset.str.startswith('events 20')	share_ending_0_or_5	pct1	results P10
+against 20.4\% for events 20 or more years old)	founding_year_heaping.csv	subset.str.startswith('events 20')	expected_share	pct1	results P10
+3 to 5 years old the share (37.4\%) is close to the 33.3\% expected	founding_year_heaping.csv	subset.str.startswith('events 3-5')	share_ending_0_or_5	pct1	results P10
+is close to the 33.3\% expected, because one	founding_year_heaping.csv	subset.str.startswith('events 3-5')	expected_share	pct1	results P10
+(24.9\%, against 20.5\% expected), a heaping	founding_year_heaping.csv	subset.str.startswith('all')	expected_share	pct1	limitations
+excluded (oldest quartile 25.7\% and 25.3\%)	descriptives.csv	item == '5y rate, age at graduation <= 30 only, quartile (23.0, 30.0]'	value	pct1	results P4
+(oldest quartile 25.7\% and 25.3\%), so it	descriptives.csv	item == '5y rate, age at graduation <= 26 only, quartile (23.0, 26.0]'	value	pct1	results P4
+gave 0.681 (difference $+0.0005$, 95\% bootstrap CI	feature_search/holdout_comparison.csv	model.str.startswith('Full + 5 ESA')	diff_vs_full	r4	results P12
+95\% bootstrap CI $[-0.0016, 0.0028]$)	feature_search/holdout_comparison.csv	model.str.startswith('Full + 5 ESA')	ci_low	r4abs	results P12
+bootstrap CI $[-0.0016, 0.0028]$). Gradient	feature_search/holdout_comparison.csv	model.str.startswith('Full + 5 ESA')	ci_high	r4	results P12
+the fixed-setting protocol used in the robustness tables gives 0.635 and 0.638	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r3	results P2
+robustness tables gives 0.635 and 0.638 for the same target	robustness_outcome_variants.csv	model == 'HGB' and definition.str.contains('strict')	roc_auc_pooled	r3	results P2
+and 25.5\% have at least one failed unit	academic/academic_coverage.csv	item.str.startswith('share with >= 1 failed')	value	pct1	methods 3.2
+mild recall heaping: 24.9\% end in 0 or 5, against 20.5	founding_year_heaping.csv	subset.str.startswith('all')	share_ending_0_or_5	pct1	results P10
+one quarter of them end in 0 or 5 (24.9\%, against	founding_year_heaping.csv	subset.str.startswith('all')	share_ending_0_or_5	pct1	limitations
+logistic regression reaches an AUC of 0.674 [0.651, 0.697]	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	roc_auc	r3	results forward
+reaches an AUC of 0.674 [0.651, 0.697]	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	ci_lo	r3	results forward
+AUC of 0.674 [0.651, 0.697] on the 2009--2013 cohorts	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	ci_hi	r3	results forward
+cohorts and 0.654 [0.635, 0.672] on the 2014--2018 cohorts	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	roc_auc	r3	results forward
+and 0.654 [0.635, 0.672] on the 2014	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	ci_lo	r3	results forward
+0.654 [0.635, 0.672] on the 2014--2018 cohorts, and gradient	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	ci_hi	r3	results forward
+and gradient boosting 0.657 [0.633, 0.682]	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'HGB' and test_cohorts == '2009-2013'	roc_auc	r3	results forward
+gradient boosting 0.657 [0.633, 0.682] and	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'HGB' and test_cohorts == '2009-2013'	ci_lo	r3	results forward
+boosting 0.657 [0.633, 0.682] and 0.652	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'HGB' and test_cohorts == '2009-2013'	ci_hi	r3	results forward
+[0.633, 0.682] and 0.652 [0.633, 0.670]	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'HGB' and test_cohorts == '2014-2018'	roc_auc	r3	results forward
+and 0.652 [0.633, 0.670] (Table	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'HGB' and test_cohorts == '2014-2018'	ci_lo	r3	results forward
+0.652 [0.633, 0.670] (Table	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'HGB' and test_cohorts == '2014-2018'	ci_hi	r3	results forward
+predicts a five-year founding rate of 15.2\% for the 2009	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	mean_predicted	pct1	results forward
+2009--2013 graduates, who founded at 20.0\%	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	base_rate_test	pct1	results forward
+and 14.0\% for the 2014--2018 graduates	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	mean_predicted	pct1	results forward
+2014--2018 graduates, who founded at 23.2\%	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	base_rate_test	pct1	results forward
+(calibration-in-the-large 0.33 and 0.62	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	calibration_in_the_large	r2	results forward
+calibration-in-the-large 0.33 and 0.62 on the log-odds scale	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	calibration_in_the_large	r2	results forward
+slopes 1.20 and 0.99)	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	calibration_slope	r2	results forward
+1.20 and 0.99). Removing	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	calibration_slope	r2	results forward
+leaves the AUC unchanged (0.674 and 0.653)	robustness_cohort_forward.csv	predictors == '14 (without graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	roc_auc	r3	results forward
+AUC unchanged (0.674 and 0.653) and reduces	robustness_cohort_forward.csv	predictors == '14 (without graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	roc_auc	r3	results forward
+under-prediction (16.8\% and 16.3\% predicted)	robustness_cohort_forward.csv	predictors == '14 (without graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	mean_predicted	pct1	results forward
+(16.8\% and 16.3\% predicted).	robustness_cohort_forward.csv	predictors == '14 (without graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	mean_predicted	pct1	results forward
+(predicted probability $\ge$ 0.324)	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'all'	threshold	r3	results ops
+the logistic score selects 3.0\% of women and 14.9\% of men, and 26.1\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'women'	selected_share	pct1	results ops
+selects 3.0\% of women and 14.9\% of men, and 26.1\% of graduates	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'men'	selected_share	pct1	results ops
+and 26.1\% of graduates whose father owned a business against 4.3\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father owner'	selected_share	pct1	results ops
+owned a business against 4.3\% of the others	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father not owner'	selected_share	pct1	results ops
+the selected decile contains 6.6\% of the women who founded and 27.2\% of the men	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'women'	recall	pct1	results ops
+6.6\% of the women who founded and 27.2\% of the men, and 39.1\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'men'	recall	pct1	results ops
+and 39.1\% of the founders with a business-owning father against 10.1\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father owner'	recall	pct1	results ops
+business-owning father against 10.1\% of the other founders	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father not owner'	recall	pct1	results ops
+calibration slopes lie between 0.89 and 1.09 for logistic regression	calibration_by_group.csv	model == 'LR' and group != 'All'	calibration_slope	min_r2	results calib by group
+between 0.89 and 1.09 for logistic regression and between	calibration_by_group.csv	model == 'LR' and group != 'All'	calibration_slope	max_r2	results calib by group
+and between 0.80 and 1.05 for gradient boosting	calibration_by_group.csv	model == 'HGB' and group != 'All'	calibration_slope	min_r2	results calib by group
+0.80 and 1.05 for gradient boosting, and calibration-in-the-large	calibration_by_group.csv	model == 'HGB' and group != 'All'	calibration_slope	max_r2	results calib by group
+the Tec-contacts tier adds 0.001 [$-$0.001, 0.002] to the AUC instead of 0.049	contamination_gradient_variants.csv	tier == 'T1c_without_business_partner_item' and model == 'LR'	delta_vs_T0	r3	results gradient variants
+tier adds 0.001 [$-$0.001, 0.002] to the AUC	contamination_gradient_variants.csv	tier == 'T1c_without_business_partner_item' and model == 'LR'	delta_lo	r3abs	results gradient variants
+0.001 [$-$0.001, 0.002] to the AUC instead	contamination_gradient_variants.csv	tier == 'T1c_without_business_partner_item' and model == 'LR'	delta_hi	r3	results gradient variants
+The five registry variables alone give 0.634 [0.623, 0.644]	robustness_predictor_subsets.csv	predictor_set.str.startswith('registry') and model == 'LR'	roc_auc_pooled	r3	results subsets
+variables alone give 0.634 [0.623, 0.644]	robustness_predictor_subsets.csv	predictor_set.str.startswith('registry') and model == 'LR'	ci_lo	r3	results subsets
+give 0.634 [0.623, 0.644]. The full set	robustness_predictor_subsets.csv	predictor_set.str.startswith('registry') and model == 'LR'	ci_hi	r3	results subsets
+The full set without gender gives 0.652 [0.641, 0.662]	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	roc_auc_pooled	r3	results subsets
+without gender gives 0.652 [0.641, 0.662], with	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	ci_lo	r3	results subsets
+gives 0.652 [0.641, 0.662], with mean predicted	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	ci_hi	r3	results subsets
+mean predicted probabilities of 0.194 for women and 0.191 for men	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	mean_pred_women	r3	results subsets
+of 0.194 for women and 0.191 for men, so the remaining	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	mean_pred_men	r3	results subsets
+school and program it gives 0.635 [0.624, 0.645]	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender, school and program' and model == 'LR'	roc_auc_pooled	r3	results subsets
+it gives 0.635 [0.624, 0.645] (Table	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender, school and program' and model == 'LR'	ci_lo	r3	results subsets
+0.635 [0.624, 0.645] (Table	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender, school and program' and model == 'LR'	ci_hi	r3	results subsets
+A four-year window gives 0.675 [0.665, 0.686] on the primary cohorts	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2018' and model == 'LR'	roc_auc_pooled	r3	results window
+window gives 0.675 [0.665, 0.686] on the	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2018' and model == 'LR'	ci_lo	r3	results window
+0.675 [0.665, 0.686] on the primary cohorts and 0.678	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2018' and model == 'LR'	ci_hi	r3	results window
+primary cohorts and 0.678 [0.667, 0.688] when the 2019 cohort is added	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2019' and model == 'LR'	roc_auc_pooled	r3	results window
+and 0.678 [0.667, 0.688] when the 2019	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2019' and model == 'LR'	ci_lo	r3	results window
+0.678 [0.667, 0.688] when the 2019 cohort	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2019' and model == 'LR'	ci_hi	r3	results window
+when the 2019 cohort is added ($n = 17,963$)	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2019' and model == 'LR'	n	int	results window
+Of the positives in the 2014--2017 cohorts, 11.8\% first founded in year +5	robustness_window_truncation.csv	definition.str.contains('2014-2017')	base_rate	pct1	results window: share column reused
+first founded in year +5 (12.9\% in all primary cohorts)	robustness_window_truncation.csv	definition.str.contains('all primary cohorts')	base_rate	pct1	results window: share column reused
+The shorter window changes the base rate (16.7\% against 19.2\%)	robustness_window_truncation.csv	definition == 'H = 4, cohorts <= 2018' and model == 'LR'	base_rate	pct1	results window
+Father's business ownership describes 26.2\% of the sample	descriptives_father_occupation.csv	contrast == 'father owner or partner of a company'	share_of_sample	pct1	discussion father
+was a freelancer or a trader founded at 18.5\% and 21.8\%	descriptives_father_occupation.csv	contrast == 'father = Freelancer'	rate_5y	pct1	discussion father
+founded at 18.5\% and 21.8\%, between the 27.2\%	descriptives_father_occupation.csv	contrast == 'father = Trader'	rate_5y	pct1	discussion father
+between the 27.2\% of owners' children and the 16.4\% of all non-owners	descriptives_father_occupation.csv	contrast == 'father not owner (all other answers)'	rate_5y	pct1	discussion father
+it selects 3.0\% of women and 14.9\% of men, and recovers 6.6\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'men'	selected_share	pct1	discussion ops
+and recovers 6.6\% of the women who founded against 27.2\% of the men; precision	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'women'	recall	pct1	discussion ops
+equalizes the mean prediction (0.194 against 0.191) and the selection rate at the top decile, at a cost of 0.02 in AUC	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	delta_vs_full	r2abs	discussion subsets
+predicts a five-year rate of 14.0\% for a cohort that founded at 23.2\%. The ranking	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	mean_predicted	pct1	discussion forward
+The founder-only columns reach AUCs up to 1.000	column_probe.csv	`class` == 'ENTREP_DETAIL'	auc	max_r3	methods 3.3 probe
+the post-graduation columns reach 0.748	column_probe.csv	`class` == 'POST_LEAKAGE'	auc	max_r3	methods 3.3 probe
+graduation year, reaches 0.657 on that outcome	column_probe.csv	`class` == 'PRE'	auc	max_r3	methods 3.3 probe
+(at most 2.2\%, for the state of residence before enrollment	predictor_missingness.csv	predictor == 'State_Before_Studies'	share_missing	pct1	methods 3.4
+the encoding yields 176 model columns	predictor_missingness.csv	predictor == 'total'	n_model_columns	int	methods 3.4
+raises the five-year rate to 21.9\% and 23.9\%	robustness_founding_year_shift.csv	shift_years == -1 and model == 'LR'	base_rate	pct1	results shift
+rate to 21.9\% and 23.9\% and moves the AUC to 0.664 and 0.662	robustness_founding_year_shift.csv	shift_years == -2 and model == 'LR'	base_rate	pct1	results shift
+and moves the AUC to 0.664 and 0.662; shifting it later	robustness_founding_year_shift.csv	shift_years == -1 and model == 'LR'	roc_auc_pooled	r3	results shift
+AUC to 0.664 and 0.662; shifting	robustness_founding_year_shift.csv	shift_years == -2 and model == 'LR'	roc_auc_pooled	r3	results shift
+which is equivalent to shortening the window, lowers the rate to 16.7\% and 14.2\%	robustness_founding_year_shift.csv	shift_years == 1 and model == 'LR'	base_rate	pct1	results shift
+lowers the rate to 16.7\% and 14.2\% and moves the AUC to 0.675 in both cases	robustness_founding_year_shift.csv	shift_years == 2 and model == 'LR'	base_rate	pct1	results shift
+and moves the AUC to 0.675 in both cases; jittering	robustness_founding_year_shift.csv	shift_years == 1 and model == 'LR'	roc_auc_pooled	r3	results shift
+AUC to 0.675 in both cases; jittering the heaped	robustness_founding_year_shift.csv	shift_years == 2 and model == 'LR'	roc_auc_pooled	r3	results shift
+jittering the heaped years leaves both unchanged (0.671; Table	robustness_founding_year_shift.csv	scenario.str.startswith('heaped') and model == 'LR'	roc_auc_pooled	r3	results shift
+(weights from 0.68 to 2.15, design effect 1.05)	robustness_raking.csv	quantity == 'weights: minimum'	LR	r2	results raking
+weights from 0.68 to 2.15, design	robustness_raking.csv	quantity == 'weights: maximum'	LR	r2	results raking
+to 2.15, design effect 1.05)	robustness_raking.csv	quantity.str.startswith('design effect')	LR	r2	results raking
+gives a weighted founding rate of 19.0\% against 19.2\% unweighted	robustness_raking.csv	quantity == 'five-year founding rate, raked'	LR	pct1	results raking
+weighted founding rate of 19.0\% against 19.2\% unweighted, and	robustness_raking.csv	quantity == 'five-year founding rate, unweighted'	LR	pct1	results raking
+and an AUC of 0.673 [0.663, 0.684] against 0.672 (Table	robustness_raking.csv	quantity == 'out-of-fold AUC, raked'	LR	r3	results raking
+AUC of 0.673 [0.663, 0.684] against 0.672	robustness_raking.csv	quantity == 'out-of-fold AUC, unweighted'	LR	r3	results raking
+the rate in the frame would be 13.7\%, 10.6\% or 7.4\%	robustness_raking.csv	quantity.str.contains('1.5x')	LR	pct1	results raking
+frame would be 13.7\%, 10.6\% or 7.4\%, while	robustness_raking.csv	quantity.str.contains(' 2x')	LR	pct1	results raking
+changes the base rate by 0.2 percentage points and the AUC by 0.001	robustness_raking.csv	quantity.str.startswith('five-year founding rate')	LR	diff_pct1	limitations raking
+by 0.2 percentage points and the AUC by 0.001; what	robustness_raking.csv	quantity.str.startswith('out-of-fold AUC')	LR	diff_r3	limitations raking
+the career-trajectory tier adds 0.072 (to 0.744) instead of 0.112	contamination_gradient_variants.csv	tier == 'T2a_without_position_items' and model == 'LR'	delta_vs_T0	r3	results gradient variants
+tier adds 0.072 (to 0.744) instead	contamination_gradient_variants.csv	tier == 'T2a_without_position_items' and model == 'LR'	roc_auc_pooled	r3	results gradient variants
+(to 0.744) instead of 0.112 (Table	contamination_gradient_variants.csv	tier == 'T2a_career_trajectory' and model == 'LR'	delta_vs_T0	r3	results gradient variants
+to the AUC instead of 0.049; without the	contamination_gradient_variants.csv	tier == 'T1c_Q46_network' and model == 'LR'	delta_vs_T0	r3	results gradient variants
+scores the same cohorts at 0.694 and 0.674, so fitting	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2009-2013'	pooled_oof_auc_same_cohorts	r3	results forward
+the same cohorts at 0.694 and 0.674, so fitting on earlier	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	pooled_oof_auc_same_cohorts	r3	results forward
+Precision differs less than recall (32.4\% for women against 41.1\% for men, on 204 and 1,476 selected	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'women'	precision	pct1	results ops
+(32.4\% for women against 41.1\% for men, on 204 and 1,476	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'men'	precision	pct1	results ops
+41.1\% for men, on 204 and 1,476 selected; 40.7\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'women'	n_selected	int	results ops
+on 204 and 1,476 selected; 40.7\% and 38.6\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'men'	n_selected	int	results ops
+1,476 selected; 40.7\% and 38.6\% by father's ownership)	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father owner'	precision	pct1	results ops
+selected; 40.7\% and 38.6\% by father's ownership); recall	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father not owner'	precision	pct1	results ops
+the 2000s, which logistic regression over-predicts (0.188 against an observed 0.164; $-$0.17, gradient boosting $-$0.05)	calibration_by_group.csv	model == 'LR' and level == '2000s'	mean_predicted	r3	results calib by group
+over-predicts (0.188 against an observed 0.164; $-$0.17	calibration_by_group.csv	model == 'LR' and level == '2000s'	observed	r3	results calib by group
+(0.188 against an observed 0.164; $-$0.17, gradient boosting $-$0.05), and the 1980s	calibration_by_group.csv	model == 'LR' and level == '2000s'	calibration_in_the_large	r2abs	results calib by group
+$-$0.17, gradient boosting $-$0.05), and the 1980s, which	calibration_by_group.csv	model == 'HGB' and level == '2000s'	calibration_in_the_large	r2abs	results calib by group
+which it under-predicts (0.160 against 0.217; 0.38, gradient boosting 0.09)	calibration_by_group.csv	model == 'LR' and level == '1980s'	mean_predicted	r3	results calib by group
+under-predicts (0.160 against 0.217; 0.38, gradient	calibration_by_group.csv	model == 'LR' and level == '1980s'	observed	r3	results calib by group
+(0.160 against 0.217; 0.38, gradient boosting 0.09) (Table	calibration_by_group.csv	model == 'LR' and level == '1980s'	calibration_in_the_large	r2	results calib by group
+0.217; 0.38, gradient boosting 0.09) (Table	calibration_by_group.csv	model == 'HGB' and level == '1980s'	calibration_in_the_large	r2	results calib by group
+and, less so, the 2000s, over-predicted (0.188 against 0.164). The forward	calibration_by_group.csv	model == 'LR' and level == '2000s'	mean_predicted	r3	discussion calib
+the 2000s, over-predicted (0.188 against 0.164). The forward validation	calibration_by_group.csv	model == 'LR' and level == '2000s'	observed	r3	discussion calib
+ranks the 2014--2018 graduates at 0.654, about 0.02 below the cross-validated model on the same cohorts (0.674), but predicts	robustness_cohort_forward.csv	predictors == '15 (with graduation year)' and model == 'LR' and test_cohorts == '2014-2018'	pooled_oof_auc_same_cohorts	r3	discussion forward
+precision differs by 8.7 points and recall by 20.5.	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group in ['women','men']	precision	diff_pct1	discussion ops
+differs by 8.7 points and recall by 20.5.	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group in ['women','men']	recall	diff_pct1	discussion ops
+13.7\%, 10.6\% or 7.4\%, while the AUC	robustness_raking.csv	quantity.str.contains(' 3x')	LR	pct1	results raking
+54\% of the graduates in our sample held a scholarship at enrollment	descriptives.csv	item == 'share with any scholarship at enrollment (primary sample)'	value	pct0	methods 3.1 context
+91\% of the sample graduated in 1990 or later	descriptives.csv	item == 'share graduating in 1990 or later (primary sample)'	value	pct0	methods 3.1 context
+items removes about 0.04 of the career-trajectory step; the remaining 0.072	contamination_gradient_variants.csv	tier in ['T2a_career_trajectory','T2a_without_position_items'] and model == 'LR'	delta_vs_T0	diff_r2	discussion gradient variants
+about 0.04 of the career-trajectory step; the remaining 0.072 comes	contamination_gradient_variants.csv	tier == 'T2a_without_position_items' and model == 'LR'	delta_vs_T0	r3	discussion gradient variants
+add 0.044 (0.671 to 0.715); the career	contamination_gradient_undergrad_h5.csv	tier == 'T0_audited' and model == 'LR'	roc_auc_pooled	r3	discussion 7
+False-positive rates follow the selection rates: 2.3\% of women who did not found	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'women'	false_positive_rate	pct1	round2 C
+2.3\% of women who did not found are selected against 11.3\% of men	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'men'	false_positive_rate	pct1	round2 C
+and 21.2\% of non-founders with a business-owning father against 3.2\%	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father owner'	false_positive_rate	pct1	round2 C (exact tie 680/3200 = 21.25, rounded half to even)
+business-owning father against 3.2\% of the others. Removing	fairness_operating_point.csv	predictor_set == 'all 15 predictors' and top_fraction == 0.1 and group == 'father not owner'	false_positive_rate	pct1	round2 C
+equalizes selection (10.6\% of women and 9.6\% of men selected	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	selected_share	pct1	round2 C
+(10.6\% of women and 9.6\% of men selected, recall	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	selected_share	pct1	round2 C
+of men selected, recall 21.4\% and 18.1\%) but not precision	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	recall	pct1	round2 C
+recall 21.4\% and 18.1\%) but not precision (29.4	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	recall	pct1	round2 C
+but not precision (29.4\% against 42.4\%), and lowers	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	round2 C
+precision (29.4\% against 42.4\%), and lowers the AUC to 0.652 (Table~S32)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	round2 C
+and lowers the AUC to 0.652 (Table~S32); the gender-correlated	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	roc_auc_pooled	r3	round2 C
+Of the career-trajectory step, 0.008 is obtained from the missingness indicators	contamination_gradient_skip_patterns.csv	tier == 'T2a_career_trajectory'	delta_vs_T0	r3	round2 C
+the founder-only item's indicator alone reaches 0.930, because	contamination_gradient_skip_patterns.csv	tier == 'T3_structural'	roc_auc_pooled	r3	round2 C
+if women who founded had responded 1.5 times less often than men who founded, the gender gap of 8.0 points would shrink to 2.3	robustness_overresponse_by_group.csv	scenario.str.startswith('none')	gender_gap_pp	r1	round2 C
+the gender gap of 8.0 points would shrink to 2.3, and at twice	robustness_overresponse_by_group.csv	scenario.str.startswith('women') and k == 1.5	gender_gap_pp	r1	round2 C
+women are 42.0\% of the undergraduate respondents against 42.1\%	representativeness.csv	dimension == 'gender' and category == 'F'	respondents_pct	r1	round2 C
+undergraduate respondents against 42.1\% of the registry	representativeness.csv	dimension == 'gender' and category == 'F'	registry_pct	r1	round2 C
+closest to ``who will become a founder'', gives 0.635; the stricter	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r3	discussion 5.1
+a company still operating or two or more companies, give 0.682 and 0.701.	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	roc_auc_pooled	r3	discussion 5.1
+two or more companies, give 0.682 and 0.701.	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r3	discussion 5.1
+the five registry variables alone, which reaches 0.634.	robustness_predictor_subsets.csv	predictor_set.str.startswith('registry') and model == 'LR'	roc_auc_pooled	r3	discussion 5.1
+founding rate of 23.1\% against	descriptives.csv	item == '5y rate, women, mother owner'	value	pct1	discussion 2, B3
+against 13.6\% among women	descriptives.csv	item == '5y rate, women, mother not owner'	value	pct1	discussion 2, B3
+and 35.2\% against	descriptives.csv	item == '5y rate, men, mother owner'	value	pct1	discussion 2, B3
+against 21.4\% among men	descriptives.csv	item == '5y rate, men, mother not owner'	value	pct1	discussion 2, B3
+ratio (1.70 and	descriptives.csv	item == 'ratio of 5y rates, women: mother owner / mother not owner'	value	r2	discussion 2, B3
+1.70 and 1.64)	descriptives.csv	item == 'ratio of 5y rates, men: mother owner / mother not owner'	value	r2	discussion 2, B3
+The gender ratio, 0.64, is far	descriptives.csv	item == 'ratio of 5y rates, women / men'	value	r2	discussion 2, B4
+leave the AUC within 0.662--0.678	robustness_founding_year_shift.csv	model == "LR" and shift_years != 0	roc_auc_pooled	min_r3	results summary paragraph (B7)
+the AUC within 0.662--0.678; those	robustness_window_truncation.csv	definition == "H = 4, cohorts <= 2019" and model == "LR"	roc_auc_pooled	r3	results summary paragraph (B7)
+67 that stays within 0.65--0.68 across models	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r2	abstract plateau band (lowest: within-decade)
+stays within 0.65--0.68 across models, windows	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	abstract plateau band (highest: 3-year own-sample window)
+recall-error perturbation we tried, 0.65 to 0.68.	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r2	discussion 5.1 plateau band
+we tried, 0.65 to 0.68. Alternative	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	discussion 5.1 plateau band
+moves the AUC outside 0.65--0.68;	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r2	conclusion plateau band
+the AUC outside 0.65--0.68; counting	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	conclusion plateau band
+removing the attribute buys both, approximately (recall 21.4\% for women	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	recall	pct1	discussion 5.2 fairness (no-gender)
+(recall 21.4\% for women against 18.1\% for men)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	recall	pct1	discussion 5.2 fairness (no-gender)
+less often than a selected man (29.4\% against 42.4\%)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	discussion 5.2 fairness (no-gender)
+(29.4\% against 42.4\%), and with unequal	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	discussion 5.2 fairness (no-gender)
+excludes them, 0.651 [0.640, 0.663] on 15,952 graduates	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	roc_auc_pooled	r3	results, strict recode vs exclusion (D)
+0.651 [0.640, 0.663] on 15,952	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	ci_lo	r3	results (D)
+[0.640, 0.663] on 15,952 graduates	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	ci_hi	r3	results (D)
+0.663] on 15,952 graduates	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	n	int	results (D)
+excluding them instead gives 0.651 (0.640--0.663). The two	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	roc_auc_pooled	r3	discussion 5.1 (D)
+instead gives 0.651 (0.640--0.663). The two results	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	ci_lo	r3	discussion 5.1 (D)
+gives 0.651 (0.640--0.663). The two results point	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	ci_hi	r3	discussion 5.1 (D)
+that target scores the 840 founders who founded at or before	robustness_strict_target.csv	model == 'LR' and target.str.contains('primary')	founders_before_graduation,founders_in_graduation_year	sum_int	results (D): 417 + 423
+the strict target scores the 840 founders who founded at or before graduation as negatives, and excluding	robustness_strict_target.csv	model == 'LR' and target.str.contains('primary')	founders_before_graduation,founders_in_graduation_year	sum_int	discussion 5.1 (D): 417 + 423
+has a coefficient near zero ($-$0.02, 95\% CI	robustness_interaction_coefficients.csv	term == 'woman x mother owner'	coef	r2abs	discussion 5.2 (R2 e)
+95\% CI $-$0.28 to 0.24; Table~S9	robustness_interaction_coefficients.csv	term == 'woman x mother owner'	ci_lo	r2abs	discussion 5.2 (R2 e)
+$-$0.28 to 0.24; Table~S9)	robustness_interaction_coefficients.csv	term == 'woman x mother owner'	ci_hi	r2	discussion 5.2 (R2 e)
+holds 3,229 events for 176 model columns, about 18 events	sample_size.csv	item == 'events per model column'	value	r0	methods 3.4 sample size (R3 b)
+No sample-size calculation was made: the primary sample holds 3,229 events	sample_size.csv	item == 'events (founded within 5 years), primary sample'	value	int	methods 3.4 (R3 b)
+3,229 events for 176 model columns	sample_size.csv	item == 'model columns'	value	int	methods 3.4 (R3 b)

@@ -89,11 +89,11 @@ def main():
                 ("GPA 0 -> missing", int((cov.GPA_missing_code == "ZERO").sum())),
                 ("GPA 0 rows with Failed_Units_raw = 0", int(((cov.GPA_missing_code == "ZERO") & (cov.Failed_Units_raw == 0)).sum())),
                 ("GPA 0 rows in cohorts < 2000 (share)", round((cov.loc[cov.GPA_missing_code == "ZERO", "Graduation_Year"] < 2000).mean(), 3)),
-                ("GPA observed share, undergraduates", round(cov.GPA.notna().mean(), 4)),
-                ("GPA observed share, cohorts >= 2000", round(cov.loc[cov.Graduation_Year >= 2000, "GPA"].notna().mean(), 4)),
-                ("GPA observed share, cohorts < 1990", round(cov.loc[cov.Graduation_Year < 1990, "GPA"].notna().mean(), 4)),
+                ("GPA observed share, undergraduates", round(cov.GPA.notna().mean(), 6)),
+                ("GPA observed share, cohorts >= 2000", round(cov.loc[cov.Graduation_Year >= 2000, "GPA"].notna().mean(), 6)),
+                ("GPA observed share, cohorts < 1990", round(cov.loc[cov.Graduation_Year < 1990, "GPA"].notna().mean(), 6)),
                 ("GPA min / mean / sd / max (observed)", f"{cov.GPA.min():.2f} / {cov.GPA.mean():.2f} / {cov.GPA.std():.2f} / {cov.GPA.max():.2f}"),
-                ("share with >= 1 failed unit (observed)", round((cov.Failed_Units > 0).mean(), 4)),
+                ("share with >= 1 failed unit (observed)", round((cov.Failed_Units > 0).mean(), 6)),
                 ("corr(GPA, Graduation_Year)", round(cov[["GPA", "Graduation_Year"]].corr().iloc[0, 1], 3)),
                 ("Age_At_Graduation out of bounds -> missing (undergraduates)", int(_oob.sum()))]
     pd.DataFrame(cov_rows, columns=["item", "value"]).to_csv(out / "academic_coverage.csv", index=False)
@@ -119,11 +119,11 @@ def main():
                 p = oof_predictions(est, build_preprocessor(num, c, sc), X, y)
                 oof[(fname, m)] = p
                 top = p >= np.quantile(p, 0.9)
-                cv_rows.append({"sample": sname, "n": n, "base_rate": round(y.mean(), 4), "gpa_observed_share": round(gpa_obs_share, 4),
+                cv_rows.append({"sample": sname, "n": n, "base_rate": round(y.mean(), 6), "gpa_observed_share": round(gpa_obs_share, 6),
                                 "features": fname, "model": m,
-                                "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4),
-                                "roc_auc_pooled": round(roc_auc_score(y, p), 4),
-                                "pr_auc": round(average_precision_score(y, p), 4), "brier": round(brier_score_loss(y, p), 4),
+                                "roc_auc": round(r["roc_auc_mean"], 6), "roc_auc_sd": round(r["roc_auc_sd"], 6),
+                                "roc_auc_pooled": round(roc_auc_score(y, p), 6),
+                                "pr_auc": round(average_precision_score(y, p), 6), "brier": round(brier_score_loss(y, p), 6),
                                 "top10_lift": round(y[top].mean() / y.mean(), 3)})
                 print(f"  {fname:32s} {m:4s} AUC {r['roc_auc_mean']:.4f} ± {r['roc_auc_sd']:.4f} pooled {roc_auc_score(y, p):.4f}")
         idx = [rng.integers(0, n, n) for _ in range(a.boot)]
@@ -132,16 +132,16 @@ def main():
             base = oof[("T0: 15 pre-graduation predictors", m)]
             ab = np.array([roc_auc_score(yv[i], base[i]) for i in idx])
             boot_rows.append({"sample": sname, "model": m, "features": "T0: 15 pre-graduation predictors",
-                              "roc_auc": round(roc_auc_score(yv, base), 4), "ci_lo": round(np.percentile(ab, 2.5), 4),
-                              "ci_hi": round(np.percentile(ab, 97.5), 4), "delta_vs_T0": np.nan, "delta_lo": np.nan, "delta_hi": np.nan})
+                              "roc_auc": round(roc_auc_score(yv, base), 6), "ci_lo": round(np.percentile(ab, 2.5), 6),
+                              "ci_hi": round(np.percentile(ab, 97.5), 6), "delta_vs_T0": np.nan, "delta_lo": np.nan, "delta_hi": np.nan})
             for fname in ("T0 + GPA", "T0 + GPA + failed units"):
                 p = oof[(fname, m)]
                 aa = np.array([roc_auc_score(yv[i], p[i]) for i in idx]); d = aa - ab
                 boot_rows.append({"sample": sname, "model": m, "features": fname,
-                                  "roc_auc": round(roc_auc_score(yv, p), 4), "ci_lo": round(np.percentile(aa, 2.5), 4),
-                                  "ci_hi": round(np.percentile(aa, 97.5), 4),
-                                  "delta_vs_T0": round(roc_auc_score(yv, p) - roc_auc_score(yv, base), 4),
-                                  "delta_lo": round(np.percentile(d, 2.5), 4), "delta_hi": round(np.percentile(d, 97.5), 4)})
+                                  "roc_auc": round(roc_auc_score(yv, p), 6), "ci_lo": round(np.percentile(aa, 2.5), 6),
+                                  "ci_hi": round(np.percentile(aa, 97.5), 6),
+                                  "delta_vs_T0": round(roc_auc_score(yv, p) - roc_auc_score(yv, base), 6),
+                                  "delta_lo": round(np.percentile(d, 2.5), 6), "delta_hi": round(np.percentile(d, 97.5), 6)})
     pd.DataFrame(cv_rows).to_csv(out / "academic_cv.csv", index=False)
     bdf = pd.DataFrame(boot_rows); bdf.to_csv(out / "academic_bootstrap.csv", index=False)
     print("\n" + bdf.to_string(index=False))
@@ -184,13 +184,16 @@ def main():
         pipe = Pipeline([("p", build_preprocessor(num, cat, sc)), ("m", est)]).fit(X.iloc[tr], y.iloc[tr])
         Xte = X.iloc[te].reset_index(drop=True); base = roc_auc_score(y.iloc[te], pipe.predict_proba(Xte)[:, 1]); d = {}
         for v in num + cat:
-            Xp = Xte.copy(); Xp[v] = rng.permutation(Xp[v].values)
-            d[v] = base - roc_auc_score(y.iloc[te], pipe.predict_proba(Xp)[:, 1])
+            drops = []
+            for _ in range(10):  # 10 permutations per fold, averaged; SD over folds
+                Xp = Xte.copy(); Xp[v] = rng.permutation(Xp[v].values)
+                drops.append(base - roc_auc_score(y.iloc[te], pipe.predict_proba(Xp)[:, 1]))
+            d[v] = float(np.mean(drops))
         perm.append(d)
     perm = pd.DataFrame(perm)
     sh = pd.DataFrame({"shap_share_lr": shares["LR"], "shap_share_hgb": shares["HGB"],
                        "perm_delta_auc_lr": perm.mean(), "perm_delta_auc_lr_sd": perm.std(ddof=0)}).sort_values("shap_share_lr", ascending=False)
-    sh.round(4).to_csv(out / "academic_shap_share.csv"); print("\n" + sh.round(3).to_string())
+    sh.round(6).to_csv(out / "academic_shap_share.csv"); print("\n" + sh.round(3).to_string())
 
     # --- descriptives and odds ratios (primary sample, GPA observed) ---
     b = aud.loc[mask].reset_index(drop=True).assign(y=y.values)

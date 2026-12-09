@@ -1,0 +1,13 @@
+scenario,shift_years,model,n,positives,base_rate,roc_auc,roc_auc_sd,roc_auc_pooled,ci_lo,ci_hi
+reported years (primary),0,LR,16792,3229,0.192294,0.670962,0.011292,0.671279,0.661133,0.681954
+reported years (primary),0,HGB,16792,3229,0.192294,0.66999,0.010703,0.669399,0.659065,0.67999
+all founding years one year earlier,-1,LR,16792,3674,0.218795,0.664947,0.005942,0.664203,0.654031,0.673467
+all founding years one year earlier,-1,HGB,16792,3674,0.218795,0.663464,0.007271,0.661127,0.650386,0.670486
+all founding years two years earlier,-2,LR,16792,4008,0.238685,0.662096,0.008469,0.661902,0.652294,0.671584
+all founding years two years earlier,-2,HGB,16792,4008,0.238685,0.658394,0.004904,0.658448,0.648439,0.667772
+all founding years one year later,1,LR,16792,2811,0.167401,0.676837,0.006327,0.675477,0.664518,0.68564
+all founding years one year later,1,HGB,16792,2811,0.167401,0.675986,0.006081,0.673837,0.662973,0.684455
+all founding years two years later,2,LR,16792,2383,0.141913,0.676257,0.010392,0.675097,0.663235,0.686194
+all founding years two years later,2,HGB,16792,2383,0.141913,0.675608,0.009859,0.675514,0.663552,0.686941
+heaped years (ending in 0 or 5) jittered uniformly within +/-2 years,0,LR,16792,3222,0.191877,0.671252,0.011691,0.671303,0.660767,0.681316
+heaped years (ending in 0 or 5) jittered uniformly within +/-2 years,0,HGB,16792,3222,0.191877,0.669274,0.011314,0.671351,0.661091,0.681005

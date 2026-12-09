@@ -42,9 +42,9 @@ def cv_table(aud, mask, y, label, numeric, cat, repeats):
     rows = []
     for m, (est, sc) in models().items():
         r = summarise(evaluate(est, build_preprocessor(numeric, cat, sc), X, y, n_repeats=repeats), m)
-        rows.append({"analysis": label, "model": m, "n": len(y), "base_rate": round(y.mean(), 4),
-                     "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4),
-                     "pr_auc": round(r["pr_auc_mean"], 4), "brier": round(r["brier_mean"], 4)})
+        rows.append({"analysis": label, "model": m, "n": len(y), "base_rate": round(y.mean(), 6),
+                     "roc_auc": round(r["roc_auc_mean"], 6), "roc_auc_sd": round(r["roc_auc_sd"], 6),
+                     "pr_auc": round(r["pr_auc_mean"], 6), "brier": round(r["brier_mean"], 6)})
         print(f"{label:52s} {m:4s} n={len(y):6,} rate={y.mean():.3f} AUC {rows[-1]['roc_auc']:.4f} ± {rows[-1]['roc_auc_sd']:.4f}")
     return rows
 
@@ -62,9 +62,9 @@ def part_decade(aud, raw, cat, out):
                 if sel.sum() < 300 or y[sel].nunique() < 2:
                     continue
                 rows.append({"outcome": lab, "model": m, "decade": int(d), "n": int(sel.sum()),
-                             "base_rate": round(y[sel].mean(), 4), "roc_auc": round(roc_auc_score(y[sel], p[sel]), 4)})
+                             "base_rate": round(y[sel].mean(), 6), "roc_auc": round(roc_auc_score(y[sel], p[sel]), 6)})
             rows.append({"outcome": lab, "model": m, "decade": "all", "n": len(y),
-                         "base_rate": round(y.mean(), 4), "roc_auc": round(roc_auc_score(y, p), 4)})
+                         "base_rate": round(y.mean(), 6), "roc_auc": round(roc_auc_score(y, p), 6)})
     df = pd.DataFrame(rows); df.to_csv(out / "robustness_within_decade.csv", index=False)
     print(df.pivot_table(index=["outcome", "decade"], columns="model", values="roc_auc").round(3))
 

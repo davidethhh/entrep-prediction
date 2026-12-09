@@ -1,0 +1,16 @@
+contrast,n,share_of_sample,rate_5y
+father owner or partner of a company,4393,0.261613,0.271568
+father not owner (all other answers),12399,0.738387,0.164207
+"father self-employed (owner, trader or freelancer)",7520,0.447832,0.240957
+father employee of a company,3808,0.226775,0.133141
+"father other non-self-employed answers (manager, public servant, other, missing)",5464,0.325393,0.166545
+father = Partner or owner of a company,4393,0.261613,0.271568
+father = Employee of a company,3808,0.226775,0.133141
+father = Manager of a company,2220,0.132206,0.18018
+"father = Public Servant (federal, state or municipal)",2028,0.120772,0.175542
+father = Freelancer,1905,0.113447,0.185302
+father = Trader,1222,0.072773,0.217676
+"father = Other, which one?",697,0.041508,0.134864
+father = Worker of a company,163,0.009707,0.07362
+mother owner or partner of a company,1468,0.087423,0.297003
+either parent owner,4865,0.289721,0.270709

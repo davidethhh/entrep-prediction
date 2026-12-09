@@ -1,3 +1,3 @@
 model,mean_predicted,observed,slope,intercept,brier
-Logistic regression,0.1945,0.1946,0.956,-0.057,0.1481
-Gradient boosting,0.1943,0.1946,0.981,-0.024,0.1478
+Logistic regression,0.194456,0.194589,0.956,-0.057,0.148133
+Gradient boosting,0.194323,0.194589,0.981,-0.024,0.147825

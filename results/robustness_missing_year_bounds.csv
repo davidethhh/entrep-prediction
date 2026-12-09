@@ -1,7 +1,7 @@
 definition,model,n,positives,base_rate,roc_auc,roc_auc_sd,roc_auc_pooled,ci_lo,ci_hi,pr_auc,brier
-no-year founders excluded (primary),LR,16792,3229,0.1923,0.671,0.0113,0.6713,0.6611,0.682,0.333,0.1458
-no-year founders excluded (primary),HGB,16792,3229,0.1923,0.67,0.0107,0.6694,0.6591,0.68,0.3297,0.1461
-no-year founders counted as positive (upper bound),LR,17545,3982,0.227,0.6632,0.012,0.6624,0.6526,0.6721,0.3718,0.1644
-no-year founders counted as positive (upper bound),HGB,17545,3982,0.227,0.6606,0.0119,0.6592,0.6495,0.6685,0.3691,0.1648
-no-year founders counted as negative (lower bound),LR,17545,3229,0.184,0.6625,0.0081,0.6624,0.6524,0.6725,0.3088,0.1422
-no-year founders counted as negative (lower bound),HGB,17545,3229,0.184,0.6619,0.0093,0.6631,0.6528,0.6735,0.3069,0.1424
+no-year founders excluded (primary),LR,16792,3229,0.192294,0.670962,0.011292,0.671279,0.661133,0.681954,0.333047,0.145759
+no-year founders excluded (primary),HGB,16792,3229,0.192294,0.66999,0.010703,0.669399,0.659065,0.67999,0.329667,0.146081
+no-year founders counted as positive (upper bound),LR,17545,3982,0.226959,0.663172,0.011998,0.662444,0.652608,0.67207,0.371792,0.164449
+no-year founders counted as positive (upper bound),HGB,17545,3982,0.226959,0.660559,0.011943,0.659177,0.649522,0.668527,0.369057,0.164841
+no-year founders counted as negative (lower bound),LR,17545,3229,0.184041,0.662513,0.008097,0.662432,0.65244,0.672473,0.308777,0.142209
+no-year founders counted as negative (lower bound),HGB,17545,3229,0.184041,0.661869,0.009322,0.663111,0.652765,0.673454,0.30689,0.142381

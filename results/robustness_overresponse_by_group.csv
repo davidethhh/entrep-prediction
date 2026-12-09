@@ -1,0 +1,11 @@
+scenario,k,rate_women,rate_men,gender_gap_pp,rate_father_owner,rate_father_not_owner,ownership_gap_pp,overall_rate,roc_auc_weighted
+none (observed),1.0,0.144869,0.225285,8.0,0.271568,0.164207,10.7,0.192294,0.671937
+women founders under-respond,1.5,0.202626,0.225285,2.3,0.302452,0.184241,11.8,0.215603,0.650664
+women founders under-respond,2.0,0.253075,0.225285,-2.8,0.330824,0.203336,12.7,0.237605,0.634414
+women founders under-respond,3.0,0.336972,0.225285,-11.2,0.381164,0.238966,14.2,0.278103,0.611225
+founders with a non-owner father under-respond,1.5,0.181066,0.277351,9.6,0.271568,0.227622,4.4,0.238462,0.65065
+founders with a non-owner father under-respond,2.0,0.214324,0.32286,10.9,0.271568,0.282092,-1.1,0.279637,0.637595
+founders with a non-owner father under-respond,3.0,0.273344,0.398605,12.5,0.271568,0.370834,-9.9,0.349933,0.622407
+both (women and non-owner-father founders),1.5,0.202626,0.277351,7.5,0.302452,0.227622,7.5,0.246688,0.652775
+both (women and non-owner-father founders),2.0,0.253075,0.32286,7.0,0.330824,0.282092,4.9,0.294219,0.641832
+both (women and non-owner-father founders),3.0,0.336972,0.398605,6.2,0.381164,0.370834,1.0,0.373302,0.6298

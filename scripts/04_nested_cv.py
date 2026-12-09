@@ -42,8 +42,8 @@ MODELS = {
     "exposure_only": (lambda p: LogisticRegression(max_iter=3000), True, [{}]),
     "lr": (lambda p: LogisticRegression(max_iter=5000, **p), True,
            [{"C": c} for c in (0.003, 0.01, 0.03, 0.1, 0.3, 1.0)]),
-    "svm": (lambda p: SVC(kernel="rbf", gamma="scale", random_state=C.SEED, **p), True,
-            [{"C": c} for c in (0.3, 1.0, 3.0)]),
+    "svm": (lambda p: SVC(kernel="rbf", class_weight="balanced", random_state=C.SEED, **p), True,
+            [{"C": c, "gamma": g} for c in (0.3, 1.0, 3.0) for g in (0.01, 0.03, "scale")]),
     "mlp": (lambda p: MLPClassifier(early_stopping=True, validation_fraction=0.15, n_iter_no_change=25, max_iter=400, random_state=C.SEED, **p), True,
             [{"hidden_layer_sizes": h, "alpha": a}
              for h, a in itertools.product([(32,), (64, 32)], [1e-4, 1e-3, 1e-2])]),

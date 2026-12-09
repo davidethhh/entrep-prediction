@@ -1,0 +1,17 @@
+predictor,type,n_missing,share_missing,n_levels_raw,n_model_columns
+Graduation_Year,numeric,0,0.0,,1
+Age_At_Graduation,numeric,48,0.002859,,2
+Scholarship_Pct,numeric,0,0.0,,1
+Gender,categorical,0,0.0,2.0,2
+Campus,categorical,0,0.0,30.0,28
+Program,categorical,0,0.0,124.0,55
+School,categorical,0,0.0,7.0,7
+Nationality,categorical,0,0.0,34.0,3
+Country_Before_Studies,categorical,0,0.0,35.0,4
+State_Before_Studies,categorical,371,0.022094,32.0,33
+Father_Education,categorical,0,0.0,8.0,8
+Mother_Education,categorical,0,0.0,8.0,8
+Father_Occupation_At_Enrollment,categorical,161,0.009588,10.0,11
+Mother_Occupation_At_Enrollment,categorical,25,0.001489,10.0,11
+Scholarship,categorical,0,0.0,2.0,2
+total,,592,0.035255,,176

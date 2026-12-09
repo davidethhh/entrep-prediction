@@ -147,7 +147,7 @@ def main():
         ]:
             p = holdout(fn, cols); dm, lo, hi = ci(p, ref)
             rows.append({"model": name, "holdout_auc": roc_auc_score(yh, p), "diff_vs_full": dm, "ci_low": lo, "ci_high": hi})
-        t = pd.DataFrame(rows).round(4); t.to_csv(out / "holdout_comparison.csv", index=False)
+        t = pd.DataFrame(rows).round(4); t["n_holdout"] = len(yh); t["n_dev"] = len(yd); t.to_csv(out / "holdout_comparison.csv", index=False)
         print("\nHoldout comparison:"); print(t.to_string(index=False))
 
 

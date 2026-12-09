@@ -62,10 +62,10 @@ def cv_block(aud, mask, y, label, cat, repeats, B, rng, num=None, extra_cols=Non
         r = summarise(evaluate(est, build_preprocessor(num, cat, sc), X, y, n_repeats=repeats), m)
         p = oof_predictions(est, build_preprocessor(num, cat, sc), X, y)
         bs = np.array([roc_auc_score(y.values[i], p[i]) for i in idx])
-        out.append({"definition": label, "model": m, "n": len(y), "positives": int(y.sum()), "base_rate": round(y.mean(), 4),
-                    "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4),
-                    "roc_auc_pooled": round(roc_auc_score(y, p), 4), "ci_lo": round(np.percentile(bs, 2.5), 4),
-                    "ci_hi": round(np.percentile(bs, 97.5), 4), "pr_auc": round(r["pr_auc_mean"], 4), "brier": round(r["brier_mean"], 4)})
+        out.append({"definition": label, "model": m, "n": len(y), "positives": int(y.sum()), "base_rate": round(y.mean(), 6),
+                    "roc_auc": round(r["roc_auc_mean"], 6), "roc_auc_sd": round(r["roc_auc_sd"], 6),
+                    "roc_auc_pooled": round(roc_auc_score(y, p), 6), "ci_lo": round(np.percentile(bs, 2.5), 6),
+                    "ci_hi": round(np.percentile(bs, 97.5), 6), "pr_auc": round(r["pr_auc_mean"], 6), "brier": round(r["brier_mean"], 6)})
         print(f"{label:58s} {m:4s} n={len(y):6,} pos={int(y.sum()):5,} AUC {out[-1]['roc_auc']:.4f} ± {out[-1]['roc_auc_sd']:.4f} pooled {out[-1]['roc_auc_pooled']:.4f} [{out[-1]['ci_lo']:.4f}, {out[-1]['ci_hi']:.4f}]")
     return out
 
@@ -77,6 +77,7 @@ def part_variants(aud, raw, cat, a, rng):
                       ("(b) ... and company 1 last-year sales > 0", {"seriousness": "sales"}),
                       ("(c) ... and >= 2 companies founded", {"seriousness": "serial"}),
                       ("excluding founders with first founding < graduation year", {"exclude_pregrad_founders": True}),
+                      ("excluding founders with first founding <= graduation year", {"exclude_pregrad_founders": "at_or_before"}),
                       ("positives only if a company was founded > graduation year (strict)", {"strict_after_graduation": True})]:
         m, y = build_outcome(aud, raw, "undergrad", H, **kw)
         rows += cv_block(aud, m, y, label, cat, a.repeats, a.boot, rng)
@@ -154,10 +155,10 @@ def part_mi(aud, raw, cat, a, rng, m_imp=20, B_within=400):
         print(f"  imputation {mi + 1:2d}: base rate {y_i.mean():.4f}  AUC {auc:.4f}")
     qbar = np.mean(aucs); W = np.mean(wvars); Bv = np.var(aucs, ddof=1); T = W + (1 + 1 / m_imp) * Bv
     fmi = (1 + 1 / m_imp) * Bv / T
-    df = pd.DataFrame([{"m": m_imp, "n": len(sub), "auc_pooled_mean": round(qbar, 4), "between_sd": round(np.sqrt(Bv), 4),
-                        "within_var": W, "between_var": Bv, "total_var": T, "ci_lo": round(qbar - 1.96 * np.sqrt(T), 4),
-                        "ci_hi": round(qbar + 1.96 * np.sqrt(T), 4), "fmi": round(fmi, 4),
-                        "base_rate_mean": round(float(np.mean(rates)), 4)}])
+    df = pd.DataFrame([{"m": m_imp, "n": len(sub), "auc_pooled_mean": round(qbar, 6), "between_sd": round(np.sqrt(Bv), 6),
+                        "within_var": W, "between_var": Bv, "total_var": T, "ci_lo": round(qbar - 1.96 * np.sqrt(T), 6),
+                        "ci_hi": round(qbar + 1.96 * np.sqrt(T), 6), "fmi": round(fmi, 6),
+                        "base_rate_mean": round(float(np.mean(rates)), 6)}])
     df.to_csv(C.RESULTS / "robustness_multiple_imputation.csv", index=False)
     print(f"MI: AUC {qbar:.4f} (between-imputation SD {np.sqrt(Bv):.4f}); Rubin 95% [{df.ci_lo[0]:.4f}, {df.ci_hi[0]:.4f}]; FMI {fmi:.3f}")
 
@@ -175,15 +176,62 @@ def part_interact(aud, raw, cat, a, rng):
     p1 = oof_predictions(est, build_preprocessor(C.NUMERIC, cat_i, True), Xi, y)
     idx = boot_idx(len(y), a.boot, rng); yv = y.values
     d = np.array([roc_auc_score(yv[i], p1[i]) - roc_auc_score(yv[i], p0[i]) for i in idx])
-    df = pd.DataFrame([{"model": "LR, 15 predictors", "roc_auc_pooled": round(roc_auc_score(y, p0), 4), "delta": np.nan, "ci_lo": np.nan, "ci_hi": np.nan},
-                       {"model": "LR + gender x mother owner + parental owner x school", "roc_auc_pooled": round(roc_auc_score(y, p1), 4),
-                        "delta": round(roc_auc_score(y, p1) - roc_auc_score(y, p0), 4), "ci_lo": round(np.percentile(d, 2.5), 4), "ci_hi": round(np.percentile(d, 97.5), 4)}])
+    df = pd.DataFrame([{"model": "LR, 15 predictors", "roc_auc_pooled": round(roc_auc_score(y, p0), 6), "delta": np.nan, "ci_lo": np.nan, "ci_hi": np.nan},
+                       {"model": "LR + gender x mother owner + parental owner x school", "roc_auc_pooled": round(roc_auc_score(y, p1), 6),
+                        "delta": round(roc_auc_score(y, p1) - roc_auc_score(y, p0), 6), "ci_lo": round(np.percentile(d, 2.5), 6), "ci_hi": round(np.percentile(d, 97.5), 6)}])
     df.to_csv(C.RESULTS / "robustness_interactions.csv", index=False); print(df.to_string(index=False))
+
+
+def part_interact_coef(aud, raw, cat):
+    """Explicit product terms with Wald 95% CIs (unpenalized logistic regression on the pipeline's design matrix, full
+    primary sample). Companion to part_interact, which reports the out-of-fold AUC gain of the same two contrasts."""
+    import statsmodels.api as sm
+    m, y = build_outcome(aud, raw, "undergrad", C.PRIMARY_HORIZON); y = np.asarray(y, dtype=float)
+    X = aud.loc[m, C.NUMERIC + cat].reset_index(drop=True)
+    cat = [c for c in cat if c != "Program"]  # program nests within school: with both, the unpenalized fit is not identified
+    pre = build_preprocessor(C.NUMERIC, cat, True).fit(X[C.NUMERIC + cat])
+    T = pre.transform(X[C.NUMERIC + cat]); D = pd.DataFrame(T.toarray() if hasattr(T, "toarray") else T, columns=pre.get_feature_names_out())
+    D.columns = [c.replace("num__", "").replace("cat__", "") for c in D.columns]
+    # drop one reference level per categorical so the unpenalized fit is identified (the reference is the most frequent level)
+    for v in cat:
+        cols = [c for c in D.columns if c.startswith(v + "_")]
+        if len(cols) > 1:
+            ref = D[cols].sum().idxmax(); D = D.drop(columns=[ref])
+    D = D.loc[:, D.std() > 0]
+    D = D.drop(columns=[c for c in D.columns if c == "School_OTHER"])  # no founders in the residual school group: complete separation
+    from scipy.linalg import qr
+    def independent(M):  # pivoted QR: indices of a maximal linearly independent column set
+        _, Rm, piv = qr(M, mode="economic", pivoting=True)
+        return sorted(piv[: int((np.abs(np.diag(Rm)) > 1e-8 * np.abs(Rm[0, 0])).sum())])
+    keep = [i - 1 for i in independent(np.column_stack([np.ones(len(D)), D.values])) if i > 0]
+    D = D.iloc[:, keep].copy()  # base design made full rank (intercept protected)
+    woman = (X["Gender"].astype(str) == "F").astype(float).values
+    mother = (X["Mother_Occupation_At_Enrollment"] == OWNER).astype(float).values
+    parent = ((X["Father_Occupation_At_Enrollment"] == OWNER) | (X["Mother_Occupation_At_Enrollment"] == OWNER)).astype(float).values
+    D["woman x mother owner"] = woman * mother
+    schools = [c for c in D.columns if c.startswith("School_")]
+    for c in schools:
+        D[f"parental owner x {c[7:]}"] = parent * D[c].values
+    # remove linearly dependent columns (e.g. a missing indicator that duplicates a MISSING one-hot level) so the
+    # unpenalized fit is identified; pivoted QR keeps the first independent set in column order
+    Dc = sm.add_constant(D, has_constant="add")
+    terms = ["woman x mother owner"] + [f"parental owner x {c[7:]}" for c in schools]
+    dependent = [t for t in terms if t not in set(Dc.columns[independent(Dc.values)])]
+    Dc = Dc.drop(columns=dependent)
+    res = sm.Logit(y, Dc).fit(disp=0, maxiter=500, method="newton")
+    ci = res.conf_int()
+    rows = []
+    for term in terms:
+        if term in dependent:
+            rows.append({"term": term, "coef": np.nan, "ci_lo": np.nan, "ci_hi": np.nan, "p_value": np.nan, "n": int(len(y)), "note": "not estimable: the residual school group has no founders (complete separation); it is pooled with the reference school"}); continue
+        rows.append({"term": term, "coef": round(float(res.params[term]), 6), "ci_lo": round(float(ci.loc[term, 0]), 6), "ci_hi": round(float(ci.loc[term, 1]), 6),
+                     "p_value": round(float(res.pvalues[term]), 6), "n": int(len(y)), "note": "log-odds; unpenalized logistic regression with 14 predictors (program omitted because it nests within school), full primary sample; school reference = most frequent school; the residual school group (OTHER) is pooled with the reference"})
+    df = pd.DataFrame(rows); df.to_csv(C.RESULTS / "robustness_interaction_coefficients.csv", index=False); print(df.to_string(index=False))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=["variants", "bounds", "compare", "mi", "interact", "all"], default="all")
+    ap.add_argument("--part", choices=["variants", "bounds", "compare", "mi", "interact", "interact_coef", "all"], default="all")
     ap.add_argument("--repeats", type=int, default=C.N_REPEATS); ap.add_argument("--boot", type=int, default=C.N_BOOT)
     a = ap.parse_args()
     aud = load_audited(C.DATA_AUDITED); raw, _ = load_raw(C.DATA_RAW); cat = C.categorical_for("undergrad")
@@ -193,6 +241,7 @@ def main():
     if a.part in ("compare", "all"): part_compare(aud, raw, cat)
     if a.part in ("mi", "all"): part_mi(aud, raw, cat, a, rng)
     if a.part in ("interact", "all"): part_interact(aud, raw, cat, a, rng)
+    if a.part in ("interact_coef", "all"): part_interact_coef(aud, raw, cat)
 
 
 if __name__ == "__main__":

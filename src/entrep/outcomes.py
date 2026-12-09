@@ -57,7 +57,8 @@ def build_outcome(audited, raw, population="undergrad", horizon=None,
     for the selected rows.
 
     horizon=None            -> 'ever founded'.
-    exclude_pregrad_founders-> drop founders whose first company predates graduation.
+    exclude_pregrad_founders-> True: drop founders whose first company predates graduation;
+                               'at_or_before': also drop those who founded in the graduation year.
     missing_year            -> for founders with no founding year:
                                'exclude' (default), 'positive' or 'negative'
                                (the last two give the bounds of the exclusion).
@@ -87,7 +88,9 @@ def build_outcome(audited, raw, population="undergrad", horizon=None,
     mask &= gy.notna().values & (gy <= sy - horizon).values
     if missing_year == "exclude":
         mask &= ~no_year
-    if exclude_pregrad_founders:
+    if exclude_pregrad_founders == "at_or_before":  # drop founders whose first company dates from the graduation year or earlier
+        mask &= ~(founder & (first <= gy).values)
+    elif exclude_pregrad_founders:
         mask &= ~(founder & (first < gy).values)
     y = (founder & (first <= gy + horizon).values).astype(int)
     if strict_after_graduation:

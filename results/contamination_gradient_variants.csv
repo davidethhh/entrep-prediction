@@ -1,0 +1,13 @@
+tier,description,model,n_extra,roc_auc,roc_auc_sd,roc_auc_pooled,ci_lo,ci_hi,delta_vs_T0,delta_lo,delta_hi
+T0_audited,15 pre-graduation predictors,LR,0,0.670962,0.011292,0.671279,0.661133,0.681954,,,
+T0_audited,15 pre-graduation predictors,HGB,0,0.66999,0.010703,0.669399,0.659065,0.67999,,,
+T1c_Q46_network,"+ Tec contacts, all four items (as in the contamination-gradient table of the article)",LR,4,0.720627,0.009885,0.720526,0.710693,0.729929,0.04916,0.041818,0.056747
+T1c_Q46_network,"+ Tec contacts, all four items (as in the contamination-gradient table of the article)",HGB,4,0.722777,0.010329,0.722072,0.712338,0.731628,0.052617,0.044832,0.060669
+T1c_without_business_partner_item,+ Tec contacts without Q46#1_2 (partner in a company),LR,3,0.67158,0.012072,0.672129,0.661928,0.68287,0.000856,-0.00057,0.0023
+T1c_without_business_partner_item,+ Tec contacts without Q46#1_2 (partner in a company),HGB,3,0.670687,0.011108,0.669991,0.659771,0.680501,0.000619,-0.001579,0.002887
+T2a_career_trajectory,"+ career trajectory, all items (as in the contamination-gradient table of the article)",LR,10,0.782591,0.008625,0.783056,0.773676,0.791735,0.111628,0.102164,0.121225
+T2a_career_trajectory,"+ career trajectory, all items (as in the contamination-gradient table of the article)",HGB,10,0.782746,0.007487,0.782518,0.773012,0.791488,0.112947,0.103265,0.122508
+T2a_owner_options_masked,+ career trajectory with the 'Owner' position and 'Self employment' size options masked,LR,10,0.76888,0.010425,0.769151,0.75984,0.778696,0.097752,0.088238,0.107086
+T2a_owner_options_masked,+ career trajectory with the 'Owner' position and 'Self employment' size options masked,HGB,10,0.773331,0.009493,0.773174,0.763579,0.782315,0.103652,0.093772,0.113008
+T2a_without_position_items,+ career trajectory without the position and firm-size items (Q19 and Q18 only),LR,6,0.743941,0.012228,0.743766,0.734115,0.753511,0.072342,0.063856,0.080961
+T2a_without_position_items,+ career trajectory without the position and firm-size items (Q19 and Q18 only),HGB,6,0.747812,0.011909,0.747894,0.738325,0.757618,0.078348,0.069625,0.086818

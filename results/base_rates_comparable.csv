@@ -1,0 +1,37 @@
+population,no_year_founders,cohort,n,rate
+undergrad,negative,all cohorts,17545,0.184041
+undergrad,negative,before 1970,85,0.152941
+undergrad,negative,1970s,275,0.138182
+undergrad,negative,1980s,1191,0.20487
+undergrad,negative,1990s,3233,0.156511
+undergrad,negative,2000s,5359,0.157119
+undergrad,negative,2010s (2010-2018),7402,0.214266
+undergrad,negative,2010-2012 (Ayala-Gaytan 2010s with 5y follow-up),1925,0.195844
+undergrad,negative,2013-2018,5477,0.220741
+undergrad,exclude,all cohorts,16792,0.192294
+undergrad,exclude,before 1970,75,0.173333
+undergrad,exclude,1970s,251,0.151394
+undergrad,exclude,1980s,1122,0.217469
+undergrad,exclude,1990s,3049,0.165956
+undergrad,exclude,2000s,5127,0.164229
+undergrad,exclude,2010s (2010-2018),7168,0.221261
+undergrad,exclude,2010-2012 (Ayala-Gaytan 2010s with 5y follow-up),1854,0.203344
+undergrad,exclude,2013-2018,5314,0.227512
+all,negative,all cohorts,20600,0.186796
+all,negative,before 1970,86,0.151163
+all,negative,1970s,286,0.136364
+all,negative,1980s,1263,0.204276
+all,negative,1990s,3520,0.160795
+all,negative,2000s,6277,0.158356
+all,negative,2010s (2010-2018),9168,0.21575
+all,negative,2010-2012 (Ayala-Gaytan 2010s with 5y follow-up),2438,0.194422
+all,negative,2013-2018,6730,0.223477
+all,exclude,all cohorts,19775,0.194589
+all,exclude,before 1970,76,0.171053
+all,exclude,1970s,261,0.149425
+all,exclude,1980s,1192,0.216443
+all,exclude,1990s,3327,0.170123
+all,exclude,2000s,6018,0.165171
+all,exclude,2010s (2010-2018),8901,0.222222
+all,exclude,2010-2012 (Ayala-Gaytan 2010s with 5y follow-up),2356,0.201188
+all,exclude,2013-2018,6545,0.229794

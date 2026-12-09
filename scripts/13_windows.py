@@ -64,16 +64,16 @@ def main():
                 y = y[keep[mask]]; mask = mask & keep
             y = pd.Series(y); X = aud.loc[mask, C.NUMERIC + cat].reset_index(drop=True)
             info = {"window": "ever" if H is None else f"{H} yrs", "sample": "own sample" if sample == "own" else f"common cohorts (<= {common_max})",
-                    "n": len(y), "base_rate": round(y.mean(), 4)}
+                    "n": len(y), "base_rate": round(y.mean(), 6)}
             for name, (pre, mk) in cohort_baselines().items():
                 Xg = X[["Graduation_Year"]]
                 r = summarise(evaluate(mk(), pre, Xg, y, n_repeats=a.repeats), name)
                 p = oof_predictions(mk(), pre, Xg, y)
-                rows.append({**info, "model": name, "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4), "roc_auc_pooled": round(roc_auc_score(y, p), 4)})
+                rows.append({**info, "model": name, "roc_auc": round(r["roc_auc_mean"], 6), "roc_auc_sd": round(r["roc_auc_sd"], 6), "roc_auc_pooled": round(roc_auc_score(y, p), 6)})
             pre = build_preprocessor(C.NUMERIC, cat, True)
             r = summarise(evaluate(LogisticRegression(random_state=C.SEED, **C.TUNED_LR), pre, X, y, n_repeats=a.repeats), "full_LR")
             p = oof_predictions(LogisticRegression(random_state=C.SEED, **C.TUNED_LR), pre, X, y)
-            rows.append({**info, "model": "full_LR", "roc_auc": round(r["roc_auc_mean"], 4), "roc_auc_sd": round(r["roc_auc_sd"], 4), "roc_auc_pooled": round(roc_auc_score(y, p), 4)})
+            rows.append({**info, "model": "full_LR", "roc_auc": round(r["roc_auc_mean"], 6), "roc_auc_sd": round(r["roc_auc_sd"], 6), "roc_auc_pooled": round(roc_auc_score(y, p), 6)})
             print(f"{info['window']:6s} {info['sample']:28s} n={len(y):6,} rate={y.mean():.3f}  " +
                   "  ".join(f"{r_['model']}={r_['roc_auc']:.3f}" for r_ in rows[-5:]))
     df = pd.DataFrame(rows); df.to_csv(C.RESULTS / "robustness_windows.csv", index=False)
