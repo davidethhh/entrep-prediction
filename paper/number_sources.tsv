@@ -1,6 +1,6 @@
 quoted_context	file	query	column	transform	note
 an AUC of 0.67 that stays within 0.65--0.68	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	abstract
-stricter timing lowers it to 0.63 and stricter definitions	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	abstract lower bound (strict target)
+stricter timing lowers the AUC to 0.63 and stricter definitions	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	abstract lower bound (strict target)
 stricter definitions of founding raise it to 0.70.	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	abstract upper bound (two or more companies)
 raise the AUC to 0.71 with recalled	contamination_gradient_undergrad_h5.csv	tier == 'T1a_Q21_at_grad' and model == 'LR'	roc_auc_pooled	r2	abstract
 and 0.78 with career history	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	roc_auc_pooled	r2	abstract
@@ -144,8 +144,8 @@ between 2.4\% and 4.2\% against	hazard_by_year_gender.csv	period_int >= 2 and pe
 and 4.2\% against 1.5\%	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'M'	hazard	max_pct1	discussion 5
 against 1.5\% to 2.6\% in the following	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'F'	hazard	min_pct1	discussion 5
 to 2.6\% in the following years	hazard_by_year_gender.csv	period_int >= 2 and period_int <= 20 and Gender == 'F'	hazard	max_pct1	discussion 5
-after the graduation year gives 0.63, and stricter definitions	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	conclusion lower bound
-and stricter definitions of founding up to 0.70.	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	conclusion upper bound
+after the graduation year lowers the AUC to 0.63, and stricter definitions	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	conclusion lower bound
+and stricter definitions of founding (a company still operating, positive sales, two or more companies) raise it to 0.70	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	conclusion upper bound
 prediction of founding within five years reaches an AUC of 0.67 and stays there. We use	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	discussion 1 opening
 computes from its own survey (0.78 to 0.93 in our gradient)	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	roc_auc_pooled	r2	implications lower
 own survey (0.78 to 0.93 in our gradient) describe	contamination_gradient_undergrad_h5.csv	tier == 'T3_structural' and model == 'LR'	roc_auc_pooled	r2	implications upper
@@ -317,16 +317,7 @@ fifteen predictors, gives 0.672 (95\% interval	robustness_multiple_imputation.cs
 by Rubin's rules 0.661 to 0.683; fraction	robustness_multiple_imputation.csv	m == 20	ci_lo	r3	results P8
 rules 0.661 to 0.683; fraction of missing	robustness_multiple_imputation.csv	m == 20	ci_hi	r3	results P8
 fraction of missing information 9.3\%; Table~S14). These 753	robustness_multiple_imputation.csv	m == 20	fmi	pct1	results P8
-information 9.3\%; Table~S14). These 753 founders are not	descriptives.csv	item.str.startswith('undergraduate founders without a founding year, cohorts')	value	int	results P8
-they include more women (36.9\% versus 32.1\%)	robustness_missing_year_covariates.csv	variable == 'Gender' and level == 'F'	without_year	pct1	results P8 (no-year founders)
-(36.9\% versus 32.1\%), more business	robustness_missing_year_covariates.csv	variable == 'Gender' and level == 'F'	with_year	pct1	results P8
-more business graduates (42.4\% versus 34.0\%)	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Negocios'	without_year	pct1	results P8
-(42.4\% versus 34.0\%), fewer engineering	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Negocios'	with_year	pct1	results P8
-fewer engineering graduates (37.2\% versus 46.0\%)	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Ingeniería y Ciencias'	without_year	pct1	results P8
-(37.2\% versus 46.0\%) and more children	robustness_missing_year_covariates.csv	variable == 'School' and level == 'Ingeniería y Ciencias'	with_year	pct1	results P8
-children of business owners (40.0\% versus 33.0\%)	robustness_missing_year_covariates.csv	variable == 'Father_Occupation_At_Enrollment' and level == 'Partner or owner of a company'	without_year	pct1	results P8
-(40.0\% versus 33.0\%); all standardized	robustness_missing_year_covariates.csv	variable == 'Father_Occupation_At_Enrollment' and level == 'Partner or owner of a company'	with_year	pct1	results P8
-all standardized differences are below 0.18	robustness_missing_year_covariates.csv	std_diff < 0	std_diff	min_r2abs	results P8 (largest |d| = 0.179, negative sign)
+information 9.3\%; Table~S14). These 753 founders differ	descriptives.csv	item.str.startswith('undergraduate founders without a founding year, cohorts')	value	int	results P8
 more predictable: 0.682 when at least one company is still operating	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(a)')	roc_auc_pooled	r3	results P9
 0.666 when the first company reports positive sales	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(b)')	roc_auc_pooled	r3	results P9
 and 0.701 for respondents with two or more companies	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r3	results P9
@@ -369,12 +360,6 @@ leaving 20,563 respondents, and the 665	descriptives.csv	item == 'time-to-event 
 and the 665 who founded before graduating are either excluded (19,898	descriptives.csv	item == 'pre-graduation founders, all cohorts with a graduation year'	value	int	methods 3.9 flow
 either excluded (19,898, the main specification)	descriptives.csv	item == 'time-to-event sample, pre-graduation founders excluded'	value	int	methods 3.9 flow
 against 20.5\% expected from the calendar years covered	founding_year_heaping.csv	subset.str.startswith('all')	expected_share	pct1	results P10
-(23.2\% against 20.0\% expected for events 10 to 19	founding_year_heaping.csv	subset.str.startswith('events 10-19')	share_ending_0_or_5	pct1	results P10
-against 20.0\% expected for events 10 to 19 years	founding_year_heaping.csv	subset.str.startswith('events 10-19')	expected_share	pct1	results P10
-25.6\% against 20.4\% for events 20 or more years old	founding_year_heaping.csv	subset.str.startswith('events 20')	share_ending_0_or_5	pct1	results P10
-against 20.4\% for events 20 or more years old)	founding_year_heaping.csv	subset.str.startswith('events 20')	expected_share	pct1	results P10
-3 to 5 years old the share (37.4\%) is close to the 33.3\% expected	founding_year_heaping.csv	subset.str.startswith('events 3-5')	share_ending_0_or_5	pct1	results P10
-is close to the 33.3\% expected, because one	founding_year_heaping.csv	subset.str.startswith('events 3-5')	expected_share	pct1	results P10
 (24.9\%, against 20.5\% expected), a heaping	founding_year_heaping.csv	subset.str.startswith('all')	expected_share	pct1	limitations
 excluded (oldest quartile 25.7\% and 25.3\%)	descriptives.csv	item == '5y rate, age at graduation <= 30 only, quartile (23.0, 30.0]'	value	pct1	results P4
 (oldest quartile 25.7\% and 25.3\%), so it	descriptives.csv	item == '5y rate, age at graduation <= 26 only, quartile (23.0, 26.0]'	value	pct1	results P4
@@ -519,8 +504,6 @@ equalizes selection (10.6\% of women and 9.6\% of men selected	fairness_operatin
 (10.6\% of women and 9.6\% of men selected, recall	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	selected_share	pct1	round2 C
 of men selected, recall 21.4\% and 18.1\%) but not precision	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	recall	pct1	round2 C
 recall 21.4\% and 18.1\%) but not precision (29.4	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	recall	pct1	round2 C
-but not precision (29.4\% against 42.4\%), and lowers	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	round2 C
-precision (29.4\% against 42.4\%), and lowers the AUC to 0.652 (Table~S28)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	round2 C
 and lowers the AUC to 0.652 (Table~S28); the gender-correlated	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	roc_auc_pooled	r3	round2 C
 Of the career-trajectory step, 0.008 is obtained from the missingness indicators	contamination_gradient_skip_patterns.csv	tier == 'T2a_career_trajectory'	delta_vs_T0	r3	round2 C
 the founder-only item's indicator alone reaches 0.930, because	contamination_gradient_skip_patterns.csv	tier == 'T3_structural'	roc_auc_pooled	r3	round2 C
@@ -549,8 +532,6 @@ moves the sample-level AUC outside 0.65--0.68 (	robustness_windows.csv	window ==
 AUC outside 0.65--0.68 (within decades and campuses	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	conclusion plateau band
 removing the attribute buys both, approximately (recall 21.4\% for women	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	recall	pct1	discussion 5.2 fairness (no-gender)
 (recall 21.4\% for women against 18.1\% for men)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	recall	pct1	discussion 5.2 fairness (no-gender)
-less often than a selected man (29.4\% against 42.4\%)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	discussion 5.2 fairness (no-gender)
-(29.4\% against 42.4\%), and with unequal	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	discussion 5.2 fairness (no-gender)
 excludes them, 0.651 [0.640, 0.663] on 15,952 graduates	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	roc_auc_pooled	r3	results, strict recode vs exclusion (D)
 0.651 [0.640, 0.663] on 15,952	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	ci_lo	r3	results (D)
 [0.640, 0.663] on 15,952 graduates	robustness_outcome_variants.csv	definition == 'excluding founders with first founding <= graduation year' and model == 'LR'	ci_hi	r3	results (D)
@@ -578,3 +559,8 @@ has a five-year founding rate of 54.1\% ($n$ = 98)	participant_characteristics.c
 founding rate of 54.1\% ($n$ = 98) and the School	participant_characteristics.csv	predictor == 'Program' and level == 'Licenciado en Creación y Desarrollo de Empresas'	n	int	discussion 5.2 program
 Architecture, Art and Design 31.6\%, against	participant_characteristics.csv	predictor == 'School' and level == 'Arquitectura, Arte y Diseño'	founding_rate_5y	pct1	discussion 5.2 school
 against 16.7\% in Engineering and Sciences (Table~S3)	participant_characteristics.csv	predictor == 'School' and level == 'Ingeniería y Ciencias'	founding_rate_5y	pct1	discussion 5.2 school
+but not precision (29.4\% against 42.4\%), and lowers	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	round2 C
+less often than a selected man (29.4\% against 42.4\%)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	discussion 5.2 fairness (no-gender)
+(29.4\% against 42.4\%), and with unequal	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	discussion 5.2 fairness (no-gender)
+(all standardized differences below 0.18; Table~S13)	robustness_missing_year_covariates.csv	std_diff < 0	std_diff	min_r2abs	results P8 (largest |d| = 0.179, negative sign)
+precision (29.4\% against 42.4\%), and lowers the AUC to 0.652 (Table~S28)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	round2 C
