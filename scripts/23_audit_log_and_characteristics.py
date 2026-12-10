@@ -69,7 +69,9 @@ def main():
     ncol = int(pm.loc[pm.predictor == "total", "n_model_columns"].iloc[0])
     ss = pd.DataFrame([{"item": "events (founded within 5 years), primary sample", "value": int(y.sum())},
                        {"item": "model columns", "value": ncol},
-                       {"item": "events per model column", "value": round(float(y.sum()) / ncol, 6)}])
+                       {"item": "events per model column", "value": round(float(y.sum()) / ncol, 6)},
+                       {"item": "Q23 = yes, all respondents (share)", "value": round(float(aud["is_entrepreneur"].mean()), 6)},
+                       {"item": "Q23 = yes, all respondents (count)", "value": int(aud["is_entrepreneur"].sum())}])
     ss.to_csv(C.RESULTS / "sample_size.csv", index=False); print(ss.to_string(index=False))
 
 

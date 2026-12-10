@@ -54,6 +54,7 @@ or script by script:
 | `19_supplement.py` | builds the Supplementary Material (objects numbered S1… and grouped by the article section they support; static tables in `paper/supp_static/`; S1 audit dictionary and tiers, S2 founder-only item, S3 calibration, robustness tables, S13 interactions, S14 academic records) | `paper/supplement.tex`, `figures/figS2_*` |
 | `22_reviewer_checks.py` | operating points, calibration by group, tier variants, predictor subsets, window truncation, recall-error shift, raking, no-gender operating points, skip patterns, over-response (Tables 11-12, S21-S30) | `results/fairness_operating_point.csv`, `results/robustness_*.csv` |
 | `23_audit_log_and_characteristics.py` | leakage audit log with class and reason per column, participant characteristics (Table S3), numeric scalers, sample size / EPV | `results/leakage_audit_log.csv`, `results/participant_characteristics.csv`, `results/numeric_scalers.csv`, `results/sample_size.csv` |
+| `24_seed_sensitivity.py` | nested cross-validation of the primary logistic regression under five other fold seeds (Table S39) | `results/seed_sensitivity_lr.csv` |
 | `20_class_version.py` | builds the class version of the manuscript (historical) | `paper/main_class.tex` |
 
 Primary analysis (manuscript v2): undergraduates (`--population undergrad`), founded within 5 years of
@@ -74,7 +75,7 @@ predictors. The rare-category rule (n < 30 → OTHER) is learned from training r
 ## Layout
 
     src/entrep/        config, data, outcomes, preprocessing, models, evaluation, tiers, text
-    scripts/           numbered analysis entry points (01-23)
+    scripts/           numbered analysis entry points (01-24)
     results/           aggregate outputs (tracked) — start with results/RESULTS.md
     figures/           manuscript figures (tracked)
     paper/             LaTeX manuscript (interact class, apacite)

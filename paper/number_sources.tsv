@@ -24,12 +24,12 @@ and 12\%) and almost the same	shap/variable_importance_lr.csv	variable == 'Schoo
 age at graduation next (6\% and 10\%)	shap/variable_importance_lr.csv	variable == 'Age_At_Graduation'	share	pct0	discussion 2
 (6\% and 10\%). The raw rates	shap/variable_importance_hgb.csv	variable == 'Age_At_Graduation'	share	pct0	discussion 2
 22.5\% of men found within five years	descriptives.csv	item == '5y rate, Gender=M'	value	pct1	discussion 2
-against 14.5\% of women	descriptives.csv	item == '5y rate, Gender=F'	value	pct1	discussion 2
+against 14.5\% of women; 27.2\% of graduates	descriptives.csv	item == '5y rate, Gender=F'	value	pct1	discussion 2
 27.2\% of graduates whose father owned	descriptives.csv	item == '5y rate, father = Partner or owner of a company'	value	pct1	discussion 2
 against 13.3\% of those whose father	descriptives.csv	item == '5y rate, father = Employee of a company'	value	pct1	discussion 2
 31.6\% in architecture	descriptives.csv	item == '5y rate, school = Arquitectura, Arte y Diseño'	value	pct1	discussion 2
 20.9\% in business against	descriptives.csv	item == '5y rate, school = Negocios'	value	pct1	discussion 2
-16.7\% in engineering	descriptives.csv	item == '5y rate, school = Ingeniería y Ciencias'	value	pct1	discussion 2
+20.9\% in business against 16.7\% in engineering. The gender ratio	descriptives.csv	item == '5y rate, school = Ingeniería y Ciencias'	value	pct1	discussion 2
 together hold under 7\% of the attribution	shap/variable_importance_lr.csv	variable in ['Mother_Education','Father_Education']	share	sum_pct0_ceil	discussion 2 (4.5+2.4 = 6.9 -> under 7)
 either scholarship variable costs at most 0.004 AUC	shap/permutation_importance_lr.csv	variable == 'Scholarship'	perm_mean	r3	discussion 2
 29.7\% of graduates whose mother owned	descriptives.csv	item == '5y rate, mother = Partner or owner of a company'	value	pct1	discussion 2
@@ -564,3 +564,16 @@ less often than a selected man (29.4\% against 42.4\%)	fairness_operating_point.
 (29.4\% against 42.4\%), and with unequal	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	discussion 5.2 fairness (no-gender)
 (all standardized differences below 0.18; Table~S13)	robustness_missing_year_covariates.csv	std_diff < 0	std_diff	min_r2abs	results P8 (largest |d| = 0.179, negative sign)
 precision (29.4\% against 42.4\%), and lowers the AUC to 0.652 (Table~S28)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	round2 C
+38.1\% of the 25,358 respondents answered yes to Q23	sample_size.csv	item == 'Q23 = yes, all respondents (share)'	value	pct1	methods 3.4 EXATEC report comparison
+our five-year rate for 2010s graduates is 22.1\%	subgroup_auc_undergrad_h5.csv	group == 'decade' and level == '2010s'	base_rate	pct1	methods 3.4 EXATEC report comparison
+age at graduation: 22.5\% of men founded	descriptives.csv	item == '5y rate, Gender=M'	value	pct1	conclusion rates
+founded within five years against 14.5\% of women, 27.2	descriptives.csv	item == '5y rate, Gender=F'	value	pct1	conclusion rates
+of women, 27.2\% of the children of business owners against 13.3	descriptives.csv	item == '5y rate, father = Partner or owner of a company'	value	pct1	conclusion rates
+business owners against 13.3\% of the children of employees, 31.6	descriptives.csv	item == '5y rate, father = Employee of a company'	value	pct1	conclusion rates
+children of employees, 31.6\% of architecture and 20.9	descriptives.csv	item == '5y rate, school = Arquitectura, Arte y Diseño'	value	pct1	conclusion rates
+31.6\% of architecture and 20.9\% of business graduates against 16.7	descriptives.csv	item == '5y rate, school = Negocios'	value	pct1	conclusion rates
+business graduates against 16.7\% in engineering, and 24.1	descriptives.csv	item == '5y rate, school = Ingeniería y Ciencias'	value	pct1	conclusion rates
+in engineering, and 24.1\% of the 2015--2018 cohorts against 16.4	descriptives.csv	item == '5y rate, cohorts 2015-2018'	value	pct1	conclusion rates
+2015--2018 cohorts against 16.4\% of the 1995--2009 cohorts, while	descriptives.csv	item == '5y rate, cohorts 1995-2009'	value	pct1	conclusion rates
+give pooled AUCs of 0.668 to 0.670 for the primary	seed_sensitivity_lr.csv	model == 'lr'	roc_auc_pooled	min_r3	methods 3.7 seed sensitivity
+AUCs of 0.668 to 0.670 for the primary logistic	seed_sensitivity_lr.csv	model == 'lr'	roc_auc_pooled	max_r3	methods 3.7 seed sensitivity

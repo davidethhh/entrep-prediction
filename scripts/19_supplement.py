@@ -346,6 +346,10 @@ def main():
     L.append("\\section{Tables and figure moved from the article}")
     L.append("\\noindent Tables S35--S38 and Figure S6 were part of the Results and Methods sections of the article and were moved here to shorten it; the article cites them by number.\n")
     L.append(static("moved_results.tex"))
+    ss = pd.read_csv(R / "seed_sensitivity_lr.csv")
+    L.append(tab(ss, ["seed", "roc_auc_pooled"], ["Fold-assignment seed", "Pooled out-of-fold AUC"],
+                 "Seed sensitivity of the nested cross-validation: pooled out-of-fold AUC of the primary logistic regression (15 predictors, founded within 5 years, $n$ = 16{,}792) under five fold assignments other than the one used in the article (which gives 0.672).",
+                 "tab:S39_seeds", colspec="lr", fmt={"roc_auc_pooled": lambda v: f"{v:.3f}"}))
     L.append("\\clearpage\n\\bibliographystyle{apacite}\n\\bibliography{references}")
     L.append("\\end{document}")
     body = "\n".join(L).replace("\n\\section{", "\n\\FloatBarrier\\needspace{0.4\\textheight}\n\\section{")
