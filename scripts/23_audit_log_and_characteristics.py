@@ -20,6 +20,16 @@ def main():
     x = pd.ExcelFile(C.DATA_AUDITED)
     ca = x.parse("Column_Audit")
     assert set(ca.columns) >= {"code", "question_text", "class", "reason"} and len(ca) == 226
+    # clarifying clauses appended to the audit reasons where the class or the article needs them stated explicitly
+    NOTES = {
+        "Q1": "; excluded as ambiguous because the item does not say when the reported status applies (the registry gender is used)",
+        "Q1.1_1": "; used as age at graduation = age at survey - (2023 - graduation year), Section 3.3",
+        "Q46#1_1": "; ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c",
+        "Q46#1_2": "; ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c",
+        "Q46#1_3": "; ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c",
+        "Q46#1_4": "; ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c",
+    }
+    ca["reason"] = [str(r) + NOTES.get(str(c), "") for c, r in zip(ca["code"], ca["reason"])]
     ca[["idx", "code", "question_text", "class", "reason"]].to_csv(C.RESULTS / "leakage_audit_log.csv", index=False)
     print("audit log:", ca["class"].value_counts().to_dict())
 
@@ -40,7 +50,7 @@ def main():
         small = counts[[k for k in counts.index if not pd.isna(k) and counts[k] < 30]].sum()
         if small:
             sel = s.isin([k for k in counts.index if not pd.isna(k) and counts[k] < 30])
-            rows.append({"predictor": v, "level": f"other levels (each < 30; {int((counts < 30)[[k for k in counts.index if not pd.isna(k)]].sum())} levels)", "n": int(small), "share": round(small / len(X), 6), "founding_rate_5y": round(float(y[sel].mean()), 6)})
+            rows.append({"predictor": v, "level": f"other levels (each < 30; {int((counts < 30)[[k for k in counts.index if not pd.isna(k)]].sum())} level" + ("s" if int((counts < 30)[[k for k in counts.index if not pd.isna(k)]].sum()) != 1 else "") + ")", "n": int(small), "share": round(small / len(X), 6), "founding_rate_5y": round(float(y[sel].mean()), 6)})
         miss = int(s.isna().sum())
         if miss:
             rows.append({"predictor": v, "level": "missing", "n": miss, "share": round(miss / len(X), 6), "founding_rate_5y": round(float(y[s.isna()].mean()), 6)})
@@ -51,7 +61,8 @@ def main():
             rows.append({"predictor": v, "level": "missing", "n": int(s.isna().sum()), "share": round(s.isna().mean(), 6), "founding_rate_5y": round(float(y[s.isna()].mean()), 6)})
     pc = pd.DataFrame(rows); pc.to_csv(C.RESULTS / "participant_characteristics.csv", index=False)
     print("characteristics rows:", len(pc))
-    sc = pd.DataFrame([{"variable": v, "mean": round(float(pd.to_numeric(X[v], errors="coerce").mean()), 6), "sd": round(float(pd.to_numeric(X[v], errors="coerce").std(ddof=0)), 6),
+    imp = lambda v: pd.to_numeric(X[v], errors="coerce").fillna(pd.to_numeric(X[v], errors="coerce").median())  # as the pipeline: median imputation, then StandardScaler
+    sc = pd.DataFrame([{"variable": v, "mean": round(float(imp(v).mean()), 6), "sd": round(float(imp(v).std(ddof=0)), 6),
                         "note": "primary sample; median-imputed before scaling in the pipeline (StandardScaler, population SD)"} for v in C.NUMERIC])
     sc.to_csv(C.RESULTS / "numeric_scalers.csv", index=False); print(sc.to_string(index=False))
     pm = pd.read_csv(C.RESULTS / "predictor_missingness.csv")

@@ -2,6 +2,7 @@
 
 PhD manuscript repository — Tecnológico de Monterrey.
 Target venue: *Cogent Education* (Taylor & Francis).
+Submitted version: release [`v1.0-submission`](https://github.com/davidethhh/entrep-prediction/releases/tag/v1.0-submission).
 
 ## Data policy
 
@@ -50,7 +51,10 @@ or script by script:
 | `08_figures.py` | manuscript figures | `figures/fig1..fig7, figS3` |
 | `09_results_summary.py` | compiles all tables into a fact sheet | `results/RESULTS.md` |
 | `18_update_manuscript.py` | rewrites the numeric table bodies of `paper/main.tex` from `results/` | `paper/main.tex` |
-| `19_supplement.py` | builds the Supplementary Material (objects numbered S1… in order of first reference from the article; static tables in `paper/supp_static/`; S1 audit dictionary and tiers, S2 founder-only item, S3 calibration, robustness tables, S13 interactions, S14 academic records) | `paper/supplement.tex`, `figures/figS2_*` |
+| `19_supplement.py` | builds the Supplementary Material (objects numbered S1… and grouped by the article section they support; static tables in `paper/supp_static/`; S1 audit dictionary and tiers, S2 founder-only item, S3 calibration, robustness tables, S13 interactions, S14 academic records) | `paper/supplement.tex`, `figures/figS2_*` |
+| `22_reviewer_checks.py` | operating points, calibration by group, tier variants, predictor subsets, window truncation, recall-error shift, raking, no-gender operating points, skip patterns, over-response (Tables 11-12, S21-S30) | `results/fairness_operating_point.csv`, `results/robustness_*.csv` |
+| `23_audit_log_and_characteristics.py` | leakage audit log with class and reason per column, participant characteristics (Table S3), numeric scalers, sample size / EPV | `results/leakage_audit_log.csv`, `results/participant_characteristics.csv`, `results/numeric_scalers.csv`, `results/sample_size.csv` |
+| `20_class_version.py` | builds the class version of the manuscript (historical) | `paper/main_class.tex` |
 
 Primary analysis (manuscript v2): undergraduates (`--population undergrad`), founded within 5 years of
 graduation (`--horizon 5`), cohorts graduating in 2018 or earlier, age at graduation as predictor.
@@ -70,7 +74,7 @@ predictors. The rare-category rule (n < 30 → OTHER) is learned from training r
 ## Layout
 
     src/entrep/        config, data, outcomes, preprocessing, models, evaluation, tiers, text
-    scripts/           numbered analysis entry points (01-09)
+    scripts/           numbered analysis entry points (01-23)
     results/           aggregate outputs (tracked) — start with results/RESULTS.md
     figures/           manuscript figures (tracked)
     paper/             LaTeX manuscript (interact class, apacite)

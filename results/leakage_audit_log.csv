@@ -25,9 +25,9 @@ idx,code,question_text,class,reason
 23,LocationLongitude,Location Longitude,META,Qualtrics administrative field
 24,DistributionChannel,Distribution Channel,META,Qualtrics administrative field
 25,UserLanguage,User Language,META,Qualtrics administrative field
-26,Q1,You are: - Selected Choice,EXCLUDED_AMBIGUOUS,Q1 self-reported gender (dup of admin record)
+26,Q1,You are: - Selected Choice,EXCLUDED_AMBIGUOUS,Q1 self-reported gender (dup of admin record); excluded as ambiguous because the item does not say when the reported status applies (the registry gender is used)
 27,Q1_4_TEXT,You are: - I prefer describe myself like as: - Text,OPEN_TEXT,Q1_4_TEXT gender self-description
-28,Q1.1_1,How old are you?,PRE,Age at survey (exposure control)
+28,Q1.1_1,How old are you?,PRE,"Age at survey (exposure control); used as age at graduation = age at survey - (2023 - graduation year), Section 3.3"
 29,Q2,nationality,PRE,Nationality
 30,Q3,living country,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
 31,Q3.1_1,In which state do you live?,POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
@@ -227,10 +227,10 @@ Maxi - Through work experience",EXCLUDED_AMBIGUOUS,retrospective skill-developme
 206,Q45_3,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - If I were to study again in ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
 207,Q45_4,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - I would recommend others to ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
 208,Q45_5,"On a scale of 0 to 10, where 0 is Strongly Disagree and 10 Strongly Agree, rate how much you agree with the following statements. - Tec de Monterrey is always i",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
-209,Q46#1_1,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - a. Is or was your sentimental partner",EXCLUDED_AMBIGUOUS,Q46a met romantic partner at Tec (status assessed post-grad)
-210,Q46#1_2,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - b. Is or was your partner in companies or organizations",EXCLUDED_AMBIGUOUS,Q46b met business partner at Tec (outcome-contaminated: partner implies founded)
-211,Q46#1_3,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - c. Is or was one of your main friends",EXCLUDED_AMBIGUOUS,Q46c met main friend at Tec (retrospective status)
-212,Q46#1_4,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - d. Made it easy for you to find good jobs",EXCLUDED_AMBIGUOUS,Q46d met job-facilitator at Tec (post-grad outcome)
+209,Q46#1_1,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - a. Is or was your sentimental partner",EXCLUDED_AMBIGUOUS,Q46a met romantic partner at Tec (status assessed post-grad); ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c
+210,Q46#1_2,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - b. Is or was your partner in companies or organizations",EXCLUDED_AMBIGUOUS,Q46b met business partner at Tec (outcome-contaminated: partner implies founded); ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c
+211,Q46#1_3,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - c. Is or was one of your main friends",EXCLUDED_AMBIGUOUS,Q46c met main friend at Tec (retrospective status); ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c
+212,Q46#1_4,"Durante su carrera en el Tec de Monterrey, conoció a alguien que: - Q46#1 - d. Made it easy for you to find good jobs",EXCLUDED_AMBIGUOUS,Q46d met job-facilitator at Tec (post-grad outcome); ambiguous: the contact began during studies but its status is judged in 2023; used only in contamination tier T1c
 213,Q47_1,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - Climate change threatens my personal ",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
 214,Q47_2,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - Have a sustainable lifestyle and habi",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)
 215,Q47_3,"Indicate how much you agree with each statement, on a scale of 1 to 10, where 1=Strongly disagree and 10=Strongly agree. - My stay at the Tecnologico de Monterr",POST_LEAKAGE,post-graduation outcome (career/postgrad/civic/wellbeing/evaluation)

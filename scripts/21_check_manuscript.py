@@ -40,9 +40,10 @@ CONSTANTS = {
     "160", "4,000", "0.61", "0.77", "0.6", "0.75", "60", "19.3", "24.0", "22.3", "17.1", "18.4", "11,569", "30",
     "11,512", "17,896", "11", "41", "1.65", "2.4", "13,547", "824", "20,754", "0.08", "969", "69", "75",
     "150,703", "37", "13,480", "0.51", "294", "0.04", "0.06", "91", "96.5", "43", "159", "73", "0.85", "0.61",  # Nabi 2017; Bae 2014; GEM 2022/23 W/M ratios
+    "3,100", "51.8",  # GUESSS Mexico 2023 national report (Amorós et al. 2025)
 }
 STRICT_SECTIONS = [("\\begin{abstract}", "\\begin{keywords}"), ("PUBLIC INTEREST STATEMENT", "\\section{Introduction}"),
-                   ("\\section{Results}", "\\section*{Acknowledgements}")]
+                   ("\\section{Results}", "\\section*{Acknowledgments}")]
 NUM = re.compile(r"(?<![\w.])(?:\d{1,3}(?:,\d{3})+|\d+\.\d+|\d+)(?![\w])")
 EXCLUDE = ("results/nested", "manuscript_prose_updates", "clean_models_per_fold", "block_search", "column_probe")
 

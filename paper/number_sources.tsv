@@ -31,7 +31,7 @@ against 13.3\% of those whose father	descriptives.csv	item == '5y rate, father =
 20.9\% in business against	descriptives.csv	item == '5y rate, school = Negocios'	value	pct1	discussion 2
 16.7\% in engineering	descriptives.csv	item == '5y rate, school = Ingeniería y Ciencias'	value	pct1	discussion 2
 together hold under 7\% of the attribution	shap/variable_importance_lr.csv	variable in ['Mother_Education','Father_Education']	share	sum_pct0_ceil	discussion 2 (4.5+2.4 = 6.9 -> under 7)
-scholarship variables costs 0.004 AUC	shap/permutation_importance_lr.csv	variable == 'Scholarship'	perm_mean	r3	discussion 2
+either scholarship variable costs at most 0.004 AUC	shap/permutation_importance_lr.csv	variable == 'Scholarship'	perm_mean	r3	discussion 2
 29.7\% of graduates whose mother owned	descriptives.csv	item == '5y rate, mother = Partner or owner of a company'	value	pct1	discussion 2
 against 15.6\% of those whose mother	descriptives.csv	item == '5y rate, mother = Employee of a company'	value	pct1	discussion 2
 Founding rises from 14.3\% in the youngest quartile	descriptives.csv	item == '5y rate, age at graduation quartile (16.999, 21.0]'	value	pct1	discussion 2
@@ -69,7 +69,7 @@ lowers it to 0.635 (0.623--0.646)	robustness_outcome_variants.csv	model == 'LR' 
 with a base rate of 14.2\%	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	base_rate	pct1	discussion 4
 6.5\% founded for the first time	hazard_by_year.csv	period_int == 1 and pregrad_founders == 'excluded'	hazard	pct1	discussion 5
 stays between 2\% and 4\%	hazard_by_year.csv	period_int >= 2 and period_int <= 20 and pregrad_founders == 'excluded'	hazard	min_pct0	discussion 5 (floor of 2.2%)
-between 2\% and 4\% for two decades	hazard_by_year.csv	period_int >= 2 and period_int <= 20 and pregrad_founders == 'excluded'	hazard	max_pct0	discussion 5 (ceiling of 3.5%)
+between 2\% and 4\% for two decades	hazard_by_year.csv	period_int >= 2 and period_int <= 20 and pregrad_founders == 'excluded'	hazard	max_pct0	discussion 5 (plateau of 3.5%)
 throughout: 7.7\% against 4.8\%	hazard_by_year_gender.csv	period_int == 1 and Gender == 'M'	hazard	pct1	discussion 5
 7.7\% against 4.8\% in the first interval	hazard_by_year_gender.csv	period_int == 1 and Gender == 'F'	hazard	pct1	discussion 5
 five-year classifier (AUC 0.662	robustness_tte.csv	model.str.startswith('discrete') and pregrad_founders == 'excluded'	auc_5y_oof	r3	discussion 5
@@ -105,13 +105,13 @@ added 0.0001 (95\% CI $-0.0007$ to $0.0009$)	robustness_interactions.csv	model.s
 $-0.0007$ to $0.0009$) when entered	robustness_interactions.csv	model.str.startswith('LR +')	ci_lo	r4abs	discussion 8
 to $0.0009$) when entered explicitly	robustness_interactions.csv	model.str.startswith('LR +')	ci_hi	r4	discussion 8
 the 753 founders without a founding year were handled	descriptives.csv	item == 'undergraduate founders without a founding year, cohorts <= 2018'	value	int	discussion 8
-(20 imputations, Rubin's rules), the AUC is 0.672 (0.661--0.683)	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	discussion 8
-the AUC is 0.672 (0.661--0.683), identical	robustness_multiple_imputation.csv	m == 20	ci_lo	r3	discussion 8
-(0.661--0.683), identical to the primary	robustness_multiple_imputation.csv	m == 20	ci_hi	r3	discussion 8
+conditional on the same predictors) gives 0.672 (0.661--0.683)	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	discussion 8
+gives 0.672 (0.661--0.683) with a fraction	robustness_multiple_imputation.csv	m == 20	ci_lo	r3	discussion 8
+(0.661--0.683) with a fraction of missing information	robustness_multiple_imputation.csv	m == 20	ci_hi	r3	discussion 8
 fraction of missing information of 9.3\%	robustness_multiple_imputation.csv	m == 20	fmi	pct1	discussion 8
 usable record for 80\% of the primary sample	academic/academic_cv.csv	sample.str.contains('primary') and features.str.startswith('T0:') and model == 'LR'	gpa_observed_share	pct0	discussion 9
-changes the AUC by 0.002 (95\% CI $-0.000$ to $0.003$)	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	discussion 9
-(95\% CI $-0.000$ to $0.003$); on its own	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	discussion 9
+changes the AUC by 0.002 (95\% CI $0.000$ to $0.003$)	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	discussion 9
+(95\% CI $0.000$ to $0.003$); on its own	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	discussion 9
 to $0.003$); on its own, GPA	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	discussion 9
 on its own, GPA reaches 0.545	academic/academic_cv.csv	sample.str.contains('primary') and features == 'GPA only'	roc_auc_pooled	r3	discussion 9
 founding falls from 23.7\% in the lowest GPA quintile	academic/academic_descriptives.csv	GPA_quintile == 'Q1 (lowest)'	rate_5y	pct1	discussion 9
@@ -149,7 +149,7 @@ and stricter definitions of founding up to 0.70.	robustness_outcome_variants.csv
 prediction of founding within five years reaches an AUC of 0.67 and stays there. We use	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	discussion 1 opening
 computes from its own survey (0.78 to 0.93 in our gradient)	contamination_gradient_undergrad_h5.csv	tier == 'T2a_career_trajectory' and model == 'LR'	roc_auc_pooled	r2	implications lower
 own survey (0.78 to 0.93 in our gradient) describe	contamination_gradient_undergrad_h5.csv	tier == 'T3_structural' and model == 'LR'	roc_auc_pooled	r2	implications upper
-prediction reaches a moderate ceiling: an AUC of about 0.67, where	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	intro contributions
+prediction reaches a moderate plateau: an AUC of about 0.67, where	rq1_table_undergrad_h5.csv	key == 'lr'	roc_auc_pooled	r2	intro contributions
 it stays between 0.63 and 0.70 across follow-up windows	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r2	intro lower
 stays between 0.63 and 0.70 across follow-up windows, outcome	robustness_outcome_variants.csv	model == 'LR' and definition.str.startswith('(c)')	roc_auc_pooled	r2	intro upper
 undergraduate alumni ($n = 16,792$; base rate 19.2\%)	rq1_table_undergrad_h5.csv	key == 'lr'	n	int	results P0 n
@@ -167,9 +167,9 @@ regression $-$0.002 [$-$0.006, 0.003] and $-$0.003 [$-$0.008	rq1_table_undergrad
 0.003] and $-$0.003 [$-$0.008, 0.002]); the SVM matches	rq1_table_undergrad_h5.csv	key == 'hgb'	delta_lo	r3abs	results P0
 and $-$0.003 [$-$0.008, 0.002]); the SVM	rq1_table_undergrad_h5.csv	key == 'hgb'	delta_hi	r3	results P0
 the MLP is 0.009 lower (nominal 95\% interval excluding zero)	rq1_table_undergrad_h5.csv	key == 'mlp'	delta_vs_lr	r3abs	results P0
-the SVM matches it (+0.000 [$-$0.003, 0.003])	rq1_table_undergrad_h5.csv	key == 'svm'	delta_vs_lr	r3abs	results P0
-matches it (+0.000 [$-$0.003, 0.003]) and the MLP	rq1_table_undergrad_h5.csv	key == 'svm'	delta_lo	r3abs	results P0
-(+0.000 [$-$0.003, 0.003]) and the MLP is 0.009 lower	rq1_table_undergrad_h5.csv	key == 'svm'	delta_hi	r3	results P0
+the SVM matches it (0.000 [$-$0.003, 0.003])	rq1_table_undergrad_h5.csv	key == 'svm'	delta_vs_lr	r3abs	results P0
+matches it (0.000 [$-$0.003, 0.003]) and the MLP	rq1_table_undergrad_h5.csv	key == 'svm'	delta_lo	r3abs	results P0
+(0.000 [$-$0.003, 0.003]) and the MLP is 0.009 lower	rq1_table_undergrad_h5.csv	key == 'svm'	delta_hi	r3	results P0
 highest predicted probability under logistic regression, 40.2\% founded	rq1_table_undergrad_h5.csv	key == 'lr'	top10_precision	pct1	results P1
 40.2\% founded a company within five years, compared with 19.2\% in the population	rq1_table_undergrad_h5.csv	key == 'lr'	base_rate	pct1	results P1
 in the population (lift $= 2.09$)	rq1_table_undergrad_h5.csv	key == 'lr'	top10_lift	r2	results P1
@@ -238,11 +238,11 @@ logistic regression moves from 0.671 [0.661, 0.682] to 0.673	academic/academic_b
 moves from 0.671 [0.661, 0.682] to 0.673 [0.663	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.startswith('T0:')	ci_lo	r3	results P5
 from 0.671 [0.661, 0.682] to 0.673 [0.663, 0.684]	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.startswith('T0:')	ci_hi	r3	results P5
 [0.661, 0.682] to 0.673 [0.663, 0.684] ($+0.002$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	roc_auc	r3	results P5
-0.682] to 0.673 [0.663, 0.684] ($+0.002$ [$-0.000$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	ci_lo	r3	results P5
-to 0.673 [0.663, 0.684] ($+0.002$ [$-0.000$, $0.003$])	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	ci_hi	r3	results P5
-0.673 [0.663, 0.684] ($+0.002$ [$-0.000$, $0.003$]) and gradient	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
-[0.663, 0.684] ($+0.002$ [$-0.000$, $0.003$]) and gradient boosting	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	results P5
-($+0.002$ [$-0.000$, $0.003$]) and gradient boosting from 0.669	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
+0.682] to 0.673 [0.663, 0.684] ($+0.002$ [$0.000$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	ci_lo	r3	results P5
+to 0.673 [0.663, 0.684] ($+0.002$ [$0.000$, $0.003$])	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	ci_hi	r3	results P5
+0.673 [0.663, 0.684] ($+0.002$ [$0.000$, $0.003$]) and gradient	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+[0.663, 0.684] ($+0.002$ [$0.000$, $0.003$]) and gradient boosting	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	results P5
+($+0.002$ [$0.000$, $0.003$]) and gradient boosting from 0.669	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
 and gradient boosting from 0.669 to 0.671 ($+0.002$ [$-0.001$, $0.005$])	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.startswith('T0:')	roc_auc	r3	results P5
 gradient boosting from 0.669 to 0.671 ($+0.002$ [$-0.001$	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	roc_auc	r3	results P5
 from 0.669 to 0.671 ($+0.002$ [$-0.001$, $0.005$]). The result	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	delta_vs_T0	r3	results P5
@@ -250,9 +250,9 @@ from 0.669 to 0.671 ($+0.002$ [$-0.001$, $0.005$]). The result	academic/academic
 ($+0.002$ [$-0.001$, $0.005$]). The result is the same	academic/academic_bootstrap.csv	sample.str.contains('primary') and model == 'HGB' and features.str.contains('failed')	delta_hi	r3	results P5
 the same on the 10-year window ($+0.001$)	academic/academic_bootstrap.csv	sample.str.contains('10 yrs') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
 restricted to the 13,491 respondents with an observed GPA	academic/academic_cv.csv	sample.str.contains('observed') and model == 'LR' and features == 'T0 + GPA + failed units'	n	int	results P5
-respondents with an observed GPA ($+0.002$ [$-0.000$, $0.004$])	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
-with an observed GPA ($+0.002$ [$-0.000$, $0.004$]). Only	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	results P5
-observed GPA ($+0.002$ [$-0.000$, $0.004$]). Only the	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
+respondents with an observed GPA ($+0.002$ [$0.000$, $0.004$])	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
+with an observed GPA ($+0.002$ [$0.000$, $0.004$]). Only	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_lo	r3abs	results P5
+observed GPA ($+0.002$ [$0.000$, $0.004$]). Only the	academic/academic_bootstrap.csv	sample.str.contains('observed') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
 gains that exclude zero ($+0.004$ [$0.002$, $0.005$] for logistic	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'LR' and features.str.contains('failed')	delta_vs_T0	r3	results P5
 exclude zero ($+0.004$ [$0.002$, $0.005$] for logistic regression	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'LR' and features.str.contains('failed')	delta_lo	r3	results P5
 ($+0.004$ [$0.002$, $0.005$] for logistic regression, $+0.002$	academic/academic_bootstrap.csv	sample.str.contains('ever') and model == 'LR' and features.str.contains('failed')	delta_hi	r3	results P5
@@ -312,8 +312,8 @@ gives 0.657 [0.646, 0.668]; the strict target	robustness_outcome_variants.csv	mo
 the strict target gives 0.635 to 0.638	robustness_outcome_variants.csv	model == 'LR' and definition.str.contains('strict')	roc_auc_pooled	r3	results P8
 strict target gives 0.635 to 0.638; because	robustness_outcome_variants.csv	model == 'HGB' and definition.str.contains('strict')	roc_auc_pooled	r3	results P8
 as positives or as negatives gives 0.662 in both cases	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('positive')	roc_auc_pooled	r3	results P8 (upper)
-or as negatives gives 0.662 in both cases (Table~S12), and	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('negative')	roc_auc_pooled	r3	results P8 (lower)
-imputation of their founding year gives 0.672 (95\% interval	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	results P8
+or as negatives gives 0.662 in both cases (Table~S12), so	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('negative')	roc_auc_pooled	r3	results P8 (lower)
+fifteen predictors, gives 0.672 (95\% interval	robustness_multiple_imputation.csv	m == 20	auc_pooled_mean	r3	results P8
 by Rubin's rules 0.661 to 0.683; fraction	robustness_multiple_imputation.csv	m == 20	ci_lo	r3	results P8
 rules 0.661 to 0.683; fraction of missing	robustness_multiple_imputation.csv	m == 20	ci_hi	r3	results P8
 fraction of missing information 9.3\%; Table~S14). These 753	robustness_multiple_imputation.csv	m == 20	fmi	pct1	results P8
@@ -520,8 +520,8 @@ equalizes selection (10.6\% of women and 9.6\% of men selected	fairness_operatin
 of men selected, recall 21.4\% and 18.1\%) but not precision	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	recall	pct1	round2 C
 recall 21.4\% and 18.1\%) but not precision (29.4	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	recall	pct1	round2 C
 but not precision (29.4\% against 42.4\%), and lowers	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	round2 C
-precision (29.4\% against 42.4\%), and lowers the AUC to 0.652 (Table~S32)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	round2 C
-and lowers the AUC to 0.652 (Table~S32); the gender-correlated	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	roc_auc_pooled	r3	round2 C
+precision (29.4\% against 42.4\%), and lowers the AUC to 0.652 (Table~S28)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	precision	pct1	round2 C
+and lowers the AUC to 0.652 (Table~S28); the gender-correlated	robustness_predictor_subsets.csv	predictor_set == 'all 15 without gender' and model == 'LR'	roc_auc_pooled	r3	round2 C
 Of the career-trajectory step, 0.008 is obtained from the missingness indicators	contamination_gradient_skip_patterns.csv	tier == 'T2a_career_trajectory'	delta_vs_T0	r3	round2 C
 the founder-only item's indicator alone reaches 0.930, because	contamination_gradient_skip_patterns.csv	tier == 'T3_structural'	roc_auc_pooled	r3	round2 C
 if women who founded had responded 1.5 times less often than men who founded, the gender gap of 8.0 points would shrink to 2.3	robustness_overresponse_by_group.csv	scenario.str.startswith('none')	gender_gap_pp	r1	round2 C
@@ -541,12 +541,12 @@ ratio (1.70 and	descriptives.csv	item == 'ratio of 5y rates, women: mother owner
 The gender ratio, 0.64, is far	descriptives.csv	item == 'ratio of 5y rates, women / men'	value	r2	discussion 2, B4
 leave the AUC within 0.662--0.678	robustness_founding_year_shift.csv	model == "LR" and shift_years != 0	roc_auc_pooled	min_r3	results summary paragraph (B7)
 the AUC within 0.662--0.678; those	robustness_window_truncation.csv	definition == "H = 4, cohorts <= 2019" and model == "LR"	roc_auc_pooled	r3	results summary paragraph (B7)
-67 that stays within 0.65--0.68 across models	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r2	abstract plateau band (lowest: within-decade)
-stays within 0.65--0.68 across models, windows	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	abstract plateau band (highest: 3-year own-sample window)
-recall-error perturbation we tried, 0.65 to 0.68.	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r2	discussion 5.1 plateau band
-we tried, 0.65 to 0.68. Alternative	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	discussion 5.1 plateau band
-moves the AUC outside 0.65--0.68;	robustness_within_decade.csv	outcome == 'founded within 5 yrs' and model == 'LR' and decade != 'all'	roc_auc	min_r2	conclusion plateau band
-the AUC outside 0.65--0.68; counting	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	conclusion plateau band
+67 that stays within 0.65--0.68 at the sample level	robustness_windows.csv	window == '10 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	abstract plateau band (lowest sample-level: 10-year windowhin-decade)
+stays within 0.65--0.68 at the sample level across models, windows	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	abstract plateau band (highest: 3-year own-sample window)
+recall-error perturbation we tried, 0.65 to 0.68 (within	robustness_windows.csv	window == '10 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	discussion 5.1 plateau band
+we tried, 0.65 to 0.68 (within single decades	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	discussion 5.1 plateau band
+moves the sample-level AUC outside 0.65--0.68 (	robustness_windows.csv	window == '10 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	conclusion plateau band
+AUC outside 0.65--0.68 (within decades and campuses	robustness_windows.csv	window == '3 yrs' and sample == 'own sample' and model == 'full_LR'	roc_auc_pooled	r2	conclusion plateau band
 removing the attribute buys both, approximately (recall 21.4\% for women	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	recall	pct1	discussion 5.2 fairness (no-gender)
 (recall 21.4\% for women against 18.1\% for men)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'men'	recall	pct1	discussion 5.2 fairness (no-gender)
 less often than a selected man (29.4\% against 42.4\%)	fairness_operating_point.csv	predictor_set == '14 predictors (without gender)' and top_fraction == 0.1 and group == 'women'	precision	pct1	discussion 5.2 fairness (no-gender)
@@ -566,3 +566,15 @@ $-$0.28 to 0.24; Table~S9)	robustness_interaction_coefficients.csv	term == 'woma
 holds 3,229 events for 176 model columns, about 18 events	sample_size.csv	item == 'events per model column'	value	r0	methods 3.4 sample size (R3 b)
 No sample-size calculation was made: the primary sample holds 3,229 events	sample_size.csv	item == 'events (founded within 5 years), primary sample'	value	int	methods 3.4 (R3 b)
 3,229 events for 176 model columns	sample_size.csv	item == 'model columns'	value	int	methods 3.4 (R3 b)
+Table~S25 shows the result on cohorts up to 2017 (AUC 0.671)	robustness_window_truncation.csv	definition == 'H = 5, cohorts <= 2017' and model == 'LR'	roc_auc_pooled	r3	methods 2017 cohorts
+academic records (0.62--0.69 within decades and campuses)	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	min_r2	abstract within-group band
+records (0.62--0.69 within decades and campuses);	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	max_r2	abstract within-group band
+between-group signal is removed, 0.62 to 0.69).	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	min_r2	discussion 5.1 within-group band
+signal is removed, 0.62 to 0.69). Alternative	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	max_r2	discussion 5.1 within-group band
+(within decades and campuses, 0.62--0.69);	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	min_r2	conclusion within-group band
+decades and campuses, 0.62--0.69); counting	subgroup_auc_undergrad_h5.csv	group == 'Campus'	roc_auc	max_r2	conclusion within-group band
+gives 0.662 either way, and multiple imputation	robustness_missing_year_bounds.csv	model == 'LR' and definition.str.contains('positive')	roc_auc_pooled	r3	discussion 5.1 bounds
+has a five-year founding rate of 54.1\% ($n$ = 98)	participant_characteristics.csv	predictor == 'Program' and level == 'Licenciado en Creación y Desarrollo de Empresas'	founding_rate_5y	pct1	discussion 5.2 program
+founding rate of 54.1\% ($n$ = 98) and the School	participant_characteristics.csv	predictor == 'Program' and level == 'Licenciado en Creación y Desarrollo de Empresas'	n	int	discussion 5.2 program
+Architecture, Art and Design 31.6\%, against	participant_characteristics.csv	predictor == 'School' and level == 'Arquitectura, Arte y Diseño'	founding_rate_5y	pct1	discussion 5.2 school
+against 16.7\% in Engineering and Sciences (Table~S3)	participant_characteristics.csv	predictor == 'School' and level == 'Ingeniería y Ciencias'	founding_rate_5y	pct1	discussion 5.2 school

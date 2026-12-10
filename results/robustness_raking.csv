@@ -10,7 +10,7 @@ margin check: school,,,"registry {'Arquitectura, Arte y Diseño': 0.073, 'Cienci
 margin check: campus,,,"registry {'MTY': 0.395, 'other': 0.605}; respondents {'other': 0.634, 'MTY': 0.366}; raked {'MTY': 0.395, 'other': 0.605}"
 margin check: decade,,,"registry {'1980s': 0.065, '1990s': 0.191, '2000s': 0.359, '2010s': 0.357, '<1980': 0.029}; respondents {'2010s': 0.427, '2000s': 0.305, '1990s': 0.182, '1980s': 0.067, '<1980': 0.019}; raked {'1980s': 0.065, '1990s': 0.191, '2000s': 0.359, '2010s': 0.357, '<1980': 0.029}"
 "out-of-fold AUC, unweighted",0.671937,0.668925,
-"out-of-fold AUC, raked",0.673088,0.669204,"95% bootstrap CI LR [0.6626, 0.684], HGB [0.6586, 0.6797]"
+"out-of-fold AUC, raked",0.673088,0.669204,"95% bootstrap CI LR [0.663, 0.684], HGB [0.659, 0.680]"
 frame founding rate if founders responded 1.5x more often,0.136976,0.136976,odds(observed) = k x odds(frame); AUC is unchanged in expectation when response depends on the outcome alone
 frame founding rate if founders responded 2x more often,0.106375,0.106375,odds(observed) = k x odds(frame); AUC is unchanged in expectation when response depends on the outcome alone
 frame founding rate if founders responded 3x more often,0.073523,0.073523,odds(observed) = k x odds(frame); AUC is unchanged in expectation when response depends on the outcome alone

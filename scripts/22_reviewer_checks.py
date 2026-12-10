@@ -363,7 +363,7 @@ def part_rake(aud, raw, cat, a, rng):
     auc_u = {m: round(roc_auc_score(y, p[m]), 6) for m in p}; auc_w = {m: round(roc_auc_score(y, p[m], sample_weight=w), 6) for m in p}
     ci = {m: np.percentile([roc_auc_score(y[i], p[m][i], sample_weight=w[i]) for i in idx], [2.5, 97.5]).round(4) for m in p}
     rows.append({"quantity": "out-of-fold AUC, unweighted", "LR": auc_u["LR"], "HGB": auc_u["HGB"], "note": ""})
-    rows.append({"quantity": "out-of-fold AUC, raked", "LR": auc_w["LR"], "HGB": auc_w["HGB"], "note": f"95% bootstrap CI LR [{ci['LR'][0]}, {ci['LR'][1]}], HGB [{ci['HGB'][0]}, {ci['HGB'][1]}]"})
+    rows.append({"quantity": "out-of-fold AUC, raked", "LR": auc_w["LR"], "HGB": auc_w["HGB"], "note": f"95% bootstrap CI LR [{ci['LR'][0]:.3f}, {ci['LR'][1]:.3f}], HGB [{ci['HGB'][0]:.3f}, {ci['HGB'][1]:.3f}]"})
     pr = y.mean()
     for k in (1.5, 2.0, 3.0):
         rows.append({"quantity": f"frame founding rate if founders responded {k:g}x more often", "LR": round(pr / (pr + k * (1 - pr)), 6), "HGB": round(pr / (pr + k * (1 - pr)), 6), "note": "odds(observed) = k x odds(frame); AUC is unchanged in expectation when response depends on the outcome alone"})

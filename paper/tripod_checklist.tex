@@ -6,7 +6,7 @@
 \begin{document}
 \begin{center}
 {\large\bfseries TRIPOD+AI checklist}\\[2pt]
-Predicting Self-Reported Founding from Pre-Graduation Records: A Predictive Ceiling for a University Alumni Cohort\\[2pt]
+Predicting Self-Reported Founding from Pre-Graduation Records: A Predictive Plateau for a University Alumni Cohort\\[2pt]
 \small Items follow Collins et al. (2024), \emph{BMJ} 385:e078378. ``Article'' refers to the main text, ``Supplement'' to the supplementary material. The study develops and internally validates prediction models; no external validation or clinical use is involved.
 \end{center}
 \small
@@ -22,7 +22,7 @@ Item & Description & Where reported \\
 \multicolumn{3}{l}{\textit{Introduction}}\\
 3a & Background, rationale, intended use & Section 1; Section 2.4 \\
 3b & Target population and intended use & Sections 1 and 5.5 \\
-4 & Objectives, including development and evaluation & Section 1 (RQ1--RQ3) \\
+4 & Objectives, including development and evaluation & Section 1 (three contributions, answered as RQ1--RQ3 in Sections 4.1, 4.2 and 4.4) \\
 \addlinespace
 \multicolumn{3}{l}{\textit{Methods: data}}\\
 5a & Sources of data, dates & Sections 3.1--3.2 (2023 alumni survey; alumni-office registry tables; administrative academic records) \\
@@ -32,26 +32,26 @@ Item & Description & Where reported \\
 6a & Eligibility criteria & Section 3.4; Table 3 \\
 6b & Treatment received, if relevant & Not applicable \\
 6c & Sample flow & Table 3 \\
-7 & Data preparation & Sections 3.3 (leakage audit), 3.5 (preprocessing); Supplement Tables S4--S5, S28 \\
+7 & Data preparation & Sections 3.3 (leakage audit), 3.5 (preprocessing); Supplement Tables S4--S5, S33 \\
 \multicolumn{3}{l}{\textit{Methods: outcome}}\\
 8a & Outcome definition and measurement & Section 3.4 (Q23 and founding years, quoted) \\
 8b & Blinding of outcome assessment & Section 3.3 (self-reported outcome; predictors fixed before graduation by construction) \\
 \multicolumn{3}{l}{\textit{Methods: predictors}}\\
 9a & Predictor definition and measurement & Section 3.3; Table 2; Supplement Tables S3--S5 \\
-9b & Blinding of predictor assessment & Section 3.3 (recalled in 2023; discussed in Sections 5.1 and 6) \\
+9b & Blinding of predictor assessment & Section 3.3 (recalled in 2023; discussed in Sections 5.1 and 5.6) \\
 \multicolumn{3}{l}{\textit{Methods: sample size, missing data}}\\
 10 & Sample size & Section 3.4 (3,229 events, about 18 per model column) \\
-11 & Missing data & Sections 3.4--3.5; Supplement Tables S12--S14, S28 \\
+11 & Missing data & Sections 3.4--3.5; Supplement Tables S12--S14, S33 \\
 \multicolumn{3}{l}{\textit{Methods: analytical methods}}\\
 12a & Predictor handling in the analyses & Section 3.5 \\
 12b & Model type, building, hyperparameters & Section 3.6; Supplement Table S6 \\
-12c & Internal validation & Section 3.6 (nested five-fold cross-validation, two repeats) \\
+12c & Internal validation & Section 3.6 (nested five-fold cross-validation; the fixed-setting analyses use repeated five-fold cross-validation, two repeats, Section 3.7) \\
 12d & Model performance measures & Section 3.7 \\
 12e & Model updating & Not applicable (no updating performed) \\
 12f & Comparison of models & Sections 3.6 and 4.1; Table 4 \\
 12g & Heterogeneity across settings & Sections 3.10 and 4.5 (campus, school, decade; cohort-forward validation; Table 11) \\
 13 & Class imbalance & Section 3.6 (class weights; threshold-free metrics; operating points in Section 4.5 and Supplement Table S21) \\
-14 & Fairness & Sections 3.7, 4.5 and 5.2; Supplement Tables S8, S21--S22, S32, S34 \\
+14 & Fairness & Sections 3.7, 4.5 and 5.2; Supplement Tables S8, S21--S22, S28, S30 \\
 15 & Model output & Section 3.7 (calibrated probabilities; decile and threshold operating points) \\
 16 & Training versus evaluation data & Section 3.6 (out-of-fold evaluation; frozen configurations for secondary analyses) \\
 17 & Ethical approval & Ethical approval and Informed consent statements \\
@@ -66,12 +66,12 @@ Item & Description & Where reported \\
 \addlinespace
 \multicolumn{3}{l}{\textit{Results}}\\
 20a & Participant flow & Table 3 \\
-20b & Participant characteristics & Supplement Table S3; registry comparison in Table 1 and Supplement Table S2 \\
+20b & Participant characteristics & Supplement Table S3; registry comparison in Section 3.1 and Supplement Table S2 \\
 20c & Comparison of development and evaluation data & Section 4.5 (cohort-forward validation, Table 11; within-decade, Supplement Table S11) \\
-21 & Model development: predictors in the final model & Section 3.3; Table 2; Supplement Table S29 (coefficients and scalers) \\
-22 & Model specification & Supplement Table S29 (logistic coefficients, odds ratios, standardization) \\
+21 & Model development: predictors in the final model & Section 3.3; Table 2; Supplement Table S34 (coefficients and scalers) \\
+22 & Model specification & Supplement Table S34 (logistic coefficients, odds ratios, standardization) \\
 23a & Model performance with uncertainty & Tables 4--5; Supplement Tables S7--S8 and Figures S2--S3 \\
-23b & Performance in subgroups & Section 4.5; Supplement Tables S8, S21--S22 \\
+23b & Performance in subgroups & Section 4.1 and Figure 1; Supplement Tables S8, S21--S22 \\
 24 & Model updating & Not applicable \\
 \addlinespace
 \multicolumn{3}{l}{\textit{Discussion}}\\

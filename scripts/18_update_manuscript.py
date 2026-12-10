@@ -206,9 +206,9 @@ def tab_summary_checks():
         ("(xi) Operating point, top decile",
          f"selects {pc(full.loc['women','selected_share'])} of women and {pc(full.loc['men','selected_share'])} of men; recall {pc(full.loc['women','recall'])} and {pc(full.loc['men','recall'])}; precision {pc(full.loc['women','precision'])} and {pc(full.loc['men','precision'])}; false-positive rate {pc(full.loc['women','false_positive_rate'])} and {pc(full.loc['men','false_positive_rate'])}",
          "S21"),
-        ("(xi) Without gender (14 predictors), top decile",
+        ("(xi, continued) Without gender (14 predictors), top decile",
          f"AUC {f3(ps.loc['all 15 without gender','roc_auc_pooled'])}; selects {pc(nog.loc['women','selected_share'])} of women and {pc(nog.loc['men','selected_share'])} of men; precision {pc(nog.loc['women','precision'])} and {pc(nog.loc['men','precision'])}",
-         "S24, S32"),
+         "S24, S28"),
         ("(xii) Calibration within groups",
          f"slopes {others.calibration_slope.min():.2f}--{cb.calibration_slope.max():.2f}; calibration-in-the-large within $\\pm${math.ceil(others.calibration_in_the_large.abs().max()*100)/100:.2f} except the 2000s ({sgn(dec.loc['2000s','calibration_in_the_large'])}) and the 1980s ({sgn(dec.loc['1980s','calibration_in_the_large'])})",
          "S22"),
@@ -223,10 +223,10 @@ def tab_summary_checks():
          "S25"),
         ("(xvi) Recall error in founding years",
          f"all years shifted one or two years: AUC {f3(shifted.roc_auc_pooled.min())}--{f3(shifted.roc_auc_pooled.max())}, base rate {pc(shifted.base_rate.min())}--{pc(shifted.base_rate.max())}; heaped years jittered: {f3(jit.roc_auc_pooled)}",
-         "S30"),
+         "S26"),
         ("(xvii) Raking to registry margins",
          f"weighted founding rate {pc(rk['five-year founding rate, raked'])} against {pc(rk['five-year founding rate, unweighted'])}; AUC {f3(rk['out-of-fold AUC, raked'])} against {f3(rk['out-of-fold AUC, unweighted'])}; rate in the frame {pc(rk['frame founding rate if founders responded 1.5x more often'])}, {pc(rk['frame founding rate if founders responded 2x more often'])} or {pc(rk['frame founding rate if founders responded 3x more often'])} if founders responded 1.5, 2 or 3 times as often",
-         "S31"),
+         "S27"),
     ]
     return "\n".join(f"{a} & {b} & {c}\\\\" for a, b, c in rows)
 
@@ -264,8 +264,9 @@ def tab_academic():
 def texminus(body: str) -> str:
     """Typeset negative numbers with a math minus and print negative zero as zero (table cells and CI brackets)."""
     # a standalone negative zero (a cell value, not a CI bound inside brackets) prints as zero
-    body = re.sub(r"(?<![\w$\[])-0\.0+(?=\s*(?:&|\\\\|\$\\pm\$))", lambda m: m.group(0)[1:], body)
+    body = re.sub(r"(?<![\w$\[])[-+]0\.0+(?=\s*(?:&|\\\\|\$\\pm\$|\s\[))", lambda m: m.group(0)[1:], body)
     body = re.sub(r"(?<![\w$\\-])-(?=\d)", "$-$", body)                                   # bare -0.002 -> $-$0.002
+    body = re.sub(r"\$[-+]0\.0+\$", lambda m: "$" + m.group(0)[2:], body)                  # $-0.000$ / $+0.000$ -> $0.000$
     return body
 
 
@@ -279,15 +280,22 @@ def main():
             ("tab:tte", tab_tte, "robustness_tte.csv"), ("tab:forward", tab_forward, "robustness_cohort_forward.csv"), ("tab:academic", tab_academic, "academic/academic_bootstrap.csv + academic/academic_cv.csv"),
             ("tab:summary_checks", tab_summary_checks, "fairness_operating_point.csv, calibration_by_group.csv, contamination_gradient_variants.csv, robustness_predictor_subsets.csv, robustness_window_truncation.csv, robustness_founding_year_shift.csv, robustness_raking.csv")]
     done = []
+    MOVED = C.ROOT / "paper" / "supp_static" / "moved_results.tex"   # Tables S35-S37: moved from the article in the round-4 revision
+    moved = MOVED.read_text(encoding="utf-8") if MOVED.exists() else ""
+    moved_labels = {"tab:tte": "tab:S35_tte", "tab:forward": "tab:S36_forward", "tab:summary_checks": "tab:S37_checks"}
     for label, fn, src in jobs:
         try:
             body = fn()
         except FileNotFoundError as e:
             print(f"skip {label}: missing {e.filename}"); continue
-        if f"\\label{{{label}}}" not in tex:
+        if f"\\label{{{label}}}" in tex:
+            tex = replace_body(tex, label, texminus(body), src); done.append(label)
+        elif label in moved_labels and f"\\label{{{moved_labels[label]}}}" in moved:
+            moved = replace_body(moved, moved_labels[label], texminus(body), src); done.append(moved_labels[label])
+        else:
             print(f"skip {label}: not in main.tex"); continue
-        tex = replace_body(tex, label, texminus(body), src); done.append(label)
     TEX.write_text(tex, encoding="utf-8")
+    if moved: MOVED.write_text(moved, encoding="utf-8")
     print("updated:", ", ".join(done))
 
 
