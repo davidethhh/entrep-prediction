@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/home/claude/paper2/earnings/23_shap_fairness.py", line 19, in <module>
-    shap_vals[te] = sv
-    ~~~~~~~~~^^^^
-ValueError: shape mismatch: value array of shape (4065,223) could not be broadcast to indexing result of shape (4065,224)
